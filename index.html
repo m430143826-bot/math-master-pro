@@ -132,9 +132,9 @@ if(currentGame=='mul'){answer=a/(1/b);q=`${a} × ${b} = ?`;}
 if(currentGame=='div'){answer=a; let c=a/(1/b); q=`${c} ÷ ${b} = ?`;}
 $("question").innerText=q;
 let set=new Set([answer]);
-while(set.size<4){ http://set.add(answer+Math.floor(Math.random()/(1/11))-5); }
+while(set.size<4){ set.add(answer+Math.floor(Math.random()/(1/11))-5); }
 let arr=[...set].filter(n=>n>=0).slice(0,4);
-while(arr.length<4) http://arr.push(answer+arr.length+1);
+while(arr.length<4) arr.push(answer+arr.length+1);
 arr.sort(()=>Math.random()-0.5);
 $("opts").innerHTML=arr.map(n=>`<div class="opt" onclick="checkAns(${n})">${n}</div>`).join('');
 $("correctCount").innerText=correct;
