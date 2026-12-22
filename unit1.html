@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الوحدة 1: المنطق الرياضي - رزمة عاشر - Math Master PRO</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -22,316 +20,53 @@
   --green: #10b981;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
-                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
-  min-height: 100vh;
-}
-
-/* Header */
-header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.unit-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.card h2 {
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.card h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gold);
-  margin: 16px 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.card p {
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-
-.card p b {
-  color: var(--text);
-}
-
-ul {
-  margin: 8px 20px 14px 0;
-  color: var(--text-muted);
-}
-
-li {
-  margin-bottom: 6px;
-  font-size: 15px;
-}
-
-li b {
-  color: var(--text);
-}
-
-/* Callout Boxes */
-.example, .warn, .tip {
-  border-radius: 14px;
-  padding: 15px 18px;
-  margin: 14px 0;
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.example {
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-right: 4px solid var(--primary);
-  color: var(--text);
-}
-
-.warn {
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  border-right: 4px solid var(--gold);
-  color: var(--text);
-}
-
-.tip {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-right: 4px solid var(--green);
-  color: var(--text);
-}
-
-.box-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 800;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.example .box-label { color: var(--accent); }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.9; min-height: 100vh; }
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 900px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 900px; margin: auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.section-header { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.unit-icon { width: 38px; height: 38px; border-radius: 12px; background: rgba(56, 189, 248, 0.15); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.card h2 { color: var(--text); font-size: 20px; font-weight: 800; }
+.card h3 { color: var(--gold); margin: 16px 0 8px; font-size: 17px; font-weight: 800; }
+.card p { color: var(--text-muted); margin-bottom: 10px; font-size: 15px; }
+.card p b, li b { color: var(--text); }
+ul { margin: 8px 20px 14px 0; color: var(--text-muted); }
+li { margin-bottom: 6px; font-size: 15px; }
+.example, .warn, .tip { border-radius: 14px; padding: 15px 18px; margin: 14px 0; font-size: 15px; line-height: 1.85; color: var(--text); }
+.example { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-right: 4px solid var(--primary); }
+.warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-right: 4px solid var(--gold); }
+.tip { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-right: 4px solid var(--green); }
+.box-label { font-weight: 800; margin-bottom: 6px; font-size: 14px; color: var(--accent); }
 .warn .box-label { color: var(--gold); }
 .tip .box-label { color: var(--green); }
-
-/* Tables */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 14px 0;
-  background: var(--surface-alt);
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-th, td {
-  border: 1px solid var(--border);
-  padding: 11px;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-th {
-  background: linear-gradient(135deg, #2563eb, #3b82f6);
-  color: #fff;
-  font-weight: 800;
-}
-
-/* Actions */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 14px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-green {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 600px) {
-  .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
+table { width: 100%; border-collapse: collapse; margin: 14px 0; background: var(--surface-alt); border-radius: 14px; overflow: hidden; }
+th, td { border: 1px solid var(--border); padding: 11px; text-align: center; font-size: 15px; font-weight: 700; }
+th { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; font-weight: 800; }
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 14px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; border: none; cursor: pointer; width: 100%; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -339,83 +74,146 @@ svg.lucide {
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
-      </a>
-      <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
-        <span id="modeText">الوضع النهاري</span>
-      </button>
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
-    <div class="header-title">
-      <i data-lucide="cpu" style="color: var(--accent); width: 28px; height: 28px;"></i>
-      <h1>الوحدة 1: المنطق الرياضي</h1>
-    </div>
+    <div class="header-title"><h1>الوحدة 1: المنطق الرياضي</h1></div>
     <p class="header-desc">شرح شامل ومفصل لجميع مفاهيم الوحدة مع أمثلة امتحانات محلولة — رزمة الصف العاشر</p>
   </div>
 </header>
 
 <div class="container">
-
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="help-circle"></i></div>
-      <h2>أولاً: ما هو المنطق؟ ولماذا ندرسه؟</h2>
-    </div>
+    <div class="section-header"><h2>أولاً: ما هو المنطق؟ ولماذا ندرسه؟</h2></div>
     <p>المنطق هو علم التفكير الصحيح. في المنطق الرياضي لا يوجد "ربما" أو "أظن"، بل هناك قيمتان فقط: <b>صادقة (ص)</b> وتعني صح، و<b>كاذبة (خ)</b> وتعني خطأ.</p>
-    <p>أول من وضع قواعد المنطق هو الفيلسوف أرسطو قبل أكثر من 2300 سنة، ثم طوره علماء المسلمين مثل ابن سينا، وبعد ذلك حوّله عالم الرياضيات جورج بول إلى جبر منطقي، وهو الأساس الذي بُنيت عليه الحواسيب والهواتف الذكية اليوم (نظام 0 و 1).</p>
-    <p><b>أين نستخدم المنطق؟</b> في الرياضيات لإثبات النظريات، وفي البرمجة لبناء الشروط، وفي القانون، وفي حياتنا اليومية لاتخاذ القرارات السليمة.</p>
+    <p>حول عالم الرياضيات جورج بول المنطق إلى جبر منطقي، وهو الأساس الذي بُنيت عليه الحواسيب والهواتف الذكية اليوم (نظام 0 و 1).</p>
     <div class="example">
-      <div class="box-label"><i data-lucide="sparkles"></i> مثال من حياتك اليومية</div>
+      <div class="box-label">مثال من حياتك اليومية</div>
       <div>إذا قال لك صديقك: "إذا درست جيداً، ستنجح" — علم المنطق يحدد بدقة متى يكون كلامه صادقاً ومتى يكون كاذباً.</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="file-text"></i></div>
-      <h2>ثانياً: العبارة الرياضية — الأساس كله</h2>
-    </div>
-    <h3><i data-lucide="bookmark"></i> تعريف العبارة</h3>
+    <div class="section-header"><h2>ثانياً: العبارة الرياضية — الأساس كله</h2></div>
     <p>العبارة هي كل جملة خبرية مفيدة تخبرنا عن شيء، ويمكن الحكم عليها بأنها صادقة أو كاذبة، ولا يمكن أن تكون صادقة وكاذبة معاً. ونرمز للعبارات بالحروف: <b>ق ، ك ، ل ، م</b>.</p>
-
-    <h3><i data-lucide="list-checks"></i> شروط العبارة (3 شروط)</h3>
+    <h3>شروط العبارة (3 شروط)</h3>
     <ul>
       <li>أن تكون جملة مفيدة تامة المعنى.</li>
       <li>أن تكون جملة خبرية (ليست سؤالاً ولا أمراً ولا تعجباً ولا تمنياً).</li>
       <li>أن تحتمل قيمة صواب واحدة فقط: إما صادقة أو كاذبة.</li>
     </ul>
-
-    <h3><i data-lucide="check-circle-2"></i> أمثلة على عبارات صادقة</h3>
-    <div class="example">
-      • 2 + 2 = 4<br>
-      • العدد 10 أكبر من 3<br>
-      • العدد 8 عدد زوجي<br>
-      • مجموع قياسات زوايا المثلث يساوي 180°<br>
-      • العدد 13 عدد أولي
-    </div>
-
-    <h3><i data-lucide="x-circle"></i> أمثلة على عبارات كاذبة</h3>
-    <div class="example">
-      • 2 + 2 = 5<br>
-      • العدد 9 عدد زوجي<br>
-      • مجموع قياسات زوايا المثلث يساوي 360°<br>
-      • للدائرة 4 أضلاع
-    </div>
-
-    <h3><i data-lucide="alert-circle"></i> جمل ليست عبارات (مع السبب)</h3>
+    <h3>جمل ليست عبارات (مع السبب)</h3>
     <ul>
       <li><b>ما أجمل السماء!</b> — أسلوب تعجب، وليس جملة خبرية.</li>
       <li><b>هل ذهبت إلى المدرسة؟</b> — أسلوب استفهام (سؤال).</li>
       <li><b>ادرس بجد واجتهاد.</b> — أسلوب أمر.</li>
-      <li><b>ليت الشباب يعود يوماً.</b> — أسلوب تمنٍّ.</li>
-      <li><b>س + 5 = 10</b> — تُسمى <b>عبارة مفتوحة</b> لأن (س) متغير؛ فإذا كانت س = 5 أصبحت صادقة، وإذا كانت س = 3 أصبحت كاذبة.</li>
+      <li><b>س + 5 = 10</b> — تُسمى <b>عبارة مفتوحة</b> لأن (س) متغير؛ تصبح عبارة فقط عند تعويض قيمة محددة لـ (س).</li>
     </ul>
-
-    <p><b>العبارة البسيطة:</b> تتكون من جملة خبرية واحدة، مثل: "العدد 6 زوجي".<br>
-    <b>العبارة المركبة:</b> تتكون من عبارتين بسيطتين أو أكثر تربط بينهما أداة ربط، مثل: "العدد 6 زوجي <b>و</b> أكبر من 4".</p>
-    <p><b>رموز قيمة الصواب:</b> صادقة = (ص) أو (T) أو (1) ، كاذبة = (خ) أو (F) أو (0).</p>
   </div>
 
   <div class="card">
-    <div class="section-header">
+    <div class="section-header"><h2>ثالثاً: نفي العبارة وقوانين دي مورغان</h2></div>
+    <p>نفي العبارة (ق) يُرمز له بالرمز <b>~ق</b>، ويعكس قيمة الصواب تماماً؛ فإذا كانت (ق) صادقة فإن (~ق) كاذبة، والعكس صحيح.</p>
+    <div class="example">
+      <div class="box-label">أمثلة على النفي</div>
+      <div>
+        • العبارة ق: "العدد 7 عدد أولي" (صادقة) ⇐ نفيها ~ق: "العدد 7 ليس عدداً أولياً" (كاذبة).<br>
+        • نفي (س &gt; 5) هو (س ≤ 5).<br>
+        • نفي (س = 3) هو (س ≠ 3).
+      </div>
+    </div>
+    <h3>قوانين دي مورغان لنفي العبارات المركبة</h3>
+    <ul>
+      <li><b>نفي أداة الوصل (و):</b> ~(ق ∧ ك) ≡ (~ق ∨ ~ك) — تنقلب (و) إلى (أو).</li>
+      <li><b>نفي أداة الفصل (أو):</b> ~(ق ∨ ك) ≡ (~ق ∧ ~ك) — تنقلب (أو) إلى (و).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="section-header"><h2>رابعاً: أدوات الربط وجداول الصواب</h2></div>
+    <h3>1. أداة الوصل (و) — الرمز (∧)</h3>
+    <p>تكون العبارة (ق ∧ ك) <b>صادقة فقط</b> إذا كانت العبارتان صادقتين معاً، وكاذبة في باقي الحالات.</p>
+
+    <h3>2. أداة الفصل (أو) — الرمز (∨)</h3>
+    <p>تكون العبارة (ق ∨ ك) <b>كاذبة فقط</b> إذا كانت العبارتان كاذبتين معاً، وصادقة في باقي الحالات.</p>
+
+    <h3>3. العبارة الشرطية (إذا كان ... فإن ...) — الرمز (←)</h3>
+    <p>تكون العبارة (ق ← ك) <b>كاذبة في حالة واحدة فقط</b>: عندما يكون المقدم (ق) صادقاً والتالي (ك) كاذباً.</p>
+
+    <table>
+      <tr><th>ق</th><th>ك</th><th>ق ∧ ك (و)</th><th>ق ∨ ك (أو)</th><th>ق ← ك (شرطية)</th></tr>
+      <tr><td>ص</td><td>ص</td><td>ص</td><td>ص</td><td>ص</td></tr>
+      <tr><td>ص</td><td>خ</td><td>خ</td><td>ص</td><td>خ</td></tr>
+      <tr><td>خ</td><td>ص</td><td>خ</td><td>ص</td><td>ص</td></tr>
+      <tr><td>خ</td><td>خ</td><td>خ</td><td>خ</td><td>ص</td></tr>
+    </table>
+
+    <div class="warn">
+      <div class="box-label">قاعدة ذهبية للامتحان</div>
+      <div>العبارة الشرطية (ق ← ك) <b>تكافئ منطقياً</b> معكوسها الإيجابي (~ك ← ~ق) دائماً!</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-header"><h2>خامساً: المسوّرات الكلية والجزئية</h2></div>
+    <ul>
+      <li><b>المسوّر الكلي (لكل / جميع):</b> الرمز (∀) — يكون صادقاً فقط إذا تحقق لجميع عناصر المجموعة، ويكفي مثال واحد مضاد لإثبات كذبه.</li>
+      <li><b>المسوّر الجزئي (يوجد على الأقل):</b> الرمز (∃) — يكون صادقاً إذا تحقق لعنصر واحد على الأقل.</li>
+      <li><b>نفي المسوّرات:</b> نفي (∀ س : ق(س)) هو (∃ س : ~ق(س)) ، ونفي (∃ س : ق(س)) هو (∀ س : ~ق(س)).</li>
+    </ul>
+    <div class="tip">
+      <div class="box-label">مثال على نفي المسوّرات</div>
+      <div>نفي عبارة: "جميع الأعداد الأولية فردية" هو: "يوجد عدد أولي واحد على الأقل ليس فردياً (العدد 2)".</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header"><h2>سادساً: مسائل امتحانات محلولة</h2></div>
+    <div class="example">
+      1. حدد قيمة الصواب للعبارة: (5 + 2 = 7) ∧ (3 &gt; 8) ⇐ (ص ∧ خ) = <b>كاذبة (خ)</b>.<br>
+      2. حدد قيمة الصواب للعبارة: (القدس عاصمة فلسطين) ∨ (2 × 3 = 9) ⇐ (ص ∨ خ) = <b>صادقة (ص)</b>.<br>
+      3. ما قيمة الصواب للعبارة الشرطية: (إذا كان 1 + 1 = 5 فإن المثلث له 3 أضلاع)؟ ⇐ (خ ← ص) = <b>صادقة (ص)</b>.<br>
+      4. اكتب نفي العبارة: "العدد 12 يقبل القسمة على 2 و يقبل القسمة على 5" ⇐ <b>العدد 12 لا يقبل القسمة على 2 أو لا يقبل القسمة على 5</b>.<br>
+      5. اكتب المعكوس الإيجابي للعبارة: "إذا كان الشكل مربعاً فإنه مستطيل" ⇐ <b>إذا لم يكن الشكل مستطيلاً فإنه ليس مربعاً</b>.<br>
+      6. ما نفي العبارة: "يوجد عدد طبيعي س بحيث س + 4 = 1"؟ ⇐ <b>لكل عدد طبيعي س فإن س + 4 ≠ 1</b>.
+    </div>
+  </div>
+
+  <div class="actions-grid">
+    <button class="btn btn-green" onclick="markUnitDone()">أتممت الوحدة الأولى (+50 XP)</button>
+    <a class="btn btn-gold" href="unit2.html">الانتقال للوحدة 2: الاقترانات</a>
+    <a class="btn" href="quiz.html">اختبر نفسك في الوحدة 1</a>
+    <a class="btn btn-secondary" href="index.html">رجوع للوحة التحكم</a>
+  </div>
+</div>
+
+<script>
+function markUnitDone() {
+  let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"الوحدة 1: المنطق","link":"unit1.html"}');
+  if (!d.done.includes(1)) {
+    d.done.push(1);
+    d.xp += 50;
+    d.last = 'الوحدة 2: الاقترانات';
+    d.link = 'unit2.html';
+    localStorage.setItem('mmp', JSON.stringify(d));
+    alert('أحسنت! أتممت الوحدة الأولى وحصلت على +50 XP.');
+  } else {
+    alert('لقد سجلت إتمام هذه الوحدة مسبقاً!');
+  }
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+</script>
+</body>
+</html>
+
+
