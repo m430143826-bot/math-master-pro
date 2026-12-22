@@ -107,7 +107,6 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
 </style>
 </head>
 <body>
-
 <header>
   <div class="top">
     <div class="logo">
@@ -218,14 +217,53 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
     </div>
   </div>
 </div>
-
+<script src="https://jsdelivr.net"></script>
 <script>
+const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_KEY = 'sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentStudent = localStorage.getItem('math_student_name');
+if (!currentStudent) {
+  currentStudent = prompt('أهلاً بك في Math Master PRO! أدخل اسمك لحفظ نقاطك وتقدمك:') || 'طالب زائر';
+  localStorage.setItem('math_student_name', currentStudent);
+}
+
+async function syncProgressToDB(d) {
+  const { error } = await db
+    .from('students_progress')
+    .upsert({
+      student_name: currentStudent,
+      xp: d.xp,
+      completed_lessons: d.done.length,
+      last_lesson: d.last
+    }, { onConflict: 'student_name' });
+  if (error) console.error('خطأ في المزامنة:', error.message);
+}
+
+async function fetchProgressFromDB() {
+  const { data } = await db
+    .from('students_progress')
+    .select('*')
+    .eq('student_name', currentStudent)
+    .single();
+  if (data) {
+    let d = get();
+    if (data.xp > d.xp) {
+      d.xp = data.xp;
+      d.last = data.last_lesson;
+      localStorage.setItem('mmp', JSON.stringify(d));
+      render();
+    }
+  }
+}
+
 function get() { return JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"لم تبدأ بعد","link":"unit1.html"}'); }
-function set(d) { localStorage.setItem('mmp', JSON.stringify(d)); render(); }
+function set(d) { localStorage.setItem('mmp', JSON.stringify(d)); render(); syncProgressToDB(d); }
 function saveP(t, l) { let d = get(); d.last = t; d.link = l; set(d); }
 function complete(n) {
   let d = get();
-  if (!d.done.includes(n)) { d.done.push(n); d.xp += 50; alert('أحسنت! تم إكمال الوحدة وحصلت على +50 XP'); }
+  if (!d.done.includes(n)) { d.done.push(n); d.xp += 50; alert('أحسنت يا ' + currentStudent + '! تم إكمال الوحدة وحفظ +50 XP في قاعدة البيانات'); }
   else { alert('لقد أكملت هذه الوحدة مسبقاً!'); }
   set(d);
 }
@@ -259,55 +297,9 @@ function toggleMode() {
 }
 if (localStorage.getItem('mode') == 'light') document.body.classList.add('light');
 updateModeUI();
-function resetP() { if (confirm('هل أنت متأكد من إعادة ضبط تقدمك ونقاطك؟')) { localStorage.removeItem('mmp'); render(); } }
+function resetP() { if (confirm('هل أنت متأكد من إعادة ضبط تقدمك ونقاطك؟')) { localStorage.removeItem('mmp'); render(); syncProgressToDB(get()); } }
 render();
-</script>  <!-- هذا هو السكربت الأصلي الموجود في موقعك -->
-  <script>
-    // ... أكواد موقعك القديمة هنا ...
-  </script>
-
-  <!-- 👇 هنا تلصق الكود الجديد الخاص بقاعدة البيانات 👇 -->
-  <script src="https://jsdelivr.net"></script>
-  <script>
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let currentStudent = localStorage.getItem('math_student_name');
-    if (!currentStudent) {
-      currentStudent = prompt('أهلاً بك في Math Master PRO! أدخل اسمك لحفظ نقاطك وتقدمك:') || 'طالب زائر';
-      localStorage.setItem('math_student_name', currentStudent);
-    }
-
-    async function syncProgressToDB(xpValue, completedCount, lastLessonTitle) {
-      const { error } = await db
-        .from('students_progress')
-        .upsert({
-          student_name: currentStudent,
-          xp: xpValue,
-          completed_lessons: completedCount,
-          last_lesson: lastLessonTitle
-        }, { onConflict: 'student_name' });
-
-      if (error) console.error('خطأ في المزامنة:', error.message);
-      else console.log('تم حفظ التقدم بنجاح!');
-    }
-
-    async function fetchProgressFromDB() {
-      const { data } = await db
-        .from('students_progress')
-        .select('*')
-        .eq('student_name', currentStudent)
-        .single();
-
-      if (data) console.log('تم استرجاع بيانات الطالب:', data);
-      return data;
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      fetchProgressFromDB();
-    });
- </script>
+fetchProgressFromDB();
+</script>
 </body>
 </html>
- 
