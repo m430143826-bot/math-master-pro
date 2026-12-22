@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رسوم تفاعلية - رزمة عاشر - Math Master PRO</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -22,337 +20,87 @@
   --green: #10b981;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
 body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.8;
+  background: var(--bg); color: var(--text); line-height: 1.8;
   transition: background 0.3s ease, color 0.3s ease;
   background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
                     radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
   min-height: 100vh;
 }
-
-/* Header */
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  padding: 18px 20px; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50;
 }
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 920px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
+body.light header { background: rgba(255, 255, 255, 0.9); }
+.header-inner { max-width: 920px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
+  display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none;
+  font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1);
 }
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
+.back-link:hover { background: var(--primary); color: #fff; }
 .mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
+  display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text);
+  border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer;
 }
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 920px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Tabs */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 920px; margin: auto; padding: 24px 16px; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
 .tabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 14px;
-  background: var(--surface);
-  color: var(--text);
-  transition: all 0.25s ease;
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px;
+  border-radius: 14px; border: 1px solid var(--border); cursor: pointer; font-weight: 700; font-size: 14px;
+  background: var(--surface); color: var(--text); transition: all 0.25s ease;
 }
-
-.tabs button:hover {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-.tabs button.active {
-  background: linear-gradient(135deg, #2563eb, #3b82f6);
-  color: #fff;
-  border-color: transparent;
-  box-shadow: 0 8px 20px -5px rgba(37, 99, 235, 0.45);
-}
-
-/* Card */
+.tabs button.active { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; border-color: transparent; }
 .card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow);
 }
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
+.card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .unit-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 42px; height: 42px; border-radius: 12px; background: rgba(56, 189, 248, 0.15);
+  color: var(--accent); display: flex; align-items: center; justify-content: center;
 }
-
-.card h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--text);
-}
-
+.card h2 { font-size: 20px; font-weight: 800; color: var(--text); }
 .formula {
-  background: var(--surface-alt);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-right: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 12px;
-  margin: 10px 0;
-  text-align: center;
-  font-weight: 800;
-  font-size: 17px;
-  color: var(--text);
+  background: var(--surface-alt); border: 1px solid rgba(56, 189, 248, 0.35);
+  border-right: 4px solid var(--accent); border-radius: 12px; padding: 12px; margin: 10px 0;
+  text-align: center; font-weight: 800; font-size: 17px; color: var(--text);
 }
-
-.controls-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin: 16px 0;
-}
-
-.control-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  padding: 12px 16px;
-  border-radius: 14px;
-}
-
-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.val {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--gold);
-  padding: 2px 10px;
-  border-radius: 20px;
-  font-weight: 800;
-}
-
-input[type=range] {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 6px;
-  background: #334155;
-  border-radius: 5px;
-  outline: none;
-}
-
-body.light input[type=range] {
-  background: #cbd5e1;
-}
-
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-  transition: transform 0.15s ease;
-}
-
-input[type=range]::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-}
-
+.controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+.control-box { background: var(--surface-alt); border: 1px solid var(--border); padding: 12px 16px; border-radius: 14px; }
+label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; font-size: 14px; }
+.val { background: rgba(245, 158, 11, 0.15); color: var(--gold); padding: 2px 10px; border-radius: 20px; font-weight: 800; }
+input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 canvas {
-  background: #ffffff;
-  border-radius: 16px;
-  width: 100%;
-  height: 300px;
-  display: block;
-  margin-top: 12px;
-  border: 1px solid var(--border);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: #ffffff; border-radius: 16px; width: 100%; height: 300px;
+  display: block; margin-top: 12px; border: 1px solid var(--border);
 }
-
 .note-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 10px 14px;
-  background: rgba(59, 130, 246, 0.1);
-  border-radius: 10px;
-  font-size: 14px;
-  color: var(--text-muted);
+  display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 14px;
+  background: rgba(59, 130, 246, 0.1); border-radius: 10px; font-size: 14px; color: var(--text-muted);
 }
-
-.note-box i {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-/* Bottom Actions */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 24px;
-}
-
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 13px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  transition: all 0.2s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary);
+  color: #fff; text-align: center; padding: 13px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px;
 }
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 650px) {
-  .tabs {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+@media (max-width: 650px) { .tabs { grid-template-columns: repeat(2, 1fr); } .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -361,15 +109,15 @@ svg.lucide {
   <div class="header-inner">
     <div class="header-top">
       <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
+        <svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية
       </a>
       <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <span id="modeText">الوضع النهاري</span>
       </button>
     </div>
     <div class="header-title">
-      <i data-lucide="line-chart" style="color: var(--accent); width: 28px; height: 28px;"></i>
+      <svg class="ico" style="color:var(--accent);width:28px;height:28px;" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
       <h1>مختبر الرسوم التفاعلية - رزمة عاشر</h1>
     </div>
     <p class="header-desc">حرّك أشرطة التحكم وشاهد تغيّر المنحنيات والأشكال الهندسية مباشرة</p>
@@ -377,53 +125,193 @@ svg.lucide {
 </header>
 
 <div class="container">
-
   <div class="tabs">
-    <button class="active" onclick="showTab('lin', this)"><i data-lucide="trending-up"></i> الاقتران الخطي</button>
-    <button onclick="showTab('quad', this)"><i data-lucide="activity"></i> الاقتران التربيعي</button>
-    <button onclick="showTab('circle', this)"><i data-lucide="circle-dot"></i> الدائرة</button>
-    <button onclick="showTab('trig', this)"><i data-lucide="compass"></i> دائرة الوحدة (جا / جتا)</button>
+    <button class="active" onclick="showTab('lin', this)">الاقتران الخطي</button>
+    <button onclick="showTab('quad', this)">الاقتران التربيعي</button>
+    <button onclick="showTab('circle', this)">الدائرة</button>
+    <button onclick="showTab('trig', this)">دائرة الوحدة (جا / جتا)</button>
   </div>
 
   <!-- 1. الاقتران الخطي -->
   <div id="lin" class="card tab">
-    <div class="card-header">
-      <div class="unit-icon"><i data-lucide="trending-up"></i></div>
-      <h2>الاقتران الخطي</h2>
-    </div>
+    <div class="card-header"><div class="unit-icon"><svg class="ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div><h2>الاقتران الخطي</h2></div>
     <div class="formula" dir="ltr">ق(س) = <span id="linF">2</span> س + (<span id="linB">1</span>)</div>
     <div class="controls-grid">
-      <div class="control-box">
-        <label><span>الميل (أ)</span> <span class="val" id="aLinV">2</span></label>
-        <input type="range" id="aLin" min="-3" max="3" step="0.5" value="2" oninput="drawLin()">
-      </div>
-      <div class="control-box">
-        <label><span>المقطع الصادي (ب)</span> <span class="val" id="bLinV">1</span></label>
-        <input type="range" id="bLin" min="-5" max="5" step="1" value="1" oninput="drawLin()">
-      </div>
+      <div class="control-box"><label><span>الميل (أ)</span> <span class="val" id="aLinV">2</span></label><input type="range" id="aLin" min="-3" max="3" step="0.5" value="2" oninput="drawLin()"></div>
+      <div class="control-box"><label><span>المقطع الصادي (ب)</span> <span class="val" id="bLinV">1</span></label><input type="range" id="bLin" min="-5" max="5" step="1" value="1" oninput="drawLin()"></div>
     </div>
     <canvas id="cLin" width="800" height="300"></canvas>
-    <div class="note-box">
-      <i data-lucide="info"></i>
-      <span>لاحظ: الميل (أ) يحدد درجة انحدار المستقيم واتجاهه، والمقطع (ب) يحدد نقطة تقاطعه مع محور الصادات.</span>
-    </div>
+    <div class="note-box"><span>لاحظ: الميل (أ) يحدد درجة انحدار المستقيم واتجاهه، والمقطع (ب) يحدد نقطة تقاطعه مع محور الصادات.</span></div>
   </div>
 
   <!-- 2. الاقتران التربيعي -->
   <div id="quad" class="card tab" style="display:none">
-    <div class="card-header">
-      <div class="unit-icon"><i data-lucide="activity"></i></div>
-      <h2>الاقتران التربيعي (القطع المكافئ)</h2>
-    </div>
+    <div class="card-header"><div class="unit-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16c2-8 6-8 8 0"/></svg></div><h2>الاقتران التربيعي (القطع المكافئ)</h2></div>
     <div class="formula">ق(س) = <span id="qA">1</span> س² + (<span id="qB">0</span>) س + (<span id="qC">0</span>)</div>
-    <div class="formula" id="vertex" style="font-size: 15px; color: var(--gold);">إحداثي الرأس: س = 0.00</div>
+    <div class="formula" id="vertex" style="font-size: 15px; color: var(--gold);">إحداثي الرأس: (0.00 , 0.00)</div>
     <div class="controls-grid">
-      <div class="control-box">
-        <label><span>معامل س² (أ)</span> <span class="val" id="aQV">1</span></label>
-        <input type="range" id="aQ" min="-2" max="2" step="0.5" value="1" oninput="drawQuad()">
-      </div>
-      <div class="control-box">
-        <label><span>معامل س (ب)</span> <span class="val" id="bQV">0</span></label>
-        <input type="range" id="bQ" min="-4" max="4" step="1" value="0" oninput="drawQuad()">
-      </div>
-      <div class="control-box">
+      <div class="control-box"><label><span>معامل س² (أ)</span> <span class="val" id="aQV">1</span></label><input type="range" id="aQ" min="-2" max="2" step="0.5" value="1" oninput="drawQuad()"></div>
+      <div class="control-box"><label><span>معامل س (ب)</span> <span class="val" id="bQV">0</span></label><input type="range" id="bQ" min="-4" max="4" step="1" value="0" oninput="drawQuad()"></div>
+      <div class="control-box"><label><span>الحد الثابت (جـ)</span> <span class="val" id="cQV">0</span></label><input type="range" id="cQ" min="-5" max="5" step="1" value="0" oninput="drawQuad()"></div>
+    </div>
+    <canvas id="cQuad" width="800" height="300"></canvas>
+    <div class="note-box"><span>لاحظ: إشارة (أ) تحدد فتحة القطع المكافئ للأعلى (+) أو للأسفل (-).</span></div>
+  </div>
+  <!-- 3. الدائرة -->
+  <div id="circle" class="card tab" style="display:none">
+    <div class="card-header"><div class="unit-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/></svg></div><h2>معادلة الدائرة</h2></div>
+    <div class="formula">(س - <span id="cH">0</span>)² + (ص - <span id="cK">0</span>)² = <span id="cR2">16</span></div>
+    <div class="controls-grid">
+      <div class="control-box"><label><span>المركز السيني (هـ)</span> <span class="val" id="hCV">0</span></label><input type="range" id="hC" min="-6" max="6" step="1" value="0" oninput="drawCirc()"></div>
+      <div class="control-box"><label><span>المركز الصادي (ك)</span> <span class="val" id="kCV">0</span></label><input type="range" id="kC" min="-4" max="4" step="1" value="0" oninput="drawCirc()"></div>
+      <div class="control-box"><label><span>نصف القطر (نق)</span> <span class="val" id="rCV">4</span></label><input type="range" id="rC" min="1" max="5" step="0.5" value="4" oninput="drawCirc()"></div>
+    </div>
+    <canvas id="cCirc" width="800" height="300"></canvas>
+    <div class="note-box"><span>المركز هو (هـ ، ك) ونصف القطر هو الجذر التربيعي للطرف الأيسر.</span></div>
+  </div>
+
+  <!-- 4. دائرة الوحدة -->
+  <div id="trig" class="card tab" style="display:none">
+    <div class="card-header"><div class="unit-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><h2>دائرة الوحدة (جا θ و جتا θ)</h2></div>
+    <div class="formula" id="trigOut">الزاوية 30° ⇐ جا = 0.50 | جتا = 0.87 | ظا = 0.58</div>
+    <div class="controls-grid">
+      <div class="control-box"><label><span>قياس الزاوية (θ)</span> <span class="val" id="degV">30°</span></label><input type="range" id="deg" min="0" max="360" step="5" value="30" oninput="drawTrig()"></div>
+    </div>
+    <canvas id="cTrig" width="800" height="300"></canvas>
+    <div class="note-box"><span>الإحداثي السيني (الأزرق) يمثل جتا θ، والإحداثي الصادي (الأخضر) يمثل جا θ.</span></div>
+  </div>
+
+  <div class="actions-grid">
+    <a class="btn" href="formulas.html">ملخص القوانين</a>
+    <a class="btn btn-gold" href="index.html">رجوع للوحة التحكم</a>
+  </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).style.display = 'block';
+  btn.classList.add('active');
+  if (id === 'lin') drawLin();
+  if (id === 'quad') drawQuad();
+  if (id === 'circle') drawCirc();
+  if (id === 'trig') drawTrig();
+}
+
+function grid(ctx, w, h, s) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let x = (w / 2) % s; x < w; x += s) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = (h / 2) % s; y < h; y += s) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
+}
+
+function drawLin() {
+  let a = parseFloat(document.getElementById('aLin').value);
+  let b = parseFloat(document.getElementById('bLin').value);
+  document.getElementById('aLinV').innerText = a;
+  document.getElementById('bLinV').innerText = b;
+  document.getElementById('linF').innerText = a;
+  document.getElementById('linB').innerText = b;
+  let c = document.getElementById('cLin'), ctx = c.getContext('2d'), w = c.width, h = c.height, s = 28;
+  grid(ctx, w, h, s);
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let px = 0; px <= w; px += 4) {
+    let x = (px - w / 2) / s, y = a * x + b, py = h / 2 - y * s;
+    if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+}
+
+function drawQuad() {
+  let a = parseFloat(document.getElementById('aQ').value);
+  let b = parseFloat(document.getElementById('bQ').value);
+  let c0 = parseFloat(document.getElementById('cQ').value);
+  document.getElementById('aQV').innerText = a;
+  document.getElementById('bQV').innerText = b;
+  document.getElementById('cQV').innerText = c0;
+  document.getElementById('qA').innerText = a;
+  document.getElementById('qB').innerText = b;
+  document.getElementById('qC').innerText = c0;
+  let c = document.getElementById('cQuad'), ctx = c.getContext('2d'), w = c.width, h = c.height, s = 26;
+  grid(ctx, w, h, s);
+  ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let px = 0; px <= w; px += 3) {
+    let x = (px - w / 2) / s, y = a * x * x + b * x + c0, py = h / 2 - y * s;
+    if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  if (a !== 0) {
+    let vx = -b / (2 * a), vy = a * vx * vx + b * vx + c0;
+    document.getElementById('vertex').innerText = `إحداثي الرأس: (${vx.toFixed(2)} , ${vy.toFixed(2)})`;
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(w / 2 + vx * s, h / 2 - vy * s, 6, 0, Math.PI * 2); ctx.fill();
+  } else {
+    document.getElementById('vertex').innerText = 'معامل س² = 0 (اقتران خطي)';
+  }
+}
+
+function drawCirc() {
+  let eh = parseFloat(document.getElementById('hC').value);
+  let ek = parseFloat(document.getElementById('kC').value);
+  let r = parseFloat(document.getElementById('rC').value);
+  document.getElementById('hCV').innerText = eh;
+  document.getElementById('kCV').innerText = ek;
+  document.getElementById('rCV').innerText = r;
+  document.getElementById('cH').innerText = eh;
+  document.getElementById('cK').innerText = ek;
+  document.getElementById('cR2').innerText = (r * r).toFixed(2).replace('.00', '');
+  let c = document.getElementById('cCirc'), ctx = c.getContext('2d'), w = c.width, h = c.height, s = 26;
+  grid(ctx, w, h, s);
+  let cx = w / 2 + eh * s, cy = h / 2 - ek * s;
+  ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(cx, cy, r * s, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawTrig() {
+  let deg = parseFloat(document.getElementById('deg').value);
+  document.getElementById('degV').innerText = deg + '°';
+  let rad = deg * Math.PI / 180;
+  let c = document.getElementById('cTrig'), ctx = c.getContext('2d'), w = c.width, h = c.height, R = 115;
+  grid(ctx, w, h, 25);
+  let cx = w / 2, cy = h / 2;
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  let px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+  ctx.strokeStyle = '#10b981';
+  ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+  ctx.strokeStyle = '#f59e0b';
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+  let sV = Math.sin(rad).toFixed(2), cV = Math.cos(rad).toFixed(2);
+  let tV = Math.abs(Math.cos(rad)) < 0.01 ? 'غير معرّف' : Math.tan(rad).toFixed(2);
+  document.getElementById('trigOut').innerText = `الزاوية ${deg}° ⇐ جا = ${sV} | جتا = ${cV} | ظا = ${tV}`;
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+drawLin();
+</script>
+</body>
+</html>
