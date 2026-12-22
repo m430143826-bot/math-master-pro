@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Math Master Pro - سيد الرياضيات</title>
 <style>
-_{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+html{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:#0f172a;color:#fff;min-height:100vh}
 header{background:#1e293b;padding:15px;text-align:center;position:sticky;top:0}
 header h1{margin:0;color:#facc15;font-size:26px}
@@ -13,7 +13,7 @@ header h1{margin:0;color:#facc15;font-size:26px}
 .card{background:#1e293b;border-radius:16px;padding:20px;margin:12px 0}
 input{width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
 button{width:100%;padding:14px;border:none;border-radius:12px;background:#facc15;color:#111;font-weight:bold;font-size:17px;cursor:pointer;margin-top:8px}
-http://button.secondary{background:#334155;color:#fff}
+.secondary{background:#334155;color:#fff}
 .hidden{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .game-btn{background:#0ea5e9;color:#fff;padding:20px;border-radius:14px;font-size:18px;cursor:pointer;text-align:center}
@@ -79,7 +79,7 @@ measurementId: "G-5YBS16WXSR"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const $ = (id) => http://document.getElementById(id);
+const $ = (id) => document["getElementById"](id);
 let currentUser=null, myName="", currentGame="", correct=0, wrong=0, answer=0;
 $("registerBtn").onclick=async()=>{ const name=$("nameInput").value.trim();
 const email= $("emailInput").value.trim(); const pass=$("passInput").value;
@@ -112,7 +112,7 @@ $("gameCard").classList.add('hidden');
 }
 loadLeader();
 });
-globalThis.startGame=(type)=>{
+http://globalThis.startGame=(type)=>{
 currentGame=type; correct=0; wrong=0;
 $("mainCard").classList.add('hidden');
 $("gameCard").classList.remove('hidden');
@@ -124,17 +124,17 @@ $("gameCard").classList.add('hidden');
 $("mainCard").classList.remove('hidden');
 };
 function nextQ(){
-let a=Math.floor(Math.random()_10)+1, b=Math.floor(Math.random()_10)+1;
+let a=Math.floor(Math.random()/(1/10))+1, b=Math.floor(Math.random()/(1/10))+1;
 let q="";
 if(currentGame=='add'){answer=a+b;q=`${a} + ${b} = ?`;}
 if(currentGame=='sub'){if(a<b)[a,b]=[b,a];answer=a-b;q=`${a} - ${b} = ?`;}
-if(currentGame=='mul'){answer=a_b;q=`${a} × ${b} = ?`;}
-if(currentGame=='div'){answer=a; let c=a_b; q=`${c} ÷ ${b} = ?`;}
+if(currentGame=='mul'){answer=a/(1/b);q=`${a} × ${b} = ?`;}
+if(currentGame=='div'){answer=a; let c=a/(1/b); q=`${c} ÷ ${b} = ?`;}
 $("question").innerText=q;
 let set=new Set([answer]);
-while(set.size<4){ set.add(answer+Math.floor(Math.random()_11)-5); }
+while(set.size<4){ http://set.add(answer+Math.floor(Math.random()/(1/11))-5); }
 let arr=[...set].filter(n=>n>=0).slice(0,4);
-while(arr.length<4) arr.push(answer+arr.length+1);
+while(arr.length<4) http://arr.push(answer+arr.length+1);
 arr.sort(()=>Math.random()-0.5);
 $("opts").innerHTML=arr.map(n=>`<div class="opt" onclick="checkAns(${n})">${n}</div>`).join('');
 $("correctCount").innerText=correct;
