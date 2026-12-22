@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تقارير أدائي - رزمة عاشر - Math Master PRO</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -23,359 +21,56 @@
   --red: #ef4444;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.8;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
-                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
-  min-height: 100vh;
-}
-
-/* Header */
-header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.unit-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--text);
-}
-
-/* Big Score & Stats */
-.score-hero {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 20px;
-  text-align: center;
-  margin-bottom: 18px;
-}
-
-.big {
-  font-size: 46px;
-  font-weight: 900;
-  background: linear-gradient(135deg, #3b82f6, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1.2;
-}
-
-.sub {
-  color: var(--text-muted);
-  font-size: 15px;
-  font-weight: 700;
-  margin-top: 4px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.mini {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px 10px;
-  text-align: center;
-  transition: transform 0.2s ease;
-}
-
-.mini:hover {
-  transform: translateY(-3px);
-}
-
-.mini-icon {
-  width: 34px;
-  height: 34px;
-  margin: 0 auto 6px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mini b {
-  font-size: 22px;
-  display: block;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.mini span {
-  font-size: 12px;
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-/* Progress Bars */
-.unit-row {
-  margin-bottom: 14px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.bar {
-  height: 12px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  background: linear-gradient(90deg, #2563eb, #38bdf8);
-  border-radius: 20px;
-  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 900px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 900px; margin: auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.unit-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(56, 189, 248, 0.15); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.card h2 { font-size: 20px; font-weight: 800; color: var(--text); }
+.score-hero { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 18px; }
+.big { font-size: 46px; font-weight: 900; color: var(--accent); line-height: 1.2; }
+.sub { color: var(--text-muted); font-size: 15px; font-weight: 700; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 16px 10px; text-align: center; }
+.mini b { font-size: 22px; display: block; font-weight: 800; color: var(--text); }
+.mini span { font-size: 12px; color: var(--text-muted); font-weight: 700; }
+.unit-row { margin-bottom: 14px; }
+.row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.bar { height: 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); border-radius: 20px; transition: width 0.6s ease; }
 .fill.green { background: linear-gradient(90deg, #059669, #10b981); }
 .fill.orange { background: linear-gradient(90deg, #d97706, #f59e0b); }
 .fill.red { background: linear-gradient(90deg, #dc2626, #ef4444); }
-
-.hint-text {
-  color: var(--text-muted);
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-/* Form Elements */
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--text-muted);
-}
-
-input, select {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 700;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: var(--accent);
-}
-
-/* Advice Box */
-.advice-box {
-  background: rgba(59, 130, 246, 0.1);
-  border-right: 4px solid var(--primary);
-  padding: 14px 16px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-/* Buttons */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 13px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-.btn-green {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 650px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .form-grid, .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); }
+input, select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 15px; font-weight: 700; outline: none; }
+.advice-box { background: rgba(59, 130, 246, 0.1); border-right: 4px solid var(--primary); padding: 14px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--primary); color: #fff; padding: 13px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.btn-red { background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+@media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); } .form-grid, .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -383,74 +78,40 @@ svg.lucide {
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
-      </a>
-      <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
-        <span id="modeText">الوضع النهاري</span>
-      </button>
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
-    <div class="header-title">
-      <i data-lucide="bar-chart-3" style="color: var(--accent); width: 28px; height: 28px;"></i>
-      <h1>تقارير أدائي - رزمة عاشر</h1>
-    </div>
+    <div class="header-title"><h1>تقارير أدائي - رزمة عاشر</h1></div>
     <p class="header-desc">حلل نقاط قوتك وضعفك في كل وحدة وخطط لمراجعتك بذكاء</p>
   </div>
 </header>
-
 <div class="container">
-
-  <!-- البطاقة 1: المستوى العام -->
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="target"></i></div>
-      <h2>مستواك العام وإحصائياتك</h2>
-    </div>
+    <div class="section-header"><h2>مستواك العام وإحصائياتك</h2></div>
     <div class="score-hero">
       <div class="big" id="totalScore">0%</div>
       <p class="sub" id="totalMsg">لم تقم بتسجيل أي اختبار بعد</p>
     </div>
     <div class="grid">
-      <div class="mini">
-        <div class="mini-icon"><i data-lucide="flame"></i></div>
-        <b id="xpVal">0</b>
-        <span>نقاط XP</span>
-      </div>
-      <div class="mini">
-        <div class="mini-icon"><i data-lucide="file-check"></i></div>
-        <b id="testsVal">0</b>
-        <span>اختبار مسجل</span>
-      </div>
-      <div class="mini">
-        <div class="mini-icon"><i data-lucide="trophy"></i></div>
-        <b id="bestVal">0%</b>
-        <span>أفضل نتيجة</span>
-      </div>
-      <div class="mini">
-        <div class="mini-icon"><i data-lucide="calendar-check"></i></div>
-        <b id="daysVal">1</b>
-        <span>يوم دراسة</span>
-      </div>
+      <div class="mini"><b id="xpVal">0</b><span>نقاط XP</span></div>
+      <div class="mini"><b id="testsVal">0</b><span>اختبار مسجل</span></div>
+      <div class="mini"><b id="bestVal">0%</b><span>أفضل نتيجة</span></div>
+      <div class="mini"><b id="doneUnitsVal">0 / 6</b><span>وحدات منجزة</span></div>
     </div>
   </div>
 
-  <!-- البطاقة 2: الأداء حسب الوحدة -->
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="trending-up"></i></div>
-      <h2>أداؤك حسب الوحدة - رزمة عاشر</h2>
-    </div>
+    <div class="section-header"><h2>أداؤك حسب الوحدة - رزمة عاشر</h2></div>
     <div id="unitsList"></div>
-    <p class="hint-text">أدخل نتيجتك في أي وحدة بالأسفل ليقوم النظام بتحليل مستواك وتحديد أولويات الدراسة.</p>
   </div>
 
-  <!-- البطاقة 3: تسجيل النتيجة يدوياً -->
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="edit-3"></i></div>
-      <h2>سجّل نتيجتك يدوياً</h2>
-    </div>
+    <div class="section-header"><h2>توصية المدرب الذكي</h2></div>
+    <div class="advice-box" id="smartAdvice">ابدأ بحل الاختبار الشامل أو سجّل درجاتك في الوحدات ليتم تحليل مستواك.</div>
+  </div>
+
+  <div class="card">
+    <div class="section-header"><h2>سجّل نتيجتك في أي وحدة</h2></div>
     <div class="form-grid">
       <div>
         <label>اختر الوحدة</label>
@@ -465,3 +126,99 @@ svg.lucide {
       </div>
       <div>
         <label>درجتك من 100</label>
+        <input type="number" id="scoreInp" min="0" max="100" placeholder="مثلاً: 85">
+      </div>
+    </div>
+    <button class="btn btn-green" onclick="saveScore()">حفظ النتيجة وتحديث التقرير</button>
+  </div>
+
+  <div class="actions-grid">
+    <a class="btn" href="quiz.html">الاختبار الشامل</a>
+    <a class="btn btn-gold" href="index.html">رجوع للوحة التحكم</a>
+    <button class="btn btn-red" onclick="clearReports()">مسح سجل الدرجات</button>
+  </div>
+</div>
+
+<script>
+const unitNames = ["المنطق", "الاقترانات", "الدائرة", "المثلثية", "المصفوفات", "الإحصاء"];
+
+function renderReports() {
+  let mmp = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0}');
+  let scores = JSON.parse(localStorage.getItem('mm_unit_scores') || '{}');
+  let hist = JSON.parse(localStorage.getItem('mm_quiz_history') || '[]');
+
+  document.getElementById('xpVal').innerText = mmp.xp || 0;
+  document.getElementById('doneUnitsVal').innerText = (mmp.done ? mmp.done.length : 0) + ' / 6';
+
+  let vals = Object.values(scores);
+  let totalTests = vals.length + hist.length;
+  document.getElementById('testsVal').innerText = totalTests;
+
+  let allPcts = [...vals, ...hist.map(h => h.pct)];
+  if (allPcts.length > 0) {
+    let avg = Math.round(allPcts.reduce((a, b) => a + b, 0) / allPcts.length);
+    let best = Math.max(...allPcts);
+    document.getElementById('totalScore').innerText = avg + '%';
+    document.getElementById('bestVal').innerText = best + '%';
+    document.getElementById('totalMsg').innerText = avg >= 85 ? 'أداء ممتاز ومتفوق!' : avg >= 65 ? 'مستوى جيد جداً، استمر بالتقدم' : 'تحتاج لمزيد من المراجعة والتدريب';
+  } else {
+    document.getElementById('totalScore').innerText = '0%';
+    document.getElementById('bestVal').innerText = '0%';
+    document.getElementById('totalMsg').innerText = 'لم تقم بتسجيل أي اختبار بعد';
+  }
+
+  let html = '';
+  let weakest = null, minScore = 101;
+  unitNames.forEach(u => {
+    let sc = scores[u] || 0;
+    let cls = sc >= 80 ? 'green' : sc >= 50 ? 'orange' : 'red';
+    if (scores[u] !== undefined && sc < minScore) { minScore = sc; weakest = u; }
+    html += `<div class="unit-row">
+      <div class="row"><span>وحدة ${u}</span><span>${sc}%</span></div>
+      <div class="bar"><div class="fill ${cls}" style="width:${sc}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('unitsList').innerHTML = html;
+
+  if (weakest && minScore < 75) {
+    document.getElementById('smartAdvice').innerText = `تحتاج وحدة (${weakest}) إلى مراجعة مركزة حيث سجلت فيها ${minScore}%. راجع ملخص قوانينها ثم أعد التدريب.`;
+  } else if (vals.length > 0) {
+    document.getElementById('smartAdvice').innerText = 'جميع وحداتك المسجلة بمستوى رائع! انتقل للاختبار الشامل لتثبيت تفوقك.';
+  }
+}
+
+function saveScore() {
+  let u = document.getElementById('unitSel').value;
+  let val = parseInt(document.getElementById('scoreInp').value);
+  if (isNaN(val) || val < 0 || val > 100) { alert('يرجى إدخال درجة صحيحة بين 0 و 100'); return; }
+  let scores = JSON.parse(localStorage.getItem('mm_unit_scores') || '{}');
+  scores[u] = val;
+  localStorage.setItem('mm_unit_scores', JSON.stringify(scores));
+  document.getElementById('scoreInp').value = '';
+  renderReports();
+  alert('تم حفظ درجتك في وحدة ' + u + ' بنجاح!');
+}
+
+function clearReports() {
+  if (confirm('هل تريد مسح جميع الدرجات المسجلة؟')) {
+    localStorage.removeItem('mm_unit_scores');
+    localStorage.removeItem('mm_quiz_history');
+    renderReports();
+  }
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+renderReports();
+</script>
+</body>
+</html>
