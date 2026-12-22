@@ -5,79 +5,437 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المدرس الذكي أونلاين - رزمة عاشر - Math Master PRO</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:#0f172a;color:#fff;line-height:1.9}
-header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);position:sticky;top:0;z-index:10}
-header a{color:#fff;text-decoration:none;font-size:14px}
-header h1{font-size:22px;margin-top:6px}
-.container{max-width:900px;margin:auto;padding:16px}
-.card{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:14px}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.quick button{padding:10px 14px;border-radius:20px;border:0;cursor:pointer;font-weight:bold;background:#334155;color:#fff}
-.chat{background:#0f172a;border-radius:14px;padding:14px;min-height:260px;max-height:420px;overflow-y:auto;margin-bottom:12px}
-.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:90%;font-size:15px}
-.me{background:#2563eb;margin-right:auto;text-align:left}
-.bot{background:#1e293b;border:1px solid #334155}
-textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;min-height:70px}
-.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px;border:0;cursor:pointer;width:100%;font-size:16px}
-.btn-gold{background:#f59e0b;color:#111}
-.btn-green{background:#10b981}
-.small{font-size:13px;opacity:.8;text-align:center;margin-top:8px}
-.typing{opacity:.7}
+:root {
+  --bg: #0b1120;
+  --surface: rgba(30, 41, 59, 0.75);
+  --surface-solid: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
+                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  padding: 18px 20px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.header-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.unit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* Quick Prompts */
+.quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.quick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--surface-alt);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.quick button:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Chat Window */
+.chat {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 280px;
+  max-height: 440px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  padding: 12px 16px;
+  border-radius: 16px;
+  max-width: 85%;
+  font-size: 15px;
+  line-height: 1.75;
+  word-wrap: break-word;
+}
+
+.me {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.bot {
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-right-radius: 4px;
+}
+
+.bot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.typing {
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* Input Area */
+.input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 15px;
+  min-height: 76px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 13px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.alt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 600px) {
+  .alt-grid {
+    grid-template-columns: 1fr;
+  }
+  .msg {
+    max-width: 94%;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
-<a href="index.html">⬅ رجوع للرئيسية - رزمة عاشر</a>
-<h1>🤖 المدرس الذكي أونلاين - رزمة عاشر</h1>
-<p>اسأل أي سؤال في رياضيات عاشر، بيجاوبك أونلاين بدون مفتاح</p>
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-right"></i> رجوع للرئيسية
+      </a>
+      <button class="mode-btn" onclick="toggleMode()">
+        <i data-lucide="sun" id="modeIcon"></i>
+        <span id="modeText">الوضع النهاري</span>
+      </button>
+    </div>
+    <div class="header-title">
+      <i data-lucide="bot" style="color: var(--accent); width: 28px; height: 28px;"></i>
+      <h1>المدرس الذكي أونلاين - رزمة عاشر</h1>
+    </div>
+    <p class="header-desc">مساعدك الشخصي في رياضيات الصف العاشر — اسأل عن أي قانون أو مسألة وسيشرحها لك بالخطوات</p>
+  </div>
 </header>
+
 <div class="container">
-<div class="card">
-<h2 style="color:#38bdf8">جرب اسأل:</h2>
-<div class="quick">
-<button onclick="askQuick('اشرح لي معادلة الدائرة ببساطة')">معادلة الدائرة؟</button>
-<button onclick="askQuick('ما هو جا 30 وجتا 30 وظا 30؟')">جا 30؟</button>
-<button onclick="askQuick('كيف أحسب محدد مصفوفة 2×2؟')">محدد مصفوفة؟</button>
-<button onclick="askQuick('ما الفرق بين المتوسط والوسيط والمنوال؟')">متوسط ووسيط؟</button>
-<button onclick="askQuick('اشرح الاقتران التربيعي ورأس القطع')">اقتران تربيعي؟</button>
-</div>
-<div class="chat" id="chat">
-<div class="msg bot">أهلا! أنا مدرس رياضيات عاشر 🤖<br>اسألني أي سؤال من الرزمة: منطق، اقترانات، دائرة، مثلثية، مصفوفات، إحصاء.<br>مثال: اكتب "اشرح قانون الجيب" واضغط إرسال.</div>
-</div>
-<textarea id="q" placeholder="اكتب سؤالك هون... مثلا: كيف أجيب مساحة الدائرة إذا نق = 7؟"></textarea>
-<button class="btn" onclick="sendQ()" id="sendBtn">🚀 إرسال للمدرس أونلاين</button>
-<p class="small">مدرس أونلاين مجاني - بدون API Key - بيجاوب على أسئلة رزمة عاشر</p>
-</div>
-<div class="card">
-<h2 style="color:#fbbf24">ما زبط؟ جرب هون:</h2>
-<a class="btn btn-green" href="https://www.meta.ai" target="_blank">💬 اسأل Meta AI أونلاين</a>
-<a class="btn" href="https://chatgpt.com" target="_blank">💬 اسأل ChatGPT أونلاين</a>
-</div>
-<a class="btn btn-gold" href="index.html">⬅ رجوع للوحة التحكم</a>
-</div>
-<script>
-let chat=document.getElementById('chat');
-function addMsg(text,who){let d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function askQuick(t){document.getElementById('q').value=t;sendQ()}
-async function sendQ(){
-let input=document.getElementById('q');let q=input.value.trim();if(!q){alert('اكتب سؤالك أول');return}
-addMsg(q,'me');input.value='';
-let btn=document.getElementById('sendBtn');btn.disabled=true;btn.innerText='⏳ المدرس بيفكر...';
-let typing=addMsg('⏳ المدرس بيكتب...','bot typing');
-try{
-let prompt='انت مدرس رياضيات للصف العاشر في فلسطين، رزمة عاشر. اشرح ببساطة وبالعربي، مع مثال واحد، وبخطوات. لا تطول كثير. السؤال: '+q;
-let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
-let text=await res.text();
-typing.classList.remove('typing');
-typing.innerHTML=text.replace(/\n/g,'<br>').substring(0,3000);
-}catch(e){
-typing.innerHTML='صار مشكلة في النت. جرب مرة تانية، أو اضغط زر Meta AI فوق، وانسخ سؤالك: '+q;
-}
-btn.disabled=false;btn.innerText='🚀 إرسال للمدرس أونلاين';
-}
-document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQ()}});
-</script>
-</body>
-</html>
+  <div class="card">
+    <div class="section-header">
+      <div class="title-wrap">
+        <div class="unit-icon"><i data-lucide="sparkles"></i></div>
+        <h2>أسئلة مقترحة سريعة</h2>
+      </div>
+      <button class="clear-btn" onclick="clearChat()"><i data-lucide="trash-2"></i> مسح المحادثة</button>
+    </div>
+
+    <div class="quick">
+      <button onclick="askQuick('اشرح لي معادلة الدائرة ببساطة')"><i data-lucide="circle-dot"></i> معادلة الدائرة؟</button>
+      <button onclick="askQuick('ما هو جا 30 وجتا 30 وظا 30؟')"><i data-lucide="compass"></i> النسب للزاوية 30°؟</button>
+      <button onclick="askQuick('كيف أحسب محدد مصفوفة 2×2؟')"><i data-lucide="grid"></i> محدد مصفوفة 2×2؟</button>
+      <button onclick="askQuick('ما الفرق بين المتوسط والوسيط والمنوال؟')"><i data-lucide="bar-chart-2"></i> المتوسط والوسيط؟</button>
+      <button onclick="askQuick('اشرح الاقتران التربيعي ورأس القطع')"><i data-lucide="trending-up"></i> الاقتران التربيعي؟</button>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="msg bot">
+        <div class="bot-badge"><i data-lucide="bot" style="width:14px;height:14px;"></i> المدرس الذكي</div>
+        <div>أهلاً بك! أنا مدرس رياضيات الصف العاشر.<br>اسألني أي سؤال من الرزمة: المنطق، الاقترانات، الدائرة، النسب المثلثية، المصفوفات، أو الإحصاء.<br><span style="color:var(--text-muted); font-size:13px;">مثال: اكتب "اشرح قانون الجيب مع مثال" واضغط إرسال.</span></div>
+      </div>
+    </div>
+
+    <div class="input-box">
+      <textarea id="q" placeholder="اكتب سؤالك هنا... مثلاً: كيف أجد مساحة الدائرة إذا كان نصف قطرها 7 سم؟"></textarea>
+      <button class="btn" onclick="sendQ()" id="sendBtn"><i data-lucide="send"></i> إرسال للمدرس الذكي</button>
+    </div>
+    <p class="small">خدمة مجانية مخصصة لشرح دروس رزمة الصف العاشر بالخطوات</p>
+  </div>
+
+  <div class="card">
+    <div class="section-header">
+      <div class="title-wrap">
+        <div class="unit-icon" style="color: var(--gold);"><i data-lucide="external-link"></i></div>
+        <h2>منصات مساعدة إضافية</h2>
+      </div>
+    </div>
+    <div class="alt-grid">
+      <a class="btn btn-green" href="https://www.meta.ai" target="_blank"><i data-lucide="message-square"></i> اسأل Meta AI أونلاين</a>
+      <a class="btn" href="https://chatgpt.com" target="_blank"><i data-lucide="message-circle"></i> اسأل ChatGPT أونلاين</a>
+    </div>
+  </div>
+
