@@ -13,7 +13,7 @@ header h1{margin:0;color:#facc15;font-size:26px}
 .card{background:#1e293b;border-radius:16px;padding:20px;margin:12px 0}
 input{width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
 button{width:100%;padding:14px;border:none;border-radius:12px;background:#facc15;color:#111;font-weight:bold;font-size:17px;cursor:pointer;margin-top:8px}
-button.secondary{background:#334155;color:#fff}
+http://button.secondary{background:#334155;color:#fff}
 .hidden{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .game-btn{background:#0ea5e9;color:#fff;padding:20px;border-radius:14px;font-size:18px;cursor:pointer;text-align:center}
@@ -79,7 +79,7 @@ measurementId: "G-5YBS16WXSR"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const $ = (id) => document.getElementById(id);
+const $ = (id) => http://document.getElementById(id);
 let currentUser=null, myName="", currentGame="", correct=0, wrong=0, answer=0;
 $("registerBtn").onclick=async()=>{ const name=$("nameInput").value.trim();
 const email= $("emailInput").value.trim(); const pass=$("passInput").value;
