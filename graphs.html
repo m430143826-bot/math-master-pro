@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسوم تفاعلية - رزمة عاشر - Math Master PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+_{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0f172a;color:#fff;line-height:1.9}
+header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);position:sticky;top:0;z-index:10}
+header a{color:#fff;text-decoration:none;font-size:14px}
+header h1{font-size:24px;margin-top:6px}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{color:#38bdf8;margin-bottom:10px}
+canvas{background:#fff;border-radius:12px;width:100%;height:280px;display:block}
+label{display:block;margin:10px 0 4px;font-weight:bold}
+input[type=range]{width:100%}
+.val{color:#fbbf24;font-weight:bold}
+.formula{background:#0f172a;border:1px solid #38bdf8;border-radius:12px;padding:10px;margin:8px 0;text-align:center;font-weight:bold}
+.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-gold{background:#f59e0b;color:#111}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{padding:10px 14px;border-radius:20px;border:0;cursor:pointer;font-weight:bold;background:#1e293b;color:#fff}
+.tabs http://button.active{background:#2563eb}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">⬅ رجوع للرئيسية - رزمة عاشر</a>
+<h1>📈 رسوم تفاعلية - رزمة عاشر</h1>
+<p>حرك السلايدر وشوف الرسم يتغير قدامك</p>
+</header>
+<div class="container">
+<div class="tabs">
+<button class="active" onclick="showTab('lin',this)">خطي</button>
+<button onclick="showTab('quad',this)">تربيعي</button>
+<button onclick="showTab('circle',this)">دائرة</button>
+<button onclick="showTab('trig',this)">جا / جتا</button>
+</div>
+<div id="lin" class="card tab">
+<h2>📈 الاقتران الخطي - رزمة عاشر</h2>
+<div class="formula">ق(س) = <span id="linF">2</span> س + <span id="linB">1</span></div>
+<label>الميل أ = <span class="val" id="aLinV">2</span></label>
+<input type="range" id="aLin" min="-3" max="3" step="0.5" value="2" oninput="drawLin()">
+<label>المقطع ب = <span class="val" id="bLinV">1</span></label>
+<input type="range" id="bLin" min="-5" max="5" step="1" value="1" oninput="drawLin()">
+<canvas id="cLin" width="800" height="280"></canvas>
+<p>لاحظ: الميل بيحدد الميلان، والمقطع بيحدد وين بيقطع محور ص.</p>
+</div>
+<div id="quad" class="card tab" style="display:none">
+<h2>📈 الاقتران التربيعي - رزمة عاشر</h2>
+<div class="formula">ق(س) = <span id="qA">1</span> س تربيع + <span id="qB">0</span> س + <span id="qC">0</span></div>
+<div class="formula" id="vertex">الرأس: س = 0</div>
+<label>أ = <span class="val" id="aQV">1</span></label>
+<input type="range" id="aQ" min="-2" max="2" step="0.5" value="1" oninput="drawQuad()">
+<label>ب = <span class="val" id="bQV">0</span></label>
+<input type="range" id="bQ" min="-4" max="4" step="1" value="0" oninput="drawQuad()">
+<label>ج = <span class="val" id="cQV">0</span></label>
+<input type="range" id="cQ" min="-4" max="4" step="1" value="0" oninput="drawQuad()">
+<canvas id="cQuad" width="800" height="280"></canvas>
+<p>لاحظ: إذا أ موجب، القطع لفوق. إذا أ سالب، القطع لتحت.</p>
+</div>
+<div id="circle" class="card tab" style="display:none">
+<h2>⭕ الدائرة - رزمة عاشر</h2>
+<div class="formula">نصف القطر نق = <span id="rV">3</span></div>
+<label>نصف القطر = <span class="val" id="rVal">3</span></label>
+<input type="range" id="rIn" min="1" max="5" step="0.5" value="3" oninput="drawCircle()">
+<div class="formula" id="circleInfo">المحيط = 18.85 ، المساحة = 28.27</div>
+<canvas id="cCircle" width="800" height="280"></canvas>
+<p>لاحظ: كل ما كبر نق، كبر المحيط والمساحة.</p>
+</div>
+<div id="trig" class="card tab" style="display:none">
+<h2>📐 جا و جتا - رزمة عاشر</h2>
+<div class="formula">جا س و جتا س - من 0 ل 360 درجة</div>
+<label>الزاوية = <span class="val" id="angV">30</span> درجة</label>
+<input type="range" id="ang" min="0" max="360" step="5" value="30" oninput="drawTrig()">
+<div class="formula" id="trigInfo">جا 30 = 0.5 ، جتا 30 = 0.87</div>
+<canvas id="cTrig" width="800" height="280"></canvas>
+<p>لاحظ: جا تربيع + جتا تربيع دايما = 1.</p>
+</div>
+<a class="btn" href="formulas.html">📚 روح لقوانين الدائرة والاقترانات</a>
+<a class="btn btn-gold" href="index.html">⬅ رجوع للوحة التحكم</a>
+</div>
+<script>
+function axes(ctx,w,h){ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.stroke()}
+function drawLin(){let a=parseFloat(document.getElementById('aLin').value);let b=parseFloat(document.getElementById('bLin').value);document.getElementById('aLinV').innerText=a;document.getElementById('bLinV').innerText=b;document.getElementById('linF').innerText=a;document.getElementById('linB').innerText=b;let cv=document.getElementById('cLin');let ctx=cv.getContext('2d');ctx.clearRect(0,0,800,280);axes(ctx,800,280);ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();for(let x=-10;x<=10;x+=0.1){let y=a_x+b;let px=400+x_30;let py=140-y_15;if(x==-10)ctx.moveTo(px,py);else http://ctx.lineTo(px,py)}ctx.stroke()}
+function drawQuad(){let a=parseFloat(document.getElementById('aQ').value);let b=parseFloat(document.getElementById('bQ').value);let c=parseFloat(document.getElementById('cQ').value);document.getElementById('aQV').innerText=a;document.getElementById('bQV').innerText=b;document.getElementById('cQV').innerText=c;document.getElementById('qA').innerText=a;document.getElementById('qB').innerText=b;document.getElementById('qC').innerText=c;let vx=a!==0?-b/(2_a):0;document.getElementById('vertex').innerText='الرأس: س = '+vx.toFixed(2);let cv=document.getElementById('cQuad');let ctx=cv.getContext('2d');ctx.clearRect(0,0,800,280);axes(ctx,800,280);ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;ctx.beginPath();for(let x=-10;x<=10;x+=0.1){let y=a_x_x+b_x+c;let px=400+x_30;let py=140-y_8;if(x==-10)ctx.moveTo(px,py);else http://ctx.lineTo(px,py)}ctx.stroke()}
+function drawCircle(){let r=parseFloat(document.getElementById('rIn').value);document.getElementById('rV').innerText=r;document.getElementById('rVal').innerText=r;let per=(2_Math.PI_r).toFixed(2);let area=(Math.PI_r_r).toFixed(2);document.getElementById('circleInfo').innerText='المحيط = '+per+' ، المساحة = '+area;let cv=document.getElementById('cCircle');let ctx=cv.getContext('2d');ctx.clearRect(0,0,800,280);axes(ctx,800,280);ctx.strokeStyle='#10b981';ctx.lineWidth=3;ctx.beginPath();ctx.arc(400,140,r_25,0,2_Math.PI);ctx.stroke();ctx.fillStyle='#10b981';ctx.fillRect(400,140,r_25,2)}
+function drawTrig(){let deg=parseFloat(document.getElementById('ang').value);document.getElementById('angV').innerText=deg;let rad=deg_Math.PI/180;let s=Math.sin(rad);let co=Math.cos(rad);document.getElementById('trigInfo').innerText='جا '+deg+' = '+s.toFixed(2)+' ، جتا '+deg+' = '+co.toFixed(2);let cv=document.getElementById('cTrig');let ctx=cv.getContext('2d');ctx.clearRect(0,0,800,280);axes(ctx,800,280);ctx.strokeStyle='#ef4444';ctx.lineWidth=2;ctx.beginPath();ctx.arc(400,140,80,0,2_Math.PI);ctx.stroke();ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(400,140);ctx.lineTo(400+80_co,140-80_s);ctx.stroke();ctx.fillStyle='#2563eb';ctx.beginPath();ctx.arc(400+80_co,140-80_s,6,0,2_Math.PI);ctx.fill()}
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='lin')drawLin();if(id==='quad')drawQuad();if(id==='circle')drawCircle();if(id==='trig')drawTrig()}
+drawLin();drawQuad();drawCircle();drawTrig();
+</script>
+</body>
+</html>
