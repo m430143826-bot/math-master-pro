@@ -3,82 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رياضيات الصف العاشر - ادرس الرياضيات</title>
+<title>Math Master Pro - سيد الرياضيات</title>
 <style>
-html{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#f1f5f9;color:#1e293b}
-header{background:linear-gradient(90deg,#0f172a,#1e40af);color:#fff;padding:26px 15px;text-align:center}
-header h1{margin:0;font-size:32px}
-header p{margin:10px 0 0;opacity:0.9;font-size:17px}
-.container{max-width:900px;margin:auto;padding:15px}
-.card{background:#fff;border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 5px 20px rgba(0,0,0,0.08)}
-.card h2{margin-top:0;color:#1e40af}
-.card h3{margin-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-a{color:inherit;text-decoration:none;display:block}
-.unit{border-radius:18px;padding:20px;color:#fff;cursor:pointer}
-.unit b{display:block;font-size:30px}
-.unit span{font-weight:bold;font-size:19px}
-.unit p{margin:8px 0 0;font-size:14px;opacity:0.95}
-.u1{background:linear-gradient(135deg,#059669,#10b981)}
-.u2{background:linear-gradient(135deg,#2563eb,#3b82f6)}
-.u3{background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.u4{background:linear-gradient(135deg,#ea580c,#f97316)}
-.u5{background:linear-gradient(135deg,#be185d,#ec4899)}
-.u6{background:linear-gradient(135deg,#0f766e,#14b8a6)}
-.tool{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:18px;text-align:center;cursor:pointer}
-.tool b{display:block;font-size:28px}
-.tool span{font-weight:bold;font-size:17px}
-.tool p{margin:6px 0 0;color:#64748b;font-size:14px}
-.top{display:flex;gap:10px;flex-wrap:wrap}
-.btn{background:#1e40af;color:#fff;padding:12px 18px;border-radius:12px;font-weight:bold;font-size:15px;display:inline-block}
-.btn2{background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:bold;font-size:15px;display:inline-block}
-.tip{background:#fef9c3;border-radius:14px;padding:14px;margin:10px 0}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#0f172a;color:#fff;min-height:100vh}
+header{background:#1e293b;padding:15px;text-align:center;position:sticky;top:0}
+header h1{margin:0;color:#facc15;font-size:26px}
+.container{max-width:800px;margin:auto;padding:15px}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin:12px 0}
+input{width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#facc15;color:#111;font-weight:bold;font-size:17px;cursor:pointer;margin-top:8px}
+button.secondary{background:#334155;color:#fff}
 .hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-btn{background:#0ea5e9;color:#fff;padding:20px;border-radius:14px;font-size:18px;cursor:pointer;text-align:center}
+.game-btn b{display:block;font-size:28px}
+#question{font-size:48px;text-align:center;margin:20px 0;font-weight:bold}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#334155;padding:18px;border-radius:12px;text-align:center;font-size:24px;cursor:pointer}
+.opt:hover{background:#facc15;color:#000}
+.top{display:flex;justify-content:space-between;align-items:center}
+.score{color:#4ade80;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #334155;text-align:center}
 </style>
 </head>
 <body>
-<header>
-<h1>📚 رياضيات الصف العاشر</h1>
-<p>موقع دراسة كامل - شرح - أمثلة - تمارين - اختبارات</p>
-</header>
+<header><h1>🧮 Math Master Pro</h1><div id="userInfo"></div></header>
 <div class="container">
-<div class="card">
-<h2>أهلا فيك يا بطل العاشر 👋</h2>
-<p>اختار الوحدة وابدأ الدراسة. كل وحدة فيها شرح وأمثلة وتمارين.</p>
-<div class="top">
-<a href="quiz.html" class="btn">ابدأ اختبار سريع 📝</a>
-<a href="tutor.html" class="btn2">اسأل المعلم الذكي 🤖</a>
+<div id="authCard" class="card">
+<h2>سجل دخولك عشان تحفظ نقاطك 🏆</h2>
+<input id="nameInput" placeholder="اسمك">
+<input id="emailInput" placeholder="ايميلك">
+<input id="passInput" type="password" placeholder="كلمة السر">
+<button id="registerBtn">إنشاء حساب جديد</button>
+<button id="loginBtn" class="secondary">دخول</button>
+<p id="authMsg" style="color:#f87171;text-align:center"></p>
 </div>
-</div>
-<div class="card">
-<h2>📖 وحدات الصف العاشر</h2>
+<div id="mainCard" class="card hidden">
+<div class="top"><span>أهلا <b id="displayName"></b> 👋</span><span class="score">⭐ نقاطك: <span id="myPoints">0</span></span></div>
+<button id="logoutBtn" class="secondary">تسجيل خروج</button>
+<h3>اختار لعبة</h3>
 <div class="grid">
-<a href="unit1.html"><div class="unit u1"><b>📘</b><span>الوحدة 1 - الاقترانات</span><p>مفهوم الاقتران وأنواعه والتمثيل البياني</p></div></a>
-<a href="unit2.html"><div class="unit u2"><b>📗</b><span>الوحدة 2 - المعادلات التربيعية</span><p>حل المعادلة التربيعية بالتحليل والقانون العام</p></div></a>
-<a href="unit3.html"><div class="unit u3"><b>📐</b><span>الوحدة 3 - المثلثات</span><p>النسب المثلثية وقانون الجيب وجيب التمام</p></div></a>
-<a href="unit4.html"><div class="unit u4"><b>📏</b><span>الوحدة 4 - الهندسة</span><p>الدائرة والزوايا والأشكال الهندسية</p></div></a>
-<a href="unit5.html"><div class="unit u5"><b>📊</b><span>الوحدة 5 - الإحصاء والاحتمالات</span><p>المتوسط والوسيط والاحتمال</p></div></a>
-<a href="unit6.html"><div class="unit u6"><b>🔢</b><span>الوحدة 6 - المتتاليات</span><p>المتتالية الحسابية والهندسية</p></div></a>
+<div class="game-btn" onclick="startGame('add')"><b>➕</b>جمع</div>
+<div class="game-btn" onclick="startGame('sub')"><b>➖</b>طرح</div>
+<div class="game-btn" onclick="startGame('mul')"><b>✖️</b>ضرب</div>
+<div class="game-btn" onclick="startGame('div')"><b>➗</b>قسمة</div>
 </div>
 </div>
-<div class="card">
-<h2>🛠️ أدوات الدراسة</h2>
-<div class="grid">
-<a href="formulas.html"><div class="tool"><b>📋</b><span>ملخص القوانين</span><p>كل قوانين العاشر في مكان واحد</p></div></a>
-<a href="graphs.html"><div class="tool"><b>📈</b><span>الرسوم البيانية</span><p>شوف شكل الاقترانات والرسوم</p></div></a>
-<a href="questions.html"><div class="tool"><b>✍️</b><span>بنك الأسئلة</span><p>أسئلة وتمارين لكل وحدة</p></div></a>
-<a href="quiz.html"><div class="tool"><b>📝</b><span>الاختبارات</span><p>اختبر حالك واعرف مستواك</p></div></a>
-<a href="reports.html"><div class="tool"><b>📊</b><span>تقارير تقدمي</span><p>تابع تقدمك ونقاطك</p></div></a>
-<a href="tutor.html"><div class="tool"><b>🤖</b><span>المعلم الذكي</span><p>اسأل أي سؤال في الرياضيات</p></div></a>
+<div id="gameCard" class="card hidden">
+<h3 id="gameTitle">لعبة</h3>
+<div id="question">؟</div>
+<div class="opts" id="opts"></div>
+<p style="text-align:center">صح: <span id="correctCount">0</span> | غلط: <span id="wrongCount">0</span></p>
+<button onclick="backToMenu()" class="secondary">رجوع للقائمة</button>
+</div>
+<div id="leaderCard" class="card">
+<h3>🏆 لوحة الأبطال</h3>
+<table><thead><tr><th>المركز</th><th>الاسم</th><th>النقاط</th></tr></thead><tbody id="leaderBody"><tr><td colspan="3">جاري التحميل...</td></tr></tbody></table>
 </div>
 </div>
-<div class="card">
-<h2>💡 كيف تدرس صح؟</h2>
-<div class="tip">1 - اقرأ الشرح في الوحدة أولا، بعدها حل الأمثلة بنفسك.</div>
-<div class="tip">2 - احفظ القوانين من صفحة ملخص القوانين.</div>
-<div class="tip">3 - حل اختبار بعد كل وحدة عشان تعرف مستواك.</div>
-</div>
-</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, getDocs, orderBy, query, limit, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+apiKey: "AIzaSyAqZPxwwJ5-0eID75L-Aw7xGrMZ4wNgvgM",
+authDomain: "math-master-pro-12bd8.firebaseapp.com",
+projectId: "math-master-pro-12bd8",
+storageBucket: "math-master-pro-12bd8.firebasestorage.app",
+messagingSenderId: "944549408806",
+appId: "1:944549408806:web:fbd4b908bfda2ddc9136e7",
+measurementId: "G-5YBS16WXSR"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (id) => document.getElementById(id);
+let currentUser=null, myName="", currentGame="", correct=0, wrong=0, answer=0;
+$("registerBtn").onclick=async()=>{
+const name=$("nameInput").value.trim();
+const email=$("emailInput").value.trim();
+const pass=$("passInput").value;
+if(!name||!email||!pass) return $("authMsg").innerText="عبي كل الخانات";
+try{
+const c=await createUserWithEmailAndPassword(auth,email,pass);
+await setDoc(doc(db,"users",c.user.uid),{name, email, points:0, createdAt:new Date()});
+}catch(e){ $("authMsg").innerText=e.message; }
+};
+$("loginBtn").onclick=async()=>{
+const email=$("emailInput").value.trim();
+const pass=$("passInput").value;
+try{ await signInWithEmailAndPassword(auth,email,pass); }catch(e){ $("authMsg").innerText="الايميل او كلمة السر غلط"; }
+};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth, async(user)=>{
+if(user){
+currentUser=user;
+const snap=await getDoc(doc(db,"users",user.uid));
+myName=snap.exists()?snap.data().name:"بطل";
+$("displayName").innerText=myName;
+$("myPoints").innerText=snap.exists()?snap.data().points:0;
+$("authCard").classList.add('hidden');
+$("mainCard").classList.remove('hidden');
+$("userInfo").innerText="متصل: "+myName;
+} else {
+currentUser=null;
+$("authCard").classList.remove('hidden');
+$("mainCard").classList.add('hidden');
+$("gameCard").classList.add('hidden');
+}
+loadLeader();
+});
+globalThis.startGame=(type)=>{
+currentGame=type; correct=0; wrong=0;
+$("mainCard").classList.add('hidden');
+$("gameCard").classList.remove('hidden');
+$("gameTitle").innerText= type=='add'?'لعبة الجمع':type=='sub'?'لعبة الطرح':type=='mul'?'لعبة الضرب':'لعبة القسمة';
+nextQ();
+};
+globalThis.backToMenu=()=>{
+$("gameCard").classList.add('hidden');
+$("mainCard").classList.remove('hidden');
+};
+function nextQ(){
+let a=Math.floor(Math.random()*10)+1, b=Math.floor(Math.random()*10)+1;
+let q="";
+if(currentGame=='add'){answer=a+b;q=`${a} + ${b} = ?`;}
+if(currentGame=='sub'){if(a<b)[a,b]=[b,a];answer=a-b;q=`${a} - ${b} = ?`;}
+if(currentGame=='mul'){answer=a*b;q=`${a} × ${b} = ?`;}
+if(currentGame=='div'){answer=a; let c=a*b; q=`${c} ÷ ${b} = ?`;}
+$("question").innerText=q;
+let set=new Set([answer]);
+while(set.size<4){ set.add(answer+Math.floor(Math.random()*11)-5); }
+let arr=[...set].filter(n=>n>=0).slice(0,4);
+while(arr.length<4) arr.push(answer+arr.length+1);
+arr.sort(()=>Math.random()-0.5);
+$("opts").innerHTML=arr.map(n=>`<div class="opt" onclick="checkAns(${n})">${n}</div>`).join('');
+$("correctCount").innerText=correct;
+$("wrongCount").innerText=wrong;
+}
+globalThis.checkAns=async(n)=>{
+if(n===answer){
+correct++;
+if(currentUser){
+await updateDoc(doc(db,"users",currentUser.uid),{points:increment(10)});
+let snap=await getDoc(doc(db,"users",currentUser.uid));
+$("myPoints").innerText=snap.data().points;
+}
+alert("صح! 🎉 +10 نقاط");
+} else { wrong++; alert("غلط، حاول تاني 💪 الجواب "+answer); }
+loadLeader(); nextQ();
+};
+async function loadLeader(){
+try{
+const q=query(collection(db,"users"),orderBy("points","desc"),limit(10));
+const snap=await getDocs(q);
+let i=1, html="";
+snap.forEach(d=>{ let u=d.data(); html+=`<tr><td>${i++}</td><td>${u.name}</td><td>${u.points}</td></tr>`; });
+if(!html) html="<tr><td colspan='3'>لسا ما حدا لعب، كن أول بطل!</td></tr>";
+$("leaderBody").innerHTML=html;
+}catch(e){ $("leaderBody").innerHTML="<tr><td colspan='3'>افتح الموقع من GitHub Pages عشان تشتغل اللوحة</td></tr>"; }
+}
+loadLeader();
+</script>
 </body>
 </html>
