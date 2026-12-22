@@ -6,7 +6,7 @@
 <title>Math Master PRO - رزمة رياضيات الصف العاشر</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-_{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
 body{background:#0f172a;color:#fff;line-height:1.8}
 body.light{background:#f1f5f9;color:#0f172a}
 body.light .card,body.light .dash{background:#fff;color:#0f172a}
@@ -22,11 +22,11 @@ header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#ff
 body.light .stat{background:#f1f5f9}
 .stat b{font-size:22px;color:#38bdf8;display:block}
 .progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin-top:10px}
-.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);width:0%}
+.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);width:0%;transition:0.3s}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:#1e293b;border-radius:18px;padding:18px}
 .card h3{margin-bottom:6px}.card p{opacity:.85;font-size:14px}
-.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px;font-size:15px}
 .btn-gold{background:#f59e0b;color:#111}.btn-green{background:#059669}
 .badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
@@ -54,7 +54,7 @@ body.light .stat{background:#f1f5f9}
 </div>
 <p style="margin-top:12px">💡 توصية من الرزمة: <span id="rec">ابدأ بالوحدة 1: المنطق</span></p>
 <a class="btn btn-gold" id="continueBtn" href="unit1.html">▶️ تابع من آخر نقطة في الرزمة</a>
-<button class="btn" onclick="resetP()" style="background:#334155;border:0;width:100%;cursor:pointer">إعادة التقدم 🔄</button>
+<button class="btn" onclick="resetP()" style="background:#334155">إعادة التقدم 🔄</button>
 </div>
 <div class="grid">
 <div class="card"><span class="badge">رزمة عاشر - الوحدة 1</span><h3>🧠 المنطق</h3><p>من رزمة عاشر: القضايا، النفي، جداول الصواب، الاستدلال</p><a class="btn" href="unit1.html" onclick="saveP('الوحدة 1: المنطق - رزمة عاشر','unit1.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(1)">✅ خلصت الدرس +50 XP</button></div>
@@ -67,11 +67,11 @@ body.light .stat{background:#f1f5f9}
 <div class="dash" style="margin-top:16px"><h2>⚡ أدوات رزمة عاشر</h2><a class="btn" href="quiz.html">📝 اختبار رزمة عاشر - 30 سؤال</a><a class="btn" href="formulas.html">📚 قوانين رزمة عاشر - المرحلة 2</a></div>
 </div>
 <script>
-function get(){return http://JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
+function get(){return JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
 function set(d){localStorage.setItem('mmp',JSON.stringify(d));render()}
 function saveP(t,l){let d=get();d.last=t;d.link=l;set(d)}
 function complete(n){let d=get();if(!d.done.includes(n)){d.done.push(n);d.xp+=50;alert('مبروك! +50 XP 🔥')}else{alert('هاد الدرس خلصته قبل، روح للي بعده')}set(d)}
-function render(){let d=get();let p=Math.round(d.done.length/6_100);document.getElementById('perc').innerText=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('done').innerText=d.done.length+' / 6';document.getElementById('xp').innerText=d.xp+' XP';document.getElementById('last').innerText=d.last;document.getElementById('continueBtn').href=d.link;let lv=d.xp<100?'مستوى 1 🌟 مبتدئ':d.xp<200?'مستوى 2 🔥 متقدم':d.xp>=300?'مستوى 4 👑 ماستر':'مستوى 3 💪 محترف';document.getElementById('level').innerText=lv;document.getElementById('rec').innerText=d.done.length==0?'ابدأ بالوحدة 1: المنطق':d.done.length<6?'كمل الوحدة '+(d.done.length+1):'خلصت كل رزمة عاشر! روح للاختبار';}
+function render(){let d=get();let p=Math.round(d.done.length/6*100);document.getElementById('perc').innerText=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('done').innerText=d.done.length+' / 6';document.getElementById('xp').innerText=d.xp+' XP';document.getElementById('last').innerText=d.last;document.getElementById('continueBtn').href=d.link;let lv=d.xp<100?'مستوى 1 🌟 مبتدئ':d.xp<200?'مستوى 2 🔥 متقدم':d.xp>=300?'مستوى 4 👑 ماستر':'مستوى 3 💪 محترف';document.getElementById('level').innerText=lv;document.getElementById('rec').innerText=d.done.length==0?'ابدأ بالوحدة 1: المنطق':d.done.length<6?'كمل الوحدة '+(d.done.length+1):'خلصت كل رزمة عاشر! روح للاختبار';}
 function toggleMode(){document.body.classList.toggle('light');localStorage.setItem('mode',document.body.classList.contains('light')?'light':'dark')}
 if(localStorage.getItem('mode')=='light')document.body.classList.add('light');
 function resetP(){localStorage.removeItem('mmp');render()}
@@ -79,3 +79,4 @@ render();
 </script>
 </body>
 </html>
+
