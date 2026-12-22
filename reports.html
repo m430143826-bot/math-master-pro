@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقارير أدائي - رزمة عاشر - Math Master PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0f172a;color:#fff;line-height:1.9}
+header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);position:sticky;top:0;z-index:10}
+header a{color:#fff;text-decoration:none;font-size:14px}
+header h1{font-size:24px;margin-top:6px}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{color:#38bdf8;margin-bottom:10px}
+.bar{height:18px;background:#334155;border-radius:20px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:.5s}
+.fill.green{background:#10b981}.fill.orange{background:#f59e0b}.fill.red{background:#ef4444}
+.row{display:flex;justify-content:space-between;font-size:14px}
+.big{font-size:42px;font-weight:900;text-align:center}
+.sub{text-align:center;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#0f172a;border-radius:14px;padding:14px;text-align:center}
+.mini b{font-size:28px;display:block}
+.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-gold{background:#f59e0b;color:#111}
+.btn-green{background:#10b981}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">⬅ رجوع للرئيسية - رزمة عاشر</a>
+<h1>📊 تقارير أدائي - رزمة عاشر</h1>
+<p>اعرف وين قوي ووين ضعيف، وادرس صح</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>🎯 مستواك العام</h2>
+<div class="big" id="totalScore">0%</div>
+<p class="sub" id="totalMsg">لسا ما عملت اختبار</p>
+<div class="grid">
+<div class="mini"><b id="xpVal">0</b>XP</div>
+<div class="mini"><b id="testsVal">0</b>اختبار</div>
+<div class="mini"><b id="bestVal">0%</b>أفضل نتيجة</div>
+<div class="mini"><b id="daysVal">1</b>يوم دراسة</div>
+</div>
+</div>
+<div class="card">
+<h2>📈 أدائك حسب الوحدة - رزمة عاشر</h2>
+<div id="unitsList"></div>
+<p style="opacity:.8;font-size:14px">دخل نتيجتك لكل وحدة تحت، ورح يحسبلك وين تدرس أكتر.</p>
+</div>
+<div class="card">
+<h2>✏️ سجل نتيجتك يدوي</h2>
+<label>الوحدة</label>
+<select id="unitSel"><option value="المنطق">المنطق</option><option value="الاقترانات">الاقترانات</option><option value="الدائرة">الدائرة</option><option value="المثلثية">المثلثية</option><option value="المصفوفات">المصفوفات</option><option value="الإحصاء">الإحصاء</option></select>
+<label>علامتك من 100</label>
+<input type="number" id="scoreIn" placeholder="مثلا: 80" min="0" max="100">
+<button class="btn btn-green" onclick="saveScore()">💾 حفظ النتيجة</button>
+</div>
+<div class="card">
+<h2>💡 نصيحة اليوم</h2>
+<p id="advice">ابدأ باختبار واحد، وبعدين ارجع هون وشوف وين ضعفك.</p>
+</div>
+<a class="btn" href="questions.html">📚 روح ادرس أضعف وحدة عندك</a>
+<a class="btn" href="quiz.html">📝 اعمل اختبار جديد</a>
+<a class="btn btn-gold" href="index.html">⬅ رجوع للوحة التحكم</a>
+</div>
+<script>
+let units=["المنطق","الاقترانات","الدائرة","المثلثية","المصفوفات","الإحصاء"];
+let scores=JSON.parse(localStorage.getItem('mm_scores')||'{}');
+let xp=parseInt(localStorage.getItem('mm_xp')||'0');
+let tests=parseInt(localStorage.getItem('mm_tests')||'0');
+function render(){
+let list=document.getElementById('unitsList');list.innerHTML='';
+let total=0;let cnt=0;let worst='';let worstV=101;let best='';let bestV=-1;
+http://units.forEach(u=>{
+let v=scores[u]||0;if(scores[u]!=null){total+=v;cnt++;if(v<worstV){worstV=v;worst=u}if(v>bestV){bestV=v;best=u}}
+let col=v>=80?'green':v>=50?'orange':'red';
+list.innerHTML+='<div class="row"><span>'+u+'</span><span>'+v+'%</span></div><div class="bar"><div class="fill '+col+'" style="width:'+v+'%"></div></div>';
+});
+let avg=cnt?Math.round(total/cnt):0;
+document.getElementById('totalScore').innerText=avg+'%';
+document.getElementById('xpVal').innerText=xp;
+document.getElementById('testsVal').innerText=tests;
+document.getElementById('bestVal').innerText=(bestV<0?0:bestV)+'%';
+if(cnt==0){document.getElementById('totalMsg').innerText='لسا ما سجلت ولا نتيجة';document.getElementById('advice').innerText='ابدأ بوحدة المنطق، أسهل وحدة، وخد ثقة.'}
+else if(avg>=80){document.getElementById('totalMsg').innerText='ممتاز! انت جاهز للامتحان';document.getElementById('advice').innerText='أقوى وحدة عندك: '+best+'. ركز هلا على '+worst+'، هي أضعف وحدة عندك.'}
+else if(avg>=50){document.getElementById('totalMsg').innerText='ماشي منيح، بس بدك شوية تركيز';document.getElementById('advice').innerText='أضعف وحدة عندك: '+worst+' ('+worstV+'%). روح على بنك الأسئلة وحل 10 أسئلة منها، وبعدين ارجع سجل نتيجتك.'}
+else{document.getElementById('totalMsg').innerText='بدك خطة دراسة';document.getElementById('advice').innerText='أضعف وحدة: '+worst+'. ابدأ من مكتبة القوانين، بعدين بنك الأسئلة، بعدين الاختبار.'}
+}
+function saveScore(){let u=document.getElementById('unitSel').value;let s=parseInt(document.getElementById('scoreIn').value);if(isNaN(s)||s<0||s>100){alert('دخل علامة من 0 ل 100');return}scores[u]=s;localStorage.setItem('mm_scores',JSON.stringify(scores));localStorage.setItem('mm_tests',(tests+1).toString());tests++;alert('تم حفظ '+s+'% في '+u);render()}
+render();
+</script>
+</body>
+</html>
