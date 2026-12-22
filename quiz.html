@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار شامل - رياضيات الصف العاشر</title>
+<style>
+- { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
+body { background:#0f172a; color:white; min-height:100vh; line-height:1.8; }
+header { padding:22px 16px; text-align:center; background:linear-gradient(135deg,#7c3aed,#db2777); position:sticky; top:0; z-index:10; }
+header a { color:white; text-decoration:none; font-size:14px; opacity:.9; }
+header h1 { font-size:26px; margin-top:8px; }
+.container { max-width:850px; margin:0 auto; padding:18px; }
+.card { background:#1e293b; border-radius:16px; padding:22px; margin-bottom:16px; border:1px solid #334155; }
+.card h2 { color:#c4b5fd; margin-bottom:12px; font-size:22px; }
+.card h3 { color:#fbbf24; margin:12px 0 8px; }
+.q { background:#0f172a; border-radius:12px; padding:16px; margin:12px 0; border:1px solid #334155; }
+.q p { font-weight:bold; margin-bottom:10px; }
+label { display:block; background:#1e293b; padding:10px 12px; border-radius:10px; margin:6px 0; cursor:pointer; border:1px solid #334155; }
+label:hover { border-color:#a855f7; }
+input[type=radio] { margin-left:8px; }
+.btn { display:block; background:#7c3aed; color:white; text-align:center; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:12px; border:none; width:100%; font-size:17px; cursor:pointer; }
+.btn-back { background:#334155; }
+.btn-gold { background:#f59e0b; color:#111; }
+#result { display:none; background:#064e3b; border:1px solid #10b981; border-radius:16px; padding:22px; margin-top:16px; text-align:center; }
+#result h2 { color:#6ee7b7; }
+select { width:100%; padding:12px; border-radius:10px; background:#0f172a; color:white; border:1px solid #334155; margin:8px 0; }
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">⬅ رجوع للرئيسية</a>
+<h1>📝 الاختبار الشامل</h1>
+<p>30 سؤال - 5 أسئلة من كل وحدة - اختبر حالك</p>
+</header>
+<div class="container">
+
+<div class="card">
+<h2>كيف تختبر حالك؟</h2>
+<p>جاوب على كل الأسئلة، بعدين اضغط <b>أظهر النتيجة</b>. رح يطلعلك علامتك من 30، ونصيحة شو تذاكر.</p>
+<p>اختار الوحدة اللي بدك تختبر فيها، أو الكل:</p>
+<select id="filter" onchange="filterQ()">
+<option value="all">الكل - 30 سؤال</option>
+<option value="u1">الوحدة 1: المنطق فقط</option>
+<option value="u2">الوحدة 2: الاقترانات فقط</option>
+<option value="u3">الوحدة 3: الدائرة فقط</option>
+<option value="u4">الوحدة 4: المثلثية فقط</option>
+<option value="u5">الوحدة 5: المصفوفات فقط</option>
+<option value="u6">الوحدة 6: الإحصاء فقط</option>
+</select>
+</div>
+
+<form id="quizForm">
+<div class="card" data-unit="u1">
+<h2>الوحدة 1: المنطق</h2>
+<div class="q"><p>1. نفي العبارة: اليوم مشمس</p><label><input type="radio" name="q1" value="1"> اليوم مش مشمس</label><label><input type="radio" name="q1" value="0"> اليوم مشمس جدا</label><label><input type="radio" name="q1" value="0"> اليوم بارد</label></div>
+<div class="q"><p>2. إذا كانت القضية (p) صحيحة و (q) خاطئة، ما قيمة (p و q)؟</p><label><input type="radio" name="q2" value="0"> صحيحة</label><label><input type="radio" name="q2" value="1"> خاطئة</label><label><input type="radio" name="q2" value="0"> لا يمكن تحديدها</label></div>
+<div class="q"><p>3. معكوس القضية: إذا نجحت، سأحتفل</p><label><input type="radio" name="q3" value="0"> إذا احتفلت، سأنجح</label><label><input type="radio" name="q3" value="1"> إذا لم أنجح، لن أحتفل</label><label><input type="radio" name="q3" value="0"> إذا لم أحتفل، لم أنجح</label></div>
+<div class="q"><p>4. ما هو العدد التالي في النمط: 2، 4، 8، 16، ...؟</p><label><input type="radio" name="q4" value="0"> 20</label><label><input type="radio" name="q4" value="1"> 32</label><label><input type="radio" name="q4" value="0"> 24</label></div>
+<div class="q"><p>5. أي مما يلي يعتبر قضية منطقية؟</p><label><input type="radio" name="q5" value="0"> ما أجمل الطقس!</label><label><input type="radio" name="q5" value="1"> العدد 5 عدد فردي</label><label><input type="radio" name="q5" value="0"> اذهب إلى المدرسة</label></div>
+</div>
+
+<div class="card" data-unit="u2">
+<h2>الوحدة 2: الاقترانات</h2>
+<div class="q"><p>6. إذا كان ق(س) = 2س + 3، فما قيمة ق(2)؟</p><label><input type="radio" name="q6" value="0"> 5</label><label><input type="radio" name="q6" value="1"> 7</label><label><input type="radio" name="q6" value="0"> 9</label></div>
+<div class="q"><p>7. ما هو مجال الاقتران ق(س) = 1 / (س - 2)؟</p><label><input type="radio" name="q7" value="0"> كل الأعداد</label><label><input type="radio" name="q7" value="1"> كل الأعداد ما عدا 2</label><label><input type="radio" name="q7" value="0"> كل الأعداد ما عدا 0</label></div>
+<div class="q"><p>8. الاقتران ق(س) = س تربيع، هل هو؟</p><label><input type="radio" name="q8" value="1"> زوجي</label><label><input type="radio" name="q8" value="0"> فردي</label><label><input type="radio" name="q8" value="0"> لا زوجي ولا فردي</label></div>
+<div class="q"><p>9. إذا كان ق(س) = س + 1، هـ(س) = 2س، فما (ق + هـ)(3)؟</p><label><input type="radio" name="q9" value="0"> 9</label><label><input type="radio" name="q9" value="1"> 10</label><label><input type="radio" name="q9" value="0"> 11</label></div>
+<div class="q"><p>10. ميل الخط المستقيم الذي يمر بالنقطتين (0،0) و (2،4) هو:</p><label><input type="radio" name="q10" value="0"> 1</label><label><input type="radio" name="q10" value="1"> 2</label><label><input type="radio" name="q10" value="0"> 4</label></div>
+</div>
+
+<div class="card" data-unit="u3">
+<h2>الوحدة 3: الدائرة</h2>
+<div class="q"><p>11. دائرة نصف قطرها 5، ما طول قطرها؟</p><label><input type="radio" name="q11" value="0"> 5</label><label><input type="radio" name="q11" value="1"> 10</label><label><input type="radio" name="q11" value="0"> 25</label></div>
+<div class="q"><p>12. معادلة دائرة مركزها (0،0) ونصف قطرها 4 هي:</p><label><input type="radio" name="q12" value="0"> س + ص = 4</label><label><input type="radio" name="q12" value="1"> س تربيع + ص تربيع = 16</label><label><input type="radio" name="q12" value="0"> س تربيع + ص تربيع = 4</label></div>
+<div class="q"><p>13. زاوية محيطية على قوس 80 درجة، قياسها؟</p><label><input type="radio" name="q13" value="0"> 80</label><label><input type="radio" name="q13" value="1"> 40</label><label><input type="radio" name="q13" value="0"> 160</label></div>
+<div class="q"><p>14. الزاوية المحيطية المرسومة على القطر تساوي:</p><label><input type="radio" name="q14" value="0"> 45</label><label><input type="radio" name="q14" value="1"> 90</label><label><input type="radio" name="q14" value="0"> 180</label></div>
+<div class="q"><p>15. في شكل رباعي دائري، زاوية 70، الزاوية المقابلة لها؟</p><label><input type="radio" name="q15" value="0"> 70</label><label><input type="radio" name="q15" value="1"> 110</label><label><input type="radio" name="q15" value="0"> 90</label></div>
+</div>
+
+<div class="card" data-unit="u4">
+<h2>الوحدة 4: المثلثية</h2>
+<div class="q"><p>16. في مثلث قائم، مقابل 3، وتر 5، ما جا الزاوية؟</p><label><input type="radio" name="q16" value="0"> 4/5</label><label><input type="radio" name="q16" value="1"> 3/5</label><label><input type="radio" name="q16" value="0"> 3/4</label></div>
+<div class="q"><p>17. جا 30 = ؟</p><label><input type="radio" name="q17" value="0"> 0.866</label><label><input type="radio" name="q17" value="1"> 0.5</label><label><input type="radio" name="q17" value="0"> 1</label></div>
+<div class="q"><p>18. جا تربيع س + جتا تربيع س = ؟</p><label><input type="radio" name="q18" value="0"> 0</label><label><input type="radio" name="q18" value="1"> 1</label><label><input type="radio" name="q18" value="0"> 2</label></div>
+<div class="q"><p>19. ظا 45 = ؟</p><label><input type="radio" name="q19" value="0"> 0</label><label><input type="radio" name="q19" value="0"> 0.5</label><label><input type="radio" name="q19" value="1"> 1</label></div>
+<div class="q"><p>20. جا 150 = ؟</p><label><input type="radio" name="q20" value="1"> 0.5</label><label><input type="radio" name="q20" value="0"> -0.5</label><label><input type="radio" name="q20" value="0"> 0.866</label></div>
+</div>
+
+<div class="card" data-unit="u5">
+<h2>الوحدة 5: المصفوفات</h2>
+<div class="q"><p>21. رتبة المصفوفة [1 2 3] هي:</p><label><input type="radio" name="q21" value="1"> 1×3</label><label><input type="radio" name="q21" value="0"> 3×1</label><label><input type="radio" name="q21" value="0"> 3×3</label></div>
+<div class="q"><p>22. محدد المصفوفة [3 2] / [1 4] هو:</p><label><input type="radio" name="q22" value="0"> 14</label><label><input type="radio" name="q22" value="1"> 10</label><label><input type="radio" name="q22" value="0"> 12</label></div>
+<div class="q"><p>23. هل يمكن جمع مصفوفة 2×2 مع مصفوفة 2×3؟</p><label><input type="radio" name="q23" value="0"> نعم</label><label><input type="radio" name="q23" value="1"> لا، لازم نفس الرتبة</label><label><input type="radio" name="q23" value="0"> أحيانا</label></div>
+<div class="q"><p>24. مصفوفة الوحدة 2×2 هي:</p><label><input type="radio" name="q24" value="0"> [0 0] / [0 0]</label><label><input type="radio" name="q24" value="1"> [1 0] / [0 1]</label><label><input type="radio" name="q24" value="0"> [1 1] / [1 1]</label></div>
+<div class="q"><p>25. إذا كان محدد المصفوفة = 0، فإن:</p><label><input type="radio" name="q25" value="0"> لها معكوس</label><label><input type="radio" name="q25" value="1"> ليس لها معكوس</label><label><input type="radio" name="q25" value="0"> معكوسها صفر</label></div>
+</div>
+
+<div class="card" data-unit="u6">
+<h2>الوحدة 6: الإحصاء</h2>
+<div class="q"><p>26. متوسط البيانات: 4، 6، 8 هو:</p><label><input type="radio" name="q26" value="0"> 5</label><label><input type="radio" name="q26" value="1"> 6</label><label><input type="radio" name="q26" value="0"> 7</label></div>
+<div class="q"><p>27. وسيط البيانات: 3، 5، 7، 9 هو:</p><label><input type="radio" name="q27" value="0"> 5</label><label><input type="radio" name="q27" value="1"> 6</label><label><input type="radio" name="q27" value="0"> 7</label></div>
+<div class="q"><p>28. منوال البيانات: 2، 3، 3، 4، 5 هو:</p><label><input type="radio" name="q28" value="0"> 2</label><label><input type="radio" name="q28" value="1"> 3</label><label><input type="radio" name="q28" value="0"> 4</label></div>
+<div class="q"><p>29. مدى البيانات: 2، 5، 9، 12 هو:</p><label><input type="radio" name="q29" value="0"> 12</label><label><input type="radio" name="q29" value="1"> 10</label><label><input type="radio" name="q29" value="0"> 5</label></div>
+<div class="q"><p>30. مجموع زوايا القطاعات في الدائرة البيانية هو:</p><label><input type="radio" name="q30" value="0"> 180</label><label><input type="radio" name="q30" value="1"> 360</label><label><input type="radio" name="q30" value="0"> 90</label></div>
+</div>
+
+<button type="button" class="btn" onclick="check()">أظهر النتيجة ✅</button>
+<button type="button" class="btn btn-gold" onclick="resetQuiz()">إعادة الاختبار 🔄</button>
+</form>
+
+<div id="result">
+<h2 id="scoreText"></h2>
+<p id="adviceText"></p>
+<p id="detailText"></p>
+</div>
+
+<a class="btn" href="index.html">⬅ رجوع للرئيسية</a>
+<a class="btn btn-back" href="unit1.html">ابدأ المراجعة من الوحدة 1</a>
+</div>
+
+<script>
+function filterQ(){
+  var f = http://document.getElementById('filter').value;
+  var cards = http://document.querySelectorAll('[data-unit]');
+  cards.forEach(function(c){
+    if(f==='all' || http://c.getAttribute('data-unit')===f){ http://c.style.display='block'; } else { http://c.style.display='none'; }
+  });
+}
+function check(){
+  var total = 0; var correct = 0;
+  for(var i=1;i<=30;i++){
+    var sel = http://document.querySelector('input[name="q'+i+'"]:checked');
+    if(sel){ total++; if(sel.value==='1') correct++; }
+  }
+  if(total===0){ alert('جاوب على سؤال واحد على الأقل!'); return; }
+  var r = http://document.getElementById('result');
+  r.style.display='block';
+  document.getElementById('scoreText').innerText = 'علامتك: ' + correct + ' من ' + total + ' ✅';
+  var perc = correct/total*100;
+  var adv = '';
+  if(perc>=90) adv='ممتاز جدا! 🔥 انت جاهز للامتحان، راجع بس أخطاء بسيطة.';
+  else if(perc>=70) adv='جيد جدا! 👏 ضايل شوية، راجع الوحدات اللي غلطت فيها.';
+  else if(perc>=50) adv='مقبول، بس لازم تراجع. 📚 ارجع للشرح الموسع في الموقع.';
+  else adv='لا تستسلم! 💪 ارجع اقرأ الشرح الموسع من الأول، وحل الأسئلة التدريبية.';
+  document.getElementById('adviceText').innerText = adv;
+  document.getElementById('detailText').innerText = 'جاوبت على ' + total + ' سؤال. إذا بدك تعيد، اضغط إعادة الاختبار.';
+  r.scrollIntoView({behavior:'smooth'});
+}
+function resetQuiz(){
+  document.getElementById('quizForm').reset();
+  document.getElementById('result').style.display='none';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
