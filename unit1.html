@@ -3,210 +3,419 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الوحدة 1: المنطق - شرح شامل - الصف العاشر</title>
+<title>الوحدة 1: المنطق الرياضي - رزمة عاشر - Math Master PRO</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://unpkg.com"></script>
 <style>
-- { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-body { background:#0f172a; color:white; min-height:100vh; line-height:1.9; }
-header { padding:22px 16px; text-align:center; background:linear-gradient(135deg,#4f46e5,#7c3aed); position:sticky; top:0; z-index:10; }
-header a { color:white; text-decoration:none; font-size:14px; opacity:.9; }
-header h1 { font-size:26px; margin-top:8px; }
-.container { max-width:850px; margin:0 auto; padding:18px; }
-.card { background:#1e293b; border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid #334155; }
-.card h2 { color:#a5b4fc; margin-bottom:12px; font-size:21px; }
-.card h3 { color:#fbbf24; margin:14px 0 8px; font-size:17px; }
-.card p { opacity:.95; margin-bottom:10px; }
-ul { margin:8px 18px 12px 0; }
-li { margin-bottom:6px; opacity:.95; }
-.example { background:#312e81; border-radius:12px; padding:14px; margin:12px 0; border:1px solid #6366f1; }
-.warn { background:#451a03; border:1px solid #f59e0b; border-radius:12px; padding:14px; margin:12px 0; }
-.tip { background:#064e3b; border:1px solid #10b981; border-radius:12px; padding:14px; margin:12px 0; }
-table { width:100%; border-collapse:collapse; margin:12px 0; background:#0f172a; border-radius:10px; overflow:hidden; }
-th,td { border:1px solid #334155; padding:10px; text-align:center; font-size:14px; }
-th { background:#4f46e5; }
-.btn { display:block; background:#4f46e5; color:white; text-align:center; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:12px; }
-.btn-back { background:#334155; }
-.btn-gold { background:#f59e0b; color:#111; }
+:root {
+  --bg: #0b1120;
+  --surface: rgba(30, 41, 59, 0.75);
+  --surface-solid: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.9;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
+                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  padding: 18px 20px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.header-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.unit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  margin: 16px 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.card p {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.card p b {
+  color: var(--text);
+}
+
+ul {
+  margin: 8px 20px 14px 0;
+  color: var(--text-muted);
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+li b {
+  color: var(--text);
+}
+
+/* Callout Boxes */
+.example, .warn, .tip {
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.example {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-right: 4px solid var(--primary);
+  color: var(--text);
+}
+
+.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-right: 4px solid var(--gold);
+  color: var(--text);
+}
+
+.tip {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-right: 4px solid var(--green);
+  color: var(--text);
+}
+
+.box-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.example .box-label { color: var(--accent); }
+.warn .box-label { color: var(--gold); }
+.tip .box-label { color: var(--green); }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  background: var(--surface-alt);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 11px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+th {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Actions */
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 600px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
-<a href="index.html">⬅ رجوع للرئيسية</a>
-<h1>📘 الوحدة 1: المنطق الرياضي</h1>
-<p>شرح شامل موسع جدا - الصف العاشر</p>
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-right"></i> رجوع للرئيسية
+      </a>
+      <button class="mode-btn" onclick="toggleMode()">
+        <i data-lucide="sun" id="modeIcon"></i>
+        <span id="modeText">الوضع النهاري</span>
+      </button>
+    </div>
+    <div class="header-title">
+      <i data-lucide="cpu" style="color: var(--accent); width: 28px; height: 28px;"></i>
+      <h1>الوحدة 1: المنطق الرياضي</h1>
+    </div>
+    <p class="header-desc">شرح شامل ومفصل لجميع مفاهيم الوحدة مع أمثلة امتحانات محلولة — رزمة الصف العاشر</p>
+  </div>
 </header>
+
 <div class="container">
 
-<div class="card">
-<h2>أولا: ما هو المنطق؟ ولماذا ندرسه؟</h2>
-<p>المنطق هو علم التفكير الصحيح. في المنطق ما في "يمكن" و "أظن"، في بس قيمتين: صادقة يعني صح، وكاذبة يعني خطأ.</p>
-<p>أول من وضع قواعد المنطق هو أرسطو قبل أكثر من 2300 سنة، وبعدين طوره علماء المسلمين مثل ابن سينا، وبعدين جورج بول حوله لجبر، وهو الأساس اللي انبنت عليه الحواسيب والجوالات اليوم: 0 و 1، صح وخطأ.</p>
-<p><b>أين نستخدم المنطق؟</b> في الرياضيات لإثبات النظريات، في البرمجة في الشروط، في القانون، وفي حياتنا لما نقرر أي شيء.</p>
-<div class="example">مثال من حياتك: لو صاحبك قالك "إذا ذاكرت، بتنجح" - المنطق بيعلمك متى بيكون صادق ومتى بيكون كاذب، بدقة.</div>
-</div>
+  <div class="card">
+    <div class="section-header">
+      <div class="unit-icon"><i data-lucide="help-circle"></i></div>
+      <h2>أولاً: ما هو المنطق؟ ولماذا ندرسه؟</h2>
+    </div>
+    <p>المنطق هو علم التفكير الصحيح. في المنطق الرياضي لا يوجد "ربما" أو "أظن"، بل هناك قيمتان فقط: <b>صادقة (ص)</b> وتعني صح، و<b>كاذبة (خ)</b> وتعني خطأ.</p>
+    <p>أول من وضع قواعد المنطق هو الفيلسوف أرسطو قبل أكثر من 2300 سنة، ثم طوره علماء المسلمين مثل ابن سينا، وبعد ذلك حوّله عالم الرياضيات جورج بول إلى جبر منطقي، وهو الأساس الذي بُنيت عليه الحواسيب والهواتف الذكية اليوم (نظام 0 و 1).</p>
+    <p><b>أين نستخدم المنطق؟</b> في الرياضيات لإثبات النظريات، وفي البرمجة لبناء الشروط، وفي القانون، وفي حياتنا اليومية لاتخاذ القرارات السليمة.</p>
+    <div class="example">
+      <div class="box-label"><i data-lucide="sparkles"></i> مثال من حياتك اليومية</div>
+      <div>إذا قال لك صديقك: "إذا درست جيداً، ستنجح" — علم المنطق يحدد بدقة متى يكون كلامه صادقاً ومتى يكون كاذباً.</div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>ثانيا: العبارة - الأساس كله</h2>
-<h3>تعريف العبارة</h3>
-<p>العبارة هي كل جملة خبرية، تخبرنا عن شيء، ويمكن الحكم عليها بأنها صادقة أو كاذبة، ولا يمكن أن تكون الاثنين مع بعض. نرمز لها بـ: ق، ك، ل، م.</p>
-<h3>شروط العبارة - 3 شروط</h3>
-<ul><li>تكون جملة كاملة</li><li>تكون خبرية، مش سؤال ولا أمر ولا تعجب ولا تمني</li><li>لها قيمة واحدة فقط: يا صح يا خطأ</li></ul>
-<h3>عبارات صادقة</h3>
-<div class="example">2 + 2 = 4<br>10 أكبر من 3<br>العدد 8 عدد زوجي<br>مجموع زوايا المثلث 180 درجة<br>العدد 13 عدد أولي</div>
-<h3>عبارات كاذبة</h3>
-<div class="example">2 + 2 = 5<br>العدد 9 عدد زوجي<br>مجموع زوايا المثلث 360 درجة<br>الدائرة لها 4 أضلاع</div>
-<h3>ليست عبارات - مع السبب</h3>
-<ul>
-<li>ما أجمل السماء! - تعجب، مش خبر</li>
-<li>هل ذهبت للمدرسة؟ - سؤال</li>
-<li>ادرس بجد - أمر</li>
-<li>ليت الشباب يعود - تمني</li>
-<li>س + 5 = 10 - عبارة مفتوحة، لأن س متغير، إذا س = 5 تصير صح، وإذا س = 3 تصير خطأ</li>
-</ul>
-<p><b>عبارة بسيطة:</b> فيها خبر واحد، مثال: العدد 6 زوجي.<br><b>عبارة مركبة:</b> فيها عبارتين أو أكثر مربوطين بأداة ربط، مثال: العدد 6 زوجي و أكبر من 4.</p>
-<p><b>القيمة الصوابية:</b> صادقة = ص أو T أو 1، كاذبة = خ أو F أو 0</p>
-</div>
+  <div class="card">
+    <div class="section-header">
+      <div class="unit-icon"><i data-lucide="file-text"></i></div>
+      <h2>ثانياً: العبارة الرياضية — الأساس كله</h2>
+    </div>
+    <h3><i data-lucide="bookmark"></i> تعريف العبارة</h3>
+    <p>العبارة هي كل جملة خبرية مفيدة تخبرنا عن شيء، ويمكن الحكم عليها بأنها صادقة أو كاذبة، ولا يمكن أن تكون صادقة وكاذبة معاً. ونرمز للعبارات بالحروف: <b>ق ، ك ، ل ، م</b>.</p>
 
-<div class="card">
-<h2>ثالثا: نفي العبارة</h2>
-<p>النفي هو عكس العبارة تماما. نرمز له بـ: ~ق أو ليس ق.</p>
-<table><tr><th>ق</th><th>~ق</th></tr><tr><td>ص</td><td>خ</td></tr><tr><td>خ</td><td>ص</td></tr></table>
-<div class="example">ق: العدد 12 يقبل على 3 - ص<br>~ق: العدد 12 لا يقبل على 3 - خ<br><br>ق: 7 + 7 = 15 - خ<br>~ق: 7 + 7 لا يساوي 15 - ص</div>
-<h3>نفي النفي</h3>
-<p>~(~ق) = ق، مثال: ليس ليس العدد 8 زوجي = العدد 8 زوجي</p>
-<h3>نفي الكل والبعض - مهم جدا للامتحان</h3>
-<div class="warn">نفي "كل" مش "كل ليس"، نفي "كل" هو "بعض ليس" أو "يوجد ليس".<br>مثال: نفي "كل الطلاب ناجحون" = "بعض الطلاب ليسوا ناجحين" = "يوجد طالب واحد على الأقل ليس ناجحا". لأنه عشان تكذب "كل"، بكفي واحد يخربها.<br><br>نفي "بعض" هو "كل ليس" أو "لا يوجد".<br>مثال: نفي "بعض الطلاب ناجحون" = "كل الطلاب ليسوا ناجحين".</div>
-<h3>نفي المقارنة</h3>
-<ul><li>نفي أكبر من = أصغر من أو يساوي</li><li>نفي أصغر من = أكبر من أو يساوي</li><li>نفي يساوي = لا يساوي</li><li>نفي أكبر من أو يساوي = أصغر من</li></ul>
-<p>مثال: نفي "س أكبر من 5" = "س أصغر من أو يساوي 5"، مش "س أصغر من 5"، لأنه ممكن س = 5.</p>
-</div>
+    <h3><i data-lucide="list-checks"></i> شروط العبارة (3 شروط)</h3>
+    <ul>
+      <li>أن تكون جملة مفيدة تامة المعنى.</li>
+      <li>أن تكون جملة خبرية (ليست سؤالاً ولا أمراً ولا تعجباً ولا تمنياً).</li>
+      <li>أن تحتمل قيمة صواب واحدة فقط: إما صادقة أو كاذبة.</li>
+    </ul>
 
-<div class="card">
-<h2>رابعا: الوصل - و</h2>
-<p>الوصل هو ربط عبارتين بـ "و". نرمز له بـ: ق و ك.</p>
-<p><b>متى يكون صادقا؟</b> بس لما العبارتين الاثنين صادقتين. إذا واحدة كاذبة، الوصل كله كاذب.</p>
-<table><tr><th>ق</th><th>ك</th><th>ق و ك</th></tr><tr><td>ص</td><td>ص</td><td>ص</td></tr><tr><td>ص</td><td>خ</td><td>خ</td></tr><tr><td>خ</td><td>ص</td><td>خ</td></tr><tr><td>خ</td><td>خ</td><td>خ</td></tr></table>
-<div class="example">8 زوجي و 8 أكبر من 5 = ص و ص = ص<br>8 زوجي و 8 أكبر من 20 = ص و خ = خ<br>9 زوجي و 9 أكبر من 5 = خ و ص = خ<br>9 زوجي و 9 أكبر من 20 = خ و خ = خ</div>
-<div class="tip">تشبيه: "و" مثل قفلين على باب، لازم تفتح الاثنين عشان تدخل. إذا قفل واحد مسكر، ما بتدخل.</div>
-<p>في الحياة: لما أبوك يقولك "إذا نجحت و حفظت القرآن، بجيبلك هدية" لازم تعمل الاثنين عشان تاخد الهدية.</p>
-</div>
+    <h3><i data-lucide="check-circle-2"></i> أمثلة على عبارات صادقة</h3>
+    <div class="example">
+      • 2 + 2 = 4<br>
+      • العدد 10 أكبر من 3<br>
+      • العدد 8 عدد زوجي<br>
+      • مجموع قياسات زوايا المثلث يساوي 180°<br>
+      • العدد 13 عدد أولي
+    </div>
 
-<div class="card">
-<h2>خامسا: الفصل - أو</h2>
-<p>الفصل هو ربط عبارتين بـ "أو". نرمز له بـ: ق أو ك.</p>
-<p><b>متى يكون صادقا؟</b> إذا كانت واحدة على الأقل صادقة. يكون كاذبا بس لما الاثنين كاذبتين.</p>
-<table><tr><th>ق</th><th>ك</th><th>ق أو ك</th></tr><tr><td>ص</td><td>ص</td><td>ص</td></tr><tr><td>ص</td><td>خ</td><td>ص</td></tr><tr><td>خ</td><td>ص</td><td>ص</td></tr><tr><td>خ</td><td>خ</td><td>خ</td></tr></table>
-<div class="example">8 زوجي أو 8 أكبر من 20 = ص أو خ = ص، لأنه وحدة صح بتكفي<br>9 زوجي أو 9 أكبر من 5 = خ أو ص = ص<br>9 زوجي أو 9 أكبر من 20 = خ أو خ = خ</div>
-<div class="tip">الفرق: "و" صارمة، بدها الكل صح. "أو" متساهلة، بكفي واحد صح. "أو" مثل عندك طريقين للمدرسة، بكفي واحد مفتوح عشان توصل.</div>
-<p>ملاحظة: في الرياضيات "أو" شاملة، بتقبل الاثنين مع بعض. مثال: "10 زوجي أو 10 أكبر من 5" صادقة، مع أنه الاثنين صح.</p>
-</div>
+    <h3><i data-lucide="x-circle"></i> أمثلة على عبارات كاذبة</h3>
+    <div class="example">
+      • 2 + 2 = 5<br>
+      • العدد 9 عدد زوجي<br>
+      • مجموع قياسات زوايا المثلث يساوي 360°<br>
+      • للدائرة 4 أضلاع
+    </div>
 
-<div class="card">
-<h2>سادسا: الاقتران - إذا ... فإن ... - أهم درس</h2>
-<p>الشكل: إذا ق، فإن ك. ق: المقدم، الشرط. ك: التالي، النتيجة.</p>
-<p><b>متى يكون كاذبا؟</b> بس في حالة واحدة: إذا كان المقدم صادقا، والتالي كاذبا. يعني وعدك وخلف وعده. في باقي الحالات الثلاث، صادق.</p>
-<table><tr><th>ق</th><th>ك</th><th>إذا ق فإن ك</th></tr><tr><td>ص</td><td>ص</td><td>ص</td></tr><tr><td>ص</td><td>خ</td><td>خ - الوحيدة الكاذبة</td></tr><tr><td>خ</td><td>ص</td><td>ص</td></tr><tr><td>خ</td><td>خ</td><td>ص</td></tr></table>
-<div class="example"><b>قصة الأب:</b> أبوك قالك "إذا نجحت، بشتريلك جوال"<br>1. نجحت واشترالك جوال - صادق<br>2. نجحت وما اشترالك - كاذب، خلف وعده<br>3. ما نجحت واشترالك - صادق، ما وعدك بشي، أعطاك هدية<br>4. ما نجحت وما اشترالك - صادق<br>هاي القصة هي المفتاح، إذا فهمتها، فهمت الاقتران كله.</div>
-<h3>أمثلة رياضية</h3>
-<ul>
-<li>إذا كان العدد يقبل على 4، فإن يقبل على 2 - ص، لأنه أي عدد يقبل على 4 لازم يقبل على 2</li>
-<li>إذا كان العدد يقبل على 2، فإن يقبل على 4 - خ، مثال مضاد: 6 يقبل على 2، لكن لا يقبل على 4. مثال مضاد واحد يكذب الاقتران كله.</li>
-<li>إذا كان المثلث متساوي الأضلاع، فإن زواياه متساوية - ص</li>
-</ul>
-<h3>العكس والمعكوس والنقيض</h3>
-<p>لأي اقتران "إذا ق فإن ك":</p>
-<ul>
-<li><b>العكس:</b> إذا ك فإن ق - مثال: إذا يقبل على 2، فإن يقبل على 4 - خطأ</li>
-<li><b>المعكوس:</b> إذا ليس ق، فإن ليس ك - مثال: إذا لا يقبل على 4، فإن لا يقبل على 2 - خطأ، مثال 6</li>
-<li><b>النقيض:</b> إذا ليس ك، فإن ليس ق - مثال: إذا لا يقبل على 2، فإن لا يقبل على 4 - صح، ودايما يساوي الأصلي</li>
-</ul>
-<div class="warn"><b>قاعدة مهمة جدا:</b> الاقتران ونقيضه لهما نفس القيمة دايما. أما العكس والمعكوس، ممكن يختلفوا عن الأصلي.</div>
-<h3>نفي الاقتران</h3>
-<p>نفي "إذا ق فإن ك" = "ق و ليس ك". عشان تكذب الاقتران، لازم تثبت أن الشرط تحقق، والنتيجة ما تحققت.<br>مثال: نفي "إذا ذاكرت، تنجح" = "ذاكرت و لم تنجح"</p>
-</div>
+    <h3><i data-lucide="alert-circle"></i> جمل ليست عبارات (مع السبب)</h3>
+    <ul>
+      <li><b>ما أجمل السماء!</b> — أسلوب تعجب، وليس جملة خبرية.</li>
+      <li><b>هل ذهبت إلى المدرسة؟</b> — أسلوب استفهام (سؤال).</li>
+      <li><b>ادرس بجد واجتهاد.</b> — أسلوب أمر.</li>
+      <li><b>ليت الشباب يعود يوماً.</b> — أسلوب تمنٍّ.</li>
+      <li><b>س + 5 = 10</b> — تُسمى <b>عبارة مفتوحة</b> لأن (س) متغير؛ فإذا كانت س = 5 أصبحت صادقة، وإذا كانت س = 3 أصبحت كاذبة.</li>
+    </ul>
 
-<div class="card">
-<h2>سابعا: التكافؤ - إذا وفقط إذا</h2>
-<p>الشكل: ق إذا وفقط إذا ك. يعني: إذا ق فإن ك، وإذا ك فإن ق، الاثنين مع بعض.</p>
-<p><b>متى يكون صادقا؟</b> لما العبارتين نفس القيمة: الاثنين صح أو الاثنين خطأ.</p>
-<table><tr><th>ق</th><th>ك</th><th>ق إذا وفقط إذا ك</th></tr><tr><td>ص</td><td>ص</td><td>ص</td></tr><tr><td>ص</td><td>خ</td><td>خ</td></tr><tr><td>خ</td><td>ص</td><td>خ</td></tr><tr><td>خ</td><td>خ</td><td>ص</td></tr></table>
-<div class="example">العدد زوجي إذا وفقط إذا باقي قسمته على 2 يساوي صفر - ص<br>المثلث متساوي الأضلاع إذا وفقط إذا زواياه متساوية - ص<br>العدد يقبل على 2 إذا وفقط إذا يقبل على 4 - خ، لأنه 6 يقبل على 2 لكن لا يقبل على 4</div>
-<p>تشبيه: التكافؤ مثل الميزان، لازم الكفتين متساويتين عشان يتوازن.</p>
-</div>
+    <p><b>العبارة البسيطة:</b> تتكون من جملة خبرية واحدة، مثل: "العدد 6 زوجي".<br>
+    <b>العبارة المركبة:</b> تتكون من عبارتين بسيطتين أو أكثر تربط بينهما أداة ربط، مثل: "العدد 6 زوجي <b>و</b> أكبر من 4".</p>
+    <p><b>رموز قيمة الصواب:</b> صادقة = (ص) أو (T) أو (1) ، كاذبة = (خ) أو (F) أو (0).</p>
+  </div>
 
-<div class="card">
-<h2>ثامنا: قوانين دي مورغان - مهمة جدا للامتحان</h2>
-<p>النفي بيوزع، وبيقلب الأداة: و بتصير أو، وأو بتصير و.</p>
-<div class="example"><b>القانون الأول:</b> نفي (ق و ك) = نفي ق أو نفي ك<br>مثال: نفي "8 زوجي و 8 أكبر من 5" = "8 ليس زوجي أو 8 ليس أكبر من 5"<br><br><b>القانون الثاني:</b> نفي (ق أو ك) = نفي ق و نفي ك<br>مثال: نفي "9 زوجي أو 9 أكبر من 20" = "9 ليس زوجي و 9 ليس أكبر من 20"</div>
-<div class="warn">مثال امتحان: نفي "ذهبت للمدرسة و ذاكرت دروسي" = "لم أذهب للمدرسة أو لم أذاكر دروسي". كثير طلاب بيغلطوا وبيقولوا "لم أذهب و لم أذاكر"، وهذا خطأ، لازم تقلب و لـ أو.</div>
-</div>
-
-<div class="card">
-<h2>تاسعا: التحصيل الحاصل والتناقض</h2>
-<h3>التحصيل الحاصل</h3>
-<p>عبارة مركبة، دايما صادقة، مهما كانت قيم عباراتها. مثال: ق أو نفي ق - دايما ص. مثال من الحياة: "إما أن تنجح أو لا تنجح" دايما صح.</p>
-<h3>التناقض</h3>
-<p>عبارة مركبة، دايما كاذبة. مثال: ق و نفي ق - دايما خ. مثال: "العدد زوجي و ليس زوجي في نفس الوقت" دايما خطأ.</p>
-<h3>التكافؤ المنطقي</h3>
-<p>عبارتين مختلفتين في الشكل، لكن لهما نفس القيمة في كل الحالات، بنقول عنهم متكافئتان. مثال: نفي (ق و ك) تكافئ (نفي ق أو نفي ك).</p>
-</div>
-
-<div class="card">
-<h2>عاشرا: جدول الصواب - كيف تحل أي مسألة</h2>
-<p>إذا عندك عبارة واحدة: سطرين: ص، خ<br>إذا عندك عبارتين: 4 أسطر: ص ص، ص خ، خ ص، خ خ<br>إذا عندك 3 عبارات: 8 أسطر</p>
-<h3>مثال محلول بالكامل: (ق و ك) أو نفي ق</h3>
-<table><tr><th>ق</th><th>ك</th><th>نفي ق</th><th>ق و ك</th><th>الناتج</th></tr><tr><td>ص</td><td>ص</td><td>خ</td><td>ص</td><td>ص</td></tr><tr><td>ص</td><td>خ</td><td>خ</td><td>خ</td><td>خ</td></tr><tr><td>خ</td><td>ص</td><td>ص</td><td>خ</td><td>ص</td></tr><tr><td>خ</td><td>خ</td><td>ص</td><td>خ</td><td>ص</td></tr></table>
-<div class="tip">نصيحة للامتحان: لا تحل في راسك، اكتب الجدول على ورقة، عمود عمود، بالترتيب. كثير طلاب بيعرفوا القواعد، لكن بيغلطوا لأنهم بيستعجلوا.</div>
-</div>
-
-<div class="card">
-<h2>حادي عشر: أمثلة امتحانات محلولة - 10 أمثلة</h2>
-<div class="example">
-1. ق ص، ك خ، أوجد: ق و ك = ص و خ = خ<br>
-2. ق ص، ك خ، أوجد: ق أو ك = ص أو خ = ص<br>
-3. ق ص، ك خ، أوجد: إذا ق فإن ك = إذا ص فإن خ = خ<br>
-4. ق خ، ك ص، أوجد: إذا ق فإن ك = إذا خ فإن ص = ص<br>
-5. نفي "العدد 15 فردي و يقبل على 3" = "العدد 15 ليس فردي أو لا يقبل على 3"<br>
-6. ق: 6 زوجي (ص)، ك: 6 أكبر من 10 (خ)، أوجد: نفي ق أو ك = خ أو خ = خ<br>
-7. هل "إذا كان العدد يقبل على 6، فإن يقبل على 3" صادقة؟ نعم، لأنه أي عدد يقبل على 6 لازم يقبل على 3.<br>
-8. هل "إذا كان العدد يقبل على 3، فإن يقبل على 6" صادقة؟ لا، مثال مضاد: 9 يقبل على 3، لكن لا يقبل على 6.<br>
-9. نفي "إذا ذاكرت، تنجح" = "ذاكرت و لم تنجح"<br>
-10. (ص و خ) أو (خ -> ص) = خ أو ص = ص
-</div>
-</div>
-
-<div class="card">
-<h2>ثاني عشر: أخطاء شائعة لازم تنتبه لها</h2>
-<ul>
-<li>الخلط بين "و" و "أو" في الجداول</li>
-<li>نسيان أن الاقتران كاذب بس لما المقدم صح والتالي خطأ</li>
-<li>نفي "كل" غلط، نفي "كل" هو "بعض ليس"</li>
-<li>نفي "و" غلط، لازم تقلبها لـ "أو"</li>
-<li>التفكير أن "إذا خ فإن خ" خطأ، هو صح، لأنه الشرط ما تحقق</li>
-<li>الاستعجال وعدم كتابة الجدول</li>
-<li>الخلط بين العكس والنقيض، النقيض فقط هو اللي يساوي الأصلي</li>
-</ul>
-</div>
-
-<div class="card">
-<h2>ثالث عشر: كيف تذاكر الوحدة؟</h2>
-<ul>
-<li>احفظ الجداول الخمسة: نفي، و، أو، إذا فإن، إذا وفقط إذا. هذول هم كل الوحدة.</li>
-<li>حل 20 سؤال جدول صواب بيدك</li>
-<li>حل أسئلة نفي، خاصة دي مورغان</li>
-<li>جرب تألف أمثلة من حياتك، مش بس من الكتاب</li>
-<li>اشرح لصاحبك، إذا قدرت تشرح، معناها فهمت</li>
-</ul>
-</div>
-
-<div class="card">
-<h2>أسئلة تدريبية - حاول تحلها بنفسك</h2>
-<p>1. حدد العبارة من بين: ما أجمل الجو؟ - هل نجحت؟ - 7 + 3 = 10<br>2. أوجد نفي: "كل الأعداد الفردية لا تقبل على 2"<br>3. إذا كانت ق ص، ك ص، ل خ، أوجد قيمة: (ق و ك) أو ل<br>4. إذا كانت ق خ، ك خ، أوجد قيمة: إذا ق فإن ك<br>5. نفي (ق أو ك) = ؟<br>6. أعط مثال مضاد لتكذيب: إذا كان العدد يقبل على 5، فإن يقبل على 10</p>
-<div class="tip">الأجوبة: 1. 7+3=10 هي العبارة. 2. بعض الأعداد الفردية تقبل على 2. 3. ص. 4. ص. 5. نفي ق و نفي ك. 6. العدد 15 يقبل على 5 لكن لا يقبل على 10.</div>
-</div>
-
-<a class="btn" href="unit2.html">الوحدة الجاية: الاقترانات ➡</a>
-<a class="btn btn-back" href="index.html">⬅ رجوع للرئيسية</a>
-<a class="btn btn-gold" href="quiz.html">📝 روح اختبر حالك في المنطق</a>
-</div>
-</body>
-</html>
+  <div class="card">
+    <div class="section-header">
