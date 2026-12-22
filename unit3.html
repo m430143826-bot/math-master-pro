@@ -3,244 +3,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الوحدة 3: الدائرة - شرح شامل موسع جدا - الصف العاشر</title>
+<title>الوحدة 3: الدائرة - رزمة عاشر - Math Master PRO</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://unpkg.com"></script>
 <style>
-- { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-body { background:#0f172a; color:white; min-height:100vh; line-height:2; }
-header { padding:22px 16px; text-align:center; background:linear-gradient(135deg,#dc2626,#ea580c); position:sticky; top:0; z-index:10; }
-header a { color:white; text-decoration:none; font-size:14px; opacity:.9; }
-header h1 { font-size:26px; margin-top:8px; }
-.container { max-width:850px; margin:0 auto; padding:18px; }
-.card { background:#1e293b; border-radius:16px; padding:22px; margin-bottom:16px; border:1px solid #334155; }
-.card h2 { color:#fca5a5; margin-bottom:12px; font-size:22px; }
-.card h3 { color:#fbbf24; margin:16px 0 8px; font-size:18px; }
-.card p { opacity:.95; margin-bottom:10px; }
-ul { margin:8px 18px 12px 0; }
-li { margin-bottom:7px; opacity:.95; }
-.example { background:#450a0a; border-radius:12px; padding:14px; margin:12px 0; border:1px solid #ef4444; }
-.warn { background:#451a03; border:1px solid #f59e0b; border-radius:12px; padding:14px; margin:12px 0; }
-.tip { background:#1e3a8a; border:1px solid #60a5fa; border-radius:12px; padding:14px; margin:12px 0; }
-table { width:100%; border-collapse:collapse; margin:12px 0; background:#0f172a; border-radius:10px; overflow:hidden; }
-th,td { border:1px solid #334155; padding:10px; text-align:center; font-size:14px; }
-th { background:#dc2626; }
-.btn { display:block; background:#dc2626; color:white; text-align:center; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:12px; }
-.btn-back { background:#334155; }
-.btn-gold { background:#f59e0b; color:#111; }
+:root {
+  --bg: #0b1120;
+  --surface: rgba(30, 41, 59, 0.75);
+  --surface-solid: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.9;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
+                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  padding: 18px 20px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.header-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.unit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  margin: 16px 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.card p {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.card p b {
+  color: var(--text);
+}
+
+ul {
+  margin: 8px 20px 14px 0;
+  color: var(--text-muted);
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+li b {
+  color: var(--text);
+}
+
+/* Callout Boxes */
+.example, .warn, .tip {
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.example {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-right: 4px solid var(--primary);
+  color: var(--text);
+}
+
+.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-right: 4px solid var(--gold);
+  color: var(--text);
+}
+
+.tip {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-right: 4px solid var(--green);
+  color: var(--text);
+}
+
+.box-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.example .box-label { color: var(--accent); }
+.warn .box-label { color: var(--gold); }
+.tip .box-label { color: var(--green); }
+
+.formula-center {
+  text-align: center;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+/* Actions */
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 600px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
-<a href="index.html">⬅ رجوع للرئيسية</a>
-<h1>📙 الوحدة 3: الدائرة</h1>
-<p>شرح شامل موسع جدا جدا - الصف العاشر</p>
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-right"></i> رجوع للرئيسية
+      </a>
+      <button class="mode-btn" onclick="toggleMode()">
+        <i data-lucide="sun" id="modeIcon"></i>
+        <span id="modeText">الوضع النهاري</span>
+      </button>
+    </div>
+    <div class="header-title">
+      <i data-lucide="circle-dot" style="color: var(--accent); width: 28px; height: 28px;"></i>
+      <h1>الوحدة 3: الدائرة</h1>
+    </div>
+    <p class="header-desc">شرح شامل وموسع لمعادلة الدائرة والزوايا والمماس والأوتار والقوس — رزمة الصف العاشر</p>
+  </div>
 </header>
+
 <div class="container">
 
-<div class="card">
-<h2>أولا: ما هي الدائرة؟ ولماذا ندرسها؟</h2>
-<p>الدائرة هي شكل هندسي، كل نقاطه تبعد نفس المسافة عن نقطة ثابتة تسمى المركز. هذه المسافة الثابتة تسمى نصف القطر.</p>
-<p>مثال من حياتك: الدولاب، الساعة، الصحن، العجلة، كلها دوائر. حتى حركة الكواكب حول الشمس تقريبا دائرية.</p>
-<p>الدائرة موجودة في كل مكان: في الهندسة، في الفيزياء، في التصميم، في الأقمار الصناعية، في الـ GPS.</p>
-<h3>عناصر الدائرة - لازم تحفظها كلها</h3>
-<ul>
-<li><b>المركز:</b> النقطة الثابتة في النص، نرمز لها بـ: م أو (هـ، ك).</li>
-<li><b>نصف القطر:</b> المسافة من المركز لأي نقطة على الدائرة، نرمز له بـ: نق أو ر. كل أنصاف الأقطار في نفس الدائرة متساوية.</li>
-<li><b>القطر:</b> قطعة مستقيمة تمر بالمركز، وطرفاها على الدائرة. القطر = 2 × نصف القطر. وهو أطول وتر في الدائرة.</li>
-<li><b>الوتر:</b> قطعة مستقيمة طرفاها على الدائرة، وما بتمر بالمركز بالضرورة. كل قطر هو وتر، لكن مش كل وتر هو قطر.</li>
-<li><b>القوس:</b> جزء من الدائرة، يعني جزء من المحيط.</li>
-<li><b>القطاع الدائري:</b> جزء من الدائرة محصور بين نصفين قطرين وقوس، مثل شريحة البيتزا.</li>
-<li><b>القطعة الدائرية:</b> جزء محصور بين وتر وقوس.</li>
-<li><b>المماس:</b> خط مستقيم يمس الدائرة في نقطة واحدة فقط، وما بيقطعها.</li>
-<li><b>القاطع:</b> خط مستقيم يقطع الدائرة في نقطتين.</li>
-<li><b>المحيط:</b> طول الدائرة كاملة، = 2 × ط × نق.</li>
-<li><b>المساحة:</b> = ط × نق تربيع.</li>
-</ul>
-<div class="example">دائرة نصف قطرها 5<br>القطر = 10<br>المحيط = 2 × 3.14 × 5 = 31.4<br>المساحة = 3.14 × 25 = 78.5</div>
-</div>
+  <div class="card">
+    <div class="section-header">
+      <div class="unit-icon"><i data-lucide="circle"></i></div>
+      <h2>أولاً: ما هي الدائرة؟ وعناصرها الأساسية</h2>
+    </div>
+    <p>الدائرة هي مجموعة جميع النقاط في المستوى التي تبعد بُعداً ثابتاً عن نقطة ثابتة تُسمى <b>المركز</b>، ويُسمى البُعد الثابت <b>نصف القطر</b>.</p>
 
-<div class="card">
-<h2>ثانيا: معادلة الدائرة - أهم درس في الوحدة</h2>
-<h3>الصورة القياسية</h3>
-<p>إذا كان مركز الدائرة (هـ، ك)، ونصف قطرها نق، فإن معادلتها هي:</p>
-<div class="example">(س - هـ) تربيع + (ص - ك) تربيع = نق تربيع</div>
-<p>هاي المعادلة جاية من نظرية فيثاغورس. أي نقطة (س، ص) على الدائرة، بعدها عن المركز يساوي نق، فحسب فيثاغورس: (الفرق في س) تربيع + (الفرق في ص) تربيع = نق تربيع.</p>
-<h3>حالة خاصة: المركز نقطة الأصل</h3>
-<p>إذا كان المركز (0، 0)، فإن المعادلة تصير أبسط:</p>
-<div class="example">س تربيع + ص تربيع = نق تربيع</div>
-<h3>أمثلة موسعة جدا</h3>
-<div class="example">
-مثال 1: مركزها (0،0)، نق = 4<br>المعادلة: س تربيع + ص تربيع = 16<br><br>
-مثال 2: مركزها (2، 3)، نق = 5<br>المعادلة: (س - 2) تربيع + (ص - 3) تربيع = 25<br><br>
-مثال 3: مركزها (-1، 4)، نق = 3<br>المعادلة: (س - (-1)) تربيع + (ص - 4) تربيع = 9<br>يعني: (س + 1) تربيع + (ص - 4) تربيع = 9<br>انتبه: - (-1) = +1.<br><br>
-مثال 4: مركزها (0، -2)، نق = 6<br>المعادلة: س تربيع + (ص + 2) تربيع = 36
-</div>
-<h3>كيف نجيب المركز ونصف القطر من المعادلة؟</h3>
-<p>إذا كانت المعادلة على الصورة القياسية، المركز واضح، ونصف القطر هو جذر الطرف الأيمن.</p>
-<div class="example">(س - 3) تربيع + (ص + 1) تربيع = 49<br>المركز: (3، -1)، لأن (س - 3) تعني هـ = 3، و (ص + 1) تعني (ص - (-1)) إذن ك = -1.<br>نق تربيع = 49، إذن نق = 7.<br><br>(س + 5) تربيع + ص تربيع = 36<br>المركز: (-5، 0)، نق = 6.</div>
-<div class="warn">أكبر خطأ: الطلاب بياخدوا المركز بنفس الإشارة. تذكر: في المعادلة (س - هـ)، هـ هي عكس الإشارة اللي جوا. إذا جوا (س - 3)، المركز 3. إذا جوا (س + 3)، المركز -3. إذا جوا (س - 0)، المركز 0.</div>
-<h3>الصورة العامة</h3>
-<p>أحيانا المعادلة بتكون مفتوحة، على الصورة:</p>
-<div class="example">س تربيع + ص تربيع + د س + هـ ص + و = 0</div>
-<p>عشان نجيب المركز ونصف القطر، بنكمل مربع، بنجمع ونطرح.</p>
-<p>القاعدة السريعة: المركز = (-د/2، -هـ/2)، ونق تربيع = (د/2) تربيع + (هـ/2) تربيع - و.</p>
-<div class="example">س تربيع + ص تربيع - 6س + 4ص - 12 = 0<br>د = -6، هـ = 4، و = -12<br>المركز: (-(-6)/2، -4/2) = (3، -2)<br>نق تربيع = 9 + 4 - (-12) = 25، إذن نق = 5<br>المعادلة القياسية: (س - 3) تربيع + (ص + 2) تربيع = 25</div>
-<h3>كيف نعرف إذا كانت النقطة على الدائرة، داخلها، خارجها؟</h3>
-<p>عوض النقطة في المعادلة:</p>
-<ul>
-<li>إذا طلع الطرف الأيسر = نق تربيع، النقطة على الدائرة.</li>
-<li>إذا طلع أصغر من نق تربيع، النقطة داخل الدائرة.</li>
-<li>إذا طلع أكبر من نق تربيع، النقطة خارج الدائرة.</li>
-</ul>
-<div class="example">الدائرة: س تربيع + ص تربيع = 25، نق = 5<br>النقطة (3،4): 9 + 16 = 25 = 25، على الدائرة.<br>النقطة (1،1): 1 + 1 = 2 أصغر من 25، داخل الدائرة.<br>النقطة (6،0): 36 أكبر من 25، خارج الدائرة.</div>
-</div>
+    <h3><i data-lucide="list-checks"></i> عناصر الدائرة الأساسية</h3>
+    <ul>
+      <li><b>المركز:</b> النقطة الثابتة في منتصف الدائرة، ونرمز لإحداثياتها بـ <b>(هـ ، ك)</b>.</li>
+      <li><b>نصف القطر (نق):</b> المسافة من المركز إلى أي نقطة على محيط الدائرة، وجميع أنصاف الأقطار متساوية.</li>
+      <li><b>القطر:</b> قطعة مستقيمة تصل بين نقطتين على الدائرة وتمر بالمركز، وهو أطول وتر فيها (<b>القطر = 2 × نق</b>).</li>
+      <li><b>الوتر:</b> قطعة مستقيمة تصل بين أي نقطتين على الدائرة دون أن تمر بالمركز بالضرورة.</li>
+      <li><b>القوس:</b> جزء متصل من محيط الدائرة.</li>
+      <li><b>القطاع الدائري:</b> جزء من مساحة الدائرة محصور بين نصفي قطرين وقوس (يشبه شريحة البيتزا).</li>
+      <li><b>المماس:</b> مستقيم يشترك مع الدائرة في نقطة واحدة فقط تُسمى <b>نقطة التماس</b>.</li>
+      <li><b>القاطع:</b> مستقيم يقطع الدائرة في نقطتين.</li>
+    </ul>
 
-<div class="card">
-<h2>ثالثا: الزوايا في الدائرة - الزاوية المركزية والمحيطية</h2>
-<h3>الزاوية المركزية</h3>
-<p>رأسها مركز الدائرة، وضلعاها نصفا قطر. قياسها يساوي قياس القوس المقابل لها.</p>
-<div class="example">إذا كان القوس 70 درجة، فإن الزاوية المركزية 70 درجة.</div>
-<h3>الزاوية المحيطية</h3>
-<p>رأسها على الدائرة، وضلعاها وتران. قياسها يساوي نصف قياس القوس المقابل لها، ويساوي نصف الزاوية المركزية المشتركة معها في نفس القوس.</p>
-<div class="example">إذا كان القوس 80 درجة، فإن الزاوية المحيطية 40 درجة.<br>إذا كانت الزاوية المركزية 100 درجة، فإن الزاوية المحيطية على نفس القوس 50 درجة.</div>
-<h3>نظريات مهمة جدا</h3>
-<ul>
-<li><b>النظرية 1:</b> الزاويتان المحيطيتان المشتركتان في نفس القوس متساويتان.</li>
-<li><b>النظرية 2:</b> الزاوية المحيطية المرسومة على القطر هي قائمة، 90 درجة. لأن القطر يقسم الدائرة لنصفين، كل قوس 180 درجة، نصفها 90.</li>
-<li><b>النظرية 3:</b> في الشكل الرباعي الدائري، كل زاويتين متقابلتين مجموعهما 180 درجة.</li>
-<li><b>النظرية 4:</b> الزاوية المماسية: الزاوية بين المماس والوتر تساوي الزاوية المحيطية في الجهة المقابلة.</li>
-</ul>
-<div class="example">شكل رباعي دائري، فيه زاوية 70 درجة، الزاوية المقابلة لها = 180 - 70 = 110 درجة.<br><br>مثلث مرسوم داخل دائرة، أحد أضلاعه قطر، فإن الزاوية المقابلة للقطر = 90 درجة، يعني المثلث قائم.</div>
-</div>
+    <div class="example">
+      <div class="box-label"><i data-lucide="sparkles"></i> مثال سريع: دائرة نصف قطرها نق = 5 سم</div>
+      <div>
+        • القطر = 2 × 5 = <b>10 سم</b><br>
+        • المحيط = 2 × ط × 5 = 10ط ≈ <b>31.4 سم</b><br>
+        • المساحة = ط × 5² = 25ط ≈ <b>78.5 سم²</b>
+      </div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>رابعا: المماس - شرح موسع</h2>
-<p>المماس هو خط مستقيم يمس الدائرة في نقطة واحدة فقط، تسمى نقطة التماس، ولا يقطع الدائرة.</p>
-<h3>خصائص المماس</h3>
-<ul>
-<li>نصف القطر الواصل لنقطة التماس عمودي على المماس. يعني الزاوية بينهم 90 درجة.</li>
-<li>من أي نقطة خارج الدائرة، بنقدر نرسم مماسين فقط، وطولاهما متساويان.</li>
-<li>المماسان من نفس النقطة الخارجية متساويان في الطول.</li>
-</ul>
-<div class="example">من نقطة خارج الدائرة، رسمنا مماسين، طول الأول 8، فإن طول الثاني 8 أيضا.</div>
-<h3>معادلة المماس</h3>
-<p>إذا كانت الدائرة مركزها (0،0)، ونق = نق، ونقطة التماس (س1، ص1)، فإن معادلة المماس هي:</p>
-<div class="example">س × س1 + ص × ص1 = نق تربيع</div>
-<p>إذا كانت الدائرة مركزها (هـ، ك)، فإن معادلة المماس هي:</p>
-<div class="example">(س - هـ)(س1 - هـ) + (ص - ك)(ص1 - ك) = نق تربيع</div>
-<div class="example">مثال: دائرة س تربيع + ص تربيع = 25، نقطة التماس (3،4)<br>معادلة المماس: 3س + 4ص = 25</div>
-<h3>طول المماس من نقطة خارجية</h3>
-<p>إذا كانت النقطة (س1، ص1) خارج الدائرة، ومركزها (هـ، ك)، ونق = نق، فإن طول المماس = جذر ( (س1 - هـ) تربيع + (ص1 - ك) تربيع - نق تربيع ). يعني جذر (مربع المسافة بين النقطة والمركز - مربع نصف القطر).</p>
-<div class="example">دائرة مركزها (0،0)، نق = 5، نقطة خارجية (10،0)<br>المسافة بين النقطة والمركز = 10<br>طول المماس = جذر (100 - 25) = جذر 75 = 5 جذر 3</div>
-</div>
+  <div class="card">
+    <div class="section-header">
+      <div class="unit-icon"><i data-lucide="function-square"></i></div>
+      <h2>ثانياً: معادلة الدائرة — أهم درس في الوحدة</h2>
+    </div>
 
-<div class="card">
-<h2>خامسا: الوتر والقاطع - شرح موسع</h2>
-<h3>الوتر</h3>
-<p>الوتر هو قطعة طرفاها على الدائرة. أطول وتر هو القطر.</p>
-<p><b>نظرية:</b> العمود النازل من المركز على الوتر ينصفه. يعني إذا نزلت عمود من المركز على وتر، بيقسمه لنصفين متساويين.</p>
-<p><b>نظرية عكسية:</b> المستقيم الواصل بين المركز ومنتصف الوتر عمودي على الوتر.</p>
-<div class="example">دائرة نق = 10، وتر طوله 12، أوجد بعد الوتر عن المركز.<br>نصف الوتر = 6، نق = 10، البعد = جذر (100 - 36) = جذر 64 = 8، حسب فيثاغورس.</div>
-<h3>القاطع</h3>
-<p>القاطع هو خط يقطع الدائرة في نقطتين.</p>
-<p><b>نظرية القاطع والمماس:</b> إذا رسمنا من نقطة خارجية مماس وقاطع، فإن مربع طول المماس = طول القاطع الكلي × طول الجزء الخارجي من القاطع.</p>
-<div class="example">مماس طوله 6، قاطع جزؤه الخارجي 4، طوله الكلي س<br>36 = س × 4، إذن س = 9.</div>
-<p><b>نظرية قاطعين:</b> إذا رسمنا من نقطة خارجية قاطعين، فإن حاصل ضرب القاطع الأول الكلي × جزؤه الخارجي = حاصل ضرب القاطع الثاني الكلي × جزؤه الخارجي.</p>
-<p><b>نظرية وترين متقاطعين داخل الدائرة:</b> إذا تقاطع وتران داخل الدائرة، فإن حاصل ضرب جزأي الوتر الأول = حاصل ضرب جزأي الوتر الثاني.</p>
-<div class="example">وتران تقاطعا، أجزاء الأول 3 و 8، أجزاء الثاني 4 و س<br>3 × 8 = 4 × س، 24 = 4س، س = 6.</div>
-</div>
+    <h3><i data-lucide="bookmark"></i> 1. الصورة القياسية لمعادلة الدائرة</h3>
+    <p>إذا كان مركز الدائرة <b>(هـ ، ك)</b> وطول نصف قطرها <b>نق</b>، فإن معادلتها القياسية هي:</p>
+    <div class="example formula-center">(س - هـ)² + (ص - ك)² = نق²</div>
+    <p>وإذا كان المركز هو نقطة الأصل <b>(0 ، 0)</b>، تُصبح المعادلة: <b>س² + ص² = نق²</b>.</p>
 
-<div class="card">
-<h2>سادسا: طول القوس ومساحة القطاع - قوانين مهمة</h2>
-<h3>طول القوس</h3>
-<p>إذا كانت الزاوية المركزية بالدرجات = هـ، ونصف القطر = نق، فإن طول القوس = (هـ / 360) × 2 ط نق.</p>
-<div class="example">نق = 10، الزاوية 90 درجة<br>طول القوس = (90/360) × 2 × 3.14 × 10 = 0.25 × 62.8 = 15.7</div>
-<h3>مساحة القطاع الدائري</h3>
-<p>مساحة القطاع = (هـ / 360) × ط × نق تربيع.</p>
-<div class="example">نق = 6، الزاوية 120 درجة<br>مساحة القطاع = (120/360) × 3.14 × 36 = (1/3) × 113.04 = 37.68</div>
-<h3>القياس الدائري - الراديان</h3>
-<p>في الرياضيات، أحيانا نقيس الزاوية بالراديان، مش بالدرجات. العلاقة: 180 درجة = ط راديان. 360 درجة = 2ط راديان. 90 درجة = ط/2 راديان. 60 درجة = ط/3 راديان.</p>
-<p>إذا كانت الزاوية بالراديان = هـ، فإن طول القوس = هـ × نق، ومساحة القطاع = 0.5 × هـ × نق تربيع.</p>
-<div class="example">زاوية 2 راديان، نق = 5<br>طول القوس = 2 × 5 = 10<br>مساحة القطاع = 0.5 × 2 × 25 = 25</div>
-</div>
+    <div class="example">
+      <div class="box-label"><i data-lucide="sparkles"></i> أمثلة على كتابة المعادلة وإيجاد المركز</div>
+      <div>
+        • <b>مركزها (0 ، 0) ونق = 4:</b> س² + ص² = 16<br>
+        • <b>مركزها (2 ، 3) ونق = 5:</b> (س - 2)² + (ص - 3)² = 25<br>
+        • <b>مركزها (-1 ، 4) ونق = 3:</b> (س + 1)² + (ص - 4)² = 9<br>
+        • <b>من المعادلة (س - 3)² + (ص + 1)² = 49:</b> المركز هو <b>(3 ، -1)</b> ونصف القطر <b>نق = 7</b>.
+      </div>
+    </div>
 
-<div class="card">
-<h2>سابعا: الدائرة في المستوى الإحداثي - مواضع النقاط والخطوط</h2>
-<h3>موضع نقطة بالنسبة لدائرة</h3>
-<p>عندنا 3 احتمالات: على الدائرة، داخلها، خارجها. شرحناها فوق، بنعوض النقطة في المعادلة.</p>
-<h3>موضع خط بالنسبة لدائرة</h3>
-<p>عندنا 3 احتمالات:</p>
-<ul>
-<li><b>قاطع:</b> يقطع الدائرة في نقطتين، إذا كان بعد الخط عن المركز أصغر من نق.</li>
-<li><b>مماس:</b> يمس الدائرة في نقطة واحدة، إذا كان بعد الخط عن المركز يساوي نق.</li>
-<li><b>لا يقطع:</b> إذا كان بعد الخط عن المركز أكبر من نق.</li>
-</ul>
-<div class="example">دائرة مركزها (0،0)، نق = 5، خط ص = 3<br>بعد الخط عن المركز = 3، أصغر من 5، إذن قاطع.<br>خط ص = 5، بعده = 5 = نق، إذن مماس.<br>خط ص = 7، بعده = 7 أكبر من 5، إذن لا يقطع.</div>
-<h3>موضع دائرتين</h3>
-<p>دائرتين ممكن يكونوا:</p>
-<ul>
-<li>منفصلتين، المسافة بين المركزين أكبر من مجموع نصف القطرين.</li>
-<li>متماستين من الخارج، المسافة = مجموع نصف القطرين.</li>
-<li>متقاطعتين في نقطتين، المسافة أصغر من المجموع وأكبر من الفرق.</li>
-<li>متماستين من الداخل، المسافة = الفرق بين نصف القطرين.</li>
-<li>واحدة داخل الثانية، المسافة أصغر من الفرق.</li>
-<li>متحدتين في المركز، نفس المركز، نسميها متحدة المركز.</li>
-</ul>
-</div>
+    <div class="warn">
+      <div class="box-label"><i data-lucide="alert-triangle"></i> خطأ شائع انتبه منه</div>
+      <div>عند استخراج إحداثيات المركز (هـ ، ك) من الصورة القياسية، <b>اعكس الإشارة</b> داخل الأقواس: فإذا كانت (س - 3) فالإحداثي هو +3، وإذا كانت (ص + 1) فالإحداثي هو -1.</div>
+    </div>
 
-<div class="card">
-<h2>ثامنا: أمثلة امتحانات محلولة - 12 مثال</h2>
-<div class="example">
-1. أوجد معادلة دائرة مركزها (1، -2)، نق = 4: (س - 1) تربيع + (ص + 2) تربيع = 16<br>
-2. أوجد مركز ونق: (س + 2) تربيع + (ص - 5) تربيع = 81: المركز (-2، 5)، نق = 9<br>
-3. أوجد معادلة دائرة مركزها (0،0) وتمر بالنقطة (3،4): نق = جذر (9+16)=5، المعادلة: س تربيع + ص تربيع = 25<br>
-4. هل النقطة (2،2) على الدائرة س تربيع + ص تربيع = 16؟ 4+4=8 أصغر من 16، إذن داخل.<br>
-5. أوجد محيط ومساحة دائرة نق = 7: المحيط = 43.96، المساحة = 153.86<br>
-6. دائرة نق = 10، وتر طوله 16، أوجد بعده عن المركز: نصف الوتر 8، البعد = جذر (100-64)=6<br>
-7. زاوية محيطية 35 درجة على نفس قوس زاوية مركزية، أوجد المركزية: 70 درجة.<br>
-8. شكل رباعي دائري فيه زاوية 80، المقابلة لها = 100.<br>
-9. قاطع ومماس: مماس 8، جزء خارجي 4، القاطع الكلي = 64/4=16.<br>
-10. وتران متقاطعان: 5×6 = 3×س، س=10.<br>
-11. طول قوس: نق=9، زاوية 60: طول القوس = (60/360)×2×3.14×9=9.42<br>
-12. أوجد معادلة مماس للدائرة س تربيع + ص تربيع = 25 عند (4،3): 4س + 3ص = 25
-</div>
-</div>
+    <h3><i data-lucide="layers"></i> 2. الصورة العامة لمعادلة الدائرة</h3>
+    <p>تُكتب على الصورة: <b>س² + ص² + د س + هـ ص + و = 0</b>. لإيجاد المركز ونصف القطر مباشرة:</p>
+    <div class="example">
+      • <b>المركز:</b> (-د / 2 ، -هـ / 2)<br>
+      • <b>نصف القطر (نق):</b> √[ (د / 2)² + (هـ / 2)² - و ]
+    </div>
 
-<div class="card">
-<h2>تاسعا: أخطاء شائعة</h2>
-<ul>
-<li>أخذ المركز بنفس الإشارة، لازم تعكس الإشارة.</li>
-<li>نسيان تربيع نصف القطر في المعادلة.</li>
-<li>الخلط بين الزاوية المركزية والمحيطية، المحيطية نصف المركزية.</li>
-<li>الخلط بين القطر ونصف القطر في المحيط والمساحة.</li>
-<li>نسيان أن المماس عمودي على نصف القطر عند نقطة التماس.</li>
-<li>الخلط بين طول القوس ومساحة القطاع.</li>
-<li>نسيان أن القطر هو أطول وتر.</li>
-<li>نسيان أن الزاوية على القطر قائمة.</li>
-</ul>
-</div>
+    <h3><i data-lucide="map-pin"></i> 3. موضع نقطة بالنسبة لدائرة</h3>
+    <p>نعوّض إحداثيات النقطة (س₁ ، ص₁) في الطرف الأيمن من معادلة الدائرة ونقارن الناتج مع <b>نق²</b>:</p>
+    <ul>
+      <li>إذا كان الناتج <b>= نق²</b> ⇐ النقطة تقع <b>على الدائرة</b>.</li>
 
-<div class="card">
-<h2>عاشرا: كيف تذاكر الوحدة؟</h2>
-<ul>
-<li>احفظ معادلة الدائرة القياسية، هي أساس كل الوحدة.</li>
-<li>ارسم دائرة بيدك، وحدد عليها كل العناصر: مركز، نق، قطر، وتر، مماس، قاطع، قوس.</li>
-<li>حل 20 سؤال معادلة دائرة، 10 إيجاد معادلة، 10 إيجاد مركز ونق.</li>
-<li>حل أسئلة زوايا، خاصة المحيطية والمركزية والرباعي الدائري.</li>
-<li>احفظ قوانين طول القوس ومساحة القطاع.</li>
-<li>تدرب على فيثاغورس، لأنه بيجي كثير مع الوتر والمماس.</li>
-</ul>
-</div>
-
-<div class="card">
-<h2>أسئلة تدريبية</h2>
-<p>1. أوجد معادلة دائرة مركزها (-3، 2)، نق = 6<br>2. أوجد مركز ونق: (س - 4) تربيع + (ص + 3) تربيع = 100<br>3. هل النقطة (5،0) على الدائرة س تربيع + ص تربيع = 25؟<br>4. دائرة نق = 13، وتر طوله 24، أوجد بعده عن المركز<br>5. زاوية مركزية 120 درجة، أوجد المحيطية على نفس القوس<br>6. شكل رباعي دائري فيه زاوية 95، أوجد المقابلة لها<br>7. أوجد طول قوس نق = 12، زاوية 90 درجة</p>
-<div class="tip">الأجوبة: 1. (س+3) تربيع + (ص-2) تربيع = 36. 2. المركز (4، -3)، نق=10. 3. نعم، 25=25، على الدائرة. 4. نصف الوتر 12، البعد = جذر (169-144)=5. 5. 60 درجة. 6. 85 درجة. 7. 18.84.</div>
-</div>
-
-<a class="btn" href="unit2.html">⬅ الوحدة اللي قبلها: الاقترانات</a>
-<a class="btn" href="unit4.html">الوحدة الجاية: المثلثية ➡</a>
-<a class="btn btn-back" href="index.html">⬅ رجوع للرئيسية</a>
-<a class="btn btn-gold" href="quiz.html">📝 روح اختبر حالك في الدائرة</a>
-</div>
-</body>
-</html>
