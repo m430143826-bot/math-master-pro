@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الوحدة 6: الإحصاء والاحتمالات - رزمة عاشر - Math Master PRO</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -22,291 +20,49 @@
   --green: #10b981;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
-                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
-  min-height: 100vh;
-}
-
-/* Header */
-header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.unit-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.card h2 {
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.card h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gold);
-  margin: 16px 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.card p {
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-
-.card p b {
-  color: var(--text);
-}
-
-ul {
-  margin: 8px 20px 14px 0;
-  color: var(--text-muted);
-}
-
-li {
-  margin-bottom: 6px;
-  font-size: 15px;
-}
-
-li b {
-  color: var(--text);
-}
-
-/* Callout Boxes */
-.example, .warn, .tip {
-  border-radius: 14px;
-  padding: 15px 18px;
-  margin: 14px 0;
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.example {
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-right: 4px solid var(--primary);
-  color: var(--text);
-}
-
-.warn {
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  border-right: 4px solid var(--gold);
-  color: var(--text);
-}
-
-.tip {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-right: 4px solid var(--green);
-  color: var(--text);
-}
-
-.box-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 800;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.example .box-label { color: var(--accent); }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.9; min-height: 100vh; }
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 900px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 900px; margin: auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.section-header { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.card h2 { color: var(--text); font-size: 20px; font-weight: 800; }
+.card h3 { color: var(--gold); margin: 16px 0 8px; font-size: 17px; font-weight: 800; }
+.card p { color: var(--text-muted); margin-bottom: 10px; font-size: 15px; }
+.card p b, li b { color: var(--text); }
+ul { margin: 8px 20px 14px 0; color: var(--text-muted); }
+li { margin-bottom: 6px; font-size: 15px; }
+.example, .warn, .tip { border-radius: 14px; padding: 15px 18px; margin: 14px 0; font-size: 15px; line-height: 1.85; color: var(--text); }
+.example { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-right: 4px solid var(--primary); }
+.warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-right: 4px solid var(--gold); }
+.tip { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-right: 4px solid var(--green); }
+.box-label { font-weight: 800; margin-bottom: 6px; font-size: 14px; color: var(--accent); }
 .warn .box-label { color: var(--gold); }
 .tip .box-label { color: var(--green); }
-
-/* Actions */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 14px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-green {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 600px) {
-  .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 14px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; border: none; cursor: pointer; width: 100%; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -314,90 +70,124 @@ svg.lucide {
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
-      </a>
-      <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
-        <span id="modeText">الوضع النهاري</span>
-      </button>
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
-    <div class="header-title">
-      <i data-lucide="pie-chart" style="color: var(--accent); width: 28px; height: 28px;"></i>
-      <h1>الوحدة 6: الإحصاء والاحتمالات</h1>
-    </div>
+    <div class="header-title"><h1>الوحدة 6: الإحصاء والاحتمالات</h1></div>
     <p class="header-desc">شرح شامل ومفصل لتنظيم البيانات ومقاييس النزعة المركزية والتشتت والاحتمالات — رزمة عاشر</p>
   </div>
 </header>
 
 <div class="container">
-
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="help-circle"></i></div>
-      <h2>أولاً: ما هو الإحصاء؟ وأنواع البيانات</h2>
-    </div>
-    <p>الإحصاء هو علم جمع البيانات وتنظيمها وعرضها وتحليلها وتفسيرها لاتخاذ قرارات دقيقة مبنية على أرقام وحقائق.</p>
-
-    <h3><i data-lucide="database"></i> أنواع البيانات والمجتمع والعينة</h3>
+    <div class="section-header"><h2>أولاً: أنواع البيانات والمجتمع والعينة</h2></div>
     <ul>
       <li><b>البيانات الكمية (العددية):</b> تُقاس بالأرقام، مثل: الدرجات، الأطوال، الأوزان، وعدد الطلاب.</li>
       <li><b>البيانات النوعية (الوصفية):</b> تُعبر عن صفات غير رقمية، مثل: اللون المفضل، فصيلة الدم، أو اسم المدينة.</li>
-      <li><b>المجتمع الإحصائي:</b> جميع الأفراد أو العناصر محل الدراسة (مثل: جميع طلبة الصف العاشر).</li>
-      <li><b>العينة:</b> جزء مختار من المجتمع الإحصائي لتمثيله ودراسته.</li>
+      <li><b>المجتمع الإحصائي:</b> جميع الأفراد أو العناصر محل الدراسة، بينما <b>العينة</b> هي جزء مختار من المجتمع لتمثيله.</li>
     </ul>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="table"></i></div>
-      <h2>ثانياً: تنظيم البيانات وتمثيلها بيانياً</h2>
-    </div>
+    <div class="section-header"><h2>ثانياً: تنظيم البيانات وتمثيلها بيانياً</h2></div>
     <ul>
-      <li><b>الجداول التكرارية والفئات:</b> تُستخدم لتنظيم البيانات الكثيرة في فئات متساوية الطول؛ حيث <b>مركز الفئة = (الحد الأدنى + الحد الأعلى) ÷ 2</b>.</li>
-      <li><b>المدرج والمضلع التكراري:</b> المدرج أعمدة متلاصقة للفئات المتصلة، والمضلع يصل بين مراكز الفئات.</li>
-      <li><b>القطاعات الدائرية:</b> زاوية القطاع = <b>(التكرار ÷ مجموع التكرارات) × 360°</b>.</li>
+      <li><b>مركز الفئة:</b> (الحد الأدنى + الحد الأعلى) ÷ 2.</li>
+      <li><b>زاوية القطاع الدائري:</b> (التكرار ÷ مجموع التكرارات) × 360°.</li>
       <li><b>مخطط الساق والأوراق:</b> الساق يمثل منزلة العشرات والأوراق تمثل منزلة الآحاد.</li>
     </ul>
-
     <div class="example">
-      <div class="box-label"><i data-lucide="sparkles"></i> مثال على زاوية القطاع الدائري</div>
-      <div>في استطلاع شمل 40 طالباً، فضّل 10 طلاب اللون الأحمر:<br>
-      زاوية قطاع اللون الأحمر = (10 ÷ 40) × 360° = <b>90°</b>.</div>
+      <div class="box-label">مثال: زاوية القطاع الدائري</div>
+      <div>في استطلاع شمل 40 طالباً، فضّل 10 طلاب اللون الأحمر ⇐ زاوية القطاع = (10 ÷ 40) × 360° = <b>90°</b>.</div>
     </div>
   </div>
-
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="align-center"></i></div>
-      <h2>ثالثاً: مقاييس النزعة المركزية (المتوسط، الوسيط، المنوال)</h2>
-    </div>
-
-    <h3><i data-lucide="calculator"></i> 1. المتوسط الحسابي</h3>
-    <p><b>المتوسط الحسابي = مجموع القيم ÷ عددها</b> (وللجداول التكرارية: مجموع حاصل ضرب كل قيمة أو مركز فئة في تكرارها ÷ مجموع التكرارات).</p>
-
-    <h3><i data-lucide="arrow-up-down"></i> 2. الوسيط</h3>
-    <p>هو القيمة التي تتوسط البيانات <b>بعد ترتيبها تصاعدياً أو تنازلياً</b>. إذا كان عدد القيم زوجياً، فالوسيط هو متوسط القيمتين الواقعتين في المنتصف.</p>
-
-    <h3><i data-lucide="repeat"></i> 3. المنوال</h3>
-    <p>هو القيمة الأكثر تكراراً بين البيانات (وقد يوجد منوال واحد، أو منوالان، أو لا يوجد منوال إذا تساوت التكرارات).</p>
-
+    <div class="section-header"><h2>ثالثاً: مقاييس النزعة المركزية (المتوسط، الوسيط، المنوال)</h2></div>
+    <ul>
+      <li><b>المتوسط الحسابي (س̄):</b> مجموع القيم ÷ عددها (وللجداول التكرارية: مجموع [مركز الفئة × التكرار] ÷ مجموع التكرارات).</li>
+      <li><b>الوسيط:</b> القيمة التي تتوسط البيانات <b>بعد ترتيبها</b> تصاعدياً أو تنازلياً (وإذا كان العدد زوجياً نأخذ متوسط القيمتين الوسطيين).</li>
+      <li><b>المنوال:</b> القيمة الأكثر تكراراً بين البيانات.</li>
+    </ul>
     <div class="warn">
-      <div class="box-label"><i data-lucide="alert-triangle"></i> انتبه في الامتحان</div>
-      <div>لا تنسَ <b>ترتيب البيانات</b> من الأصغر إلى الأكبر قبل استخراج الوسيط! كما أن الوسيط هو المقياس الأنسب عندما تحتوي البيانات على <b>قيم متطرفة (شاذة)</b>.</div>
+      <div class="box-label">قاعدة الامتحان</div>
+      <div>الوسيط هو المقياس الأنسب لتمثيل البيانات عندما تحتوي على <b>قيم متطرفة (شاذة)</b>، ولا تنسَ الترتيب قبل حسابه!</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="bar-chart-2"></i></div>
-      <h2>رابعاً: مقاييس التشتت (المدى، التباين، الانحراف المعياري)</h2>
-    </div>
+    <div class="section-header"><h2>رابعاً: مقاييس التشتت (المدى، التباين، الانحراف المعياري)</h2></div>
     <ul>
       <li><b>المدى:</b> أكبر قيمة - أصغر قيمة.</li>
-      <li><b>المدى الربيعي:</b> الربيع الثالث (وسيط النصف الأعلى) - الربيع الأول (وسيط النصف الأدنى).</li>
       <li><b>التباين (ع²):</b> مجموع مربعات انحرافات القيم عن متوسطها الحسابي مقسوماً على عدد القيم: <b>مجموع (س - س̄)² ÷ ن</b>.</li>
-      <li><b>الانحراف المعياري (ع):</b> الجذر التربيعي الموجب للتباين: <b>ع = √التباين</b>.</li>
+      <li><b>الانحراف المعياري (ع):</b> الجذر التربيعي الموجب للتباين: <b>ع = √التباين</b> (والتباين = ع²).</li>
     </ul>
-
     <div class="example">
+      <div class="box-label">مثال: احسب التباين والانحراف المعياري للقيم: 2 ، 4 ، 6 ، 8</div>
+      <div>
+        • المتوسط الحسابي (س̄) = (2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = <b>5</b>.<br>
+        • مربعات الانحرافات: (2-5)² + (4-5)² + (6-5)² + (8-5)² = 9 + 1 + 1 + 9 = <b>20</b>.<br>
+        • التباين (ع²) = 20 ÷ 4 = <b>5</b> &nbsp;|&nbsp; الانحراف المعياري (ع) = <b>√5 ≈ 2.24</b>.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header"><h2>خامساً: قوانين الاحتمالات</h2></div>
+    <ul>
+      <li><b>احتمال الحادث ل(ح):</b> عدد عناصر الحادث ÷ عدد عناصر الفضاء العيني (<b>0 ≤ ل(ح) ≤ 1</b>).</li>
+      <li><b>الحادث المستحيل:</b> احتماله = <b>0</b> &nbsp;|&nbsp; <b>الحادث الأكيد:</b> احتماله = <b>1</b>.</li>
+      <li><b>احتمال المتممة:</b> <b>ل(ح̄) = 1 - ل(ح)</b>.</li>
+      <li><b>قانون الاتحاد:</b> <b>ل(ح₁ ∪ ح₂) = ل(ح₁) + ل(ح₂) - ل(ح₁ ∩ ح₂)</b>.</li>
+      <li><b>الحادثان المتنافيان:</b> لا يقعان معاً، أي <b>ل(ح₁ ∩ ح₂) = 0</b>، ويكون <b>ل(ح₁ ∪ ح₂) = ل(ح₁) + ل(ح₂)</b>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="section-header"><h2>سادساً: مسائل امتحانات محلولة</h2></div>
+    <div class="example">
+      1. أوجد المتوسط الحسابي والوسيط والمنوال للقيم: 7 ، 3 ، 5 ، 7 ، 8:<br>
+      • المتوسط = (7 + 3 + 5 + 7 + 8) ÷ 5 = 30 ÷ 5 = <b>6</b>.<br>
+      • الترتيب: 3 ، 5 ، 7 ، 7 ، 8 ⇐ الوسيط = <b>7</b> ، المنوال = <b>7</b>.<br>
+      2. إذا كان التباين لمجموعة قيم يساوي 36، فما الانحراف المعياري؟ ⇐ √36 = <b>6</b>.<br>
+      3. عند إلقاء حجر نرد منتظم مرة واحدة، ما احتمال ظهور عدد زوجي أكبر من 2؟<br>
+      الأعداد الزوجية الأكبر من 2 هي {4 ، 6} (عنصران من 6) ⇐ الاحتمال = 2 ÷ 6 = <b>1/3</b>.<br>
+      4. إذا كان ل(ح₁) = 0.4 ، ل(ح₂) = 0.5 ، ل(ح₁ ∩ ح₂) = 0.15، أوجد ل(ح₁ ∪ ح₂):<br>
+      ل(ح₁ ∪ ح₂) = 0.4 + 0.5 - 0.15 = <b>0.75</b>.
+    </div>
+  </div>
+
+  <div class="actions-grid">
+    <button class="btn btn-green" onclick="markUnitDone()">أتممت الوحدة السادسة (+50 XP)</button>
+    <a class="btn btn-gold" href="quiz.html">ابدأ الاختبار الشامل النهائي</a>
+    <a class="btn" href="reports.html">عرض تقارير أدائي</a>
+    <a class="btn btn-secondary" href="index.html">رجوع للوحة التحكم</a>
+  </div>
+</div>
+
+<script>
+function markUnitDone() {
+  let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"الوحدة 6: الإحصاء","link":"unit6.html"}');
+  if (!d.done.includes(6)) {
+    d.done.push(6);
+    d.xp += 50;
+    d.last = 'الاختبار الشامل';
+    d.link = 'quiz.html';
+    localStorage.setItem('mmp', JSON.stringify(d));
+    alert('مبارك! أتممت جميع وحدات رزمة الصف العاشر وحصلت على +50 XP.');
+  } else {
+    alert('لقد سجلت إتمام هذه الوحدة مسبقاً!');
+  }
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+</script>
+</body>
+</html>
