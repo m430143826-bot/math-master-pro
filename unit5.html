@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الوحدة 5: المصفوفات - رزمة عاشر - Math Master PRO</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -22,308 +20,50 @@
   --green: #10b981;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
-                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
-  min-height: 100vh;
-}
-
-/* Header */
-header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.unit-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.card h2 {
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.card h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gold);
-  margin: 16px 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.card p {
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-
-.card p b {
-  color: var(--text);
-}
-
-ul {
-  margin: 8px 20px 14px 0;
-  color: var(--text-muted);
-}
-
-li {
-  margin-bottom: 6px;
-  font-size: 15px;
-}
-
-li b {
-  color: var(--text);
-}
-
-/* Callout Boxes */
-.example, .warn, .tip {
-  border-radius: 14px;
-  padding: 15px 18px;
-  margin: 14px 0;
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.example {
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-right: 4px solid var(--primary);
-  color: var(--text);
-}
-
-.warn {
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  border-right: 4px solid var(--gold);
-  color: var(--text);
-}
-
-.tip {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-right: 4px solid var(--green);
-  color: var(--text);
-}
-
-.box-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 800;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.example .box-label { color: var(--accent); }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.9; min-height: 100vh; }
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 900px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 900px; margin: auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.section-header { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.card h2 { color: var(--text); font-size: 20px; font-weight: 800; }
+.card h3 { color: var(--gold); margin: 16px 0 8px; font-size: 17px; font-weight: 800; }
+.card p { color: var(--text-muted); margin-bottom: 10px; font-size: 15px; }
+.card p b, li b { color: var(--text); }
+ul { margin: 8px 20px 14px 0; color: var(--text-muted); }
+li { margin-bottom: 6px; font-size: 15px; }
+.example, .warn, .tip { border-radius: 14px; padding: 15px 18px; margin: 14px 0; font-size: 15px; line-height: 1.85; color: var(--text); }
+.example { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-right: 4px solid var(--primary); }
+.warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-right: 4px solid var(--gold); }
+.tip { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-right: 4px solid var(--green); }
+.box-label { font-weight: 800; margin-bottom: 6px; font-size: 14px; color: var(--accent); }
 .warn .box-label { color: var(--gold); }
 .tip .box-label { color: var(--green); }
-
-/* Matrix Display Box */
-.matrix-box {
-  display: inline-block;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-right: 3px solid var(--accent);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  padding: 6px 14px;
-  margin: 4px 6px;
-  font-weight: 800;
-  vertical-align: middle;
-  text-align: center;
-  line-height: 1.5;
-  letter-spacing: 2px;
-}
-
-/* Actions */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 14px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-green {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 600px) {
-  .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.matrix-box { display: inline-block; background: var(--surface-alt); border: 1px solid var(--border); border-right: 3px solid var(--accent); border-left: 3px solid var(--accent); border-radius: 8px; padding: 6px 14px; margin: 4px 6px; font-weight: 800; vertical-align: middle; text-align: center; line-height: 1.5; letter-spacing: 2px; }
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 14px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; border: none; cursor: pointer; width: 100%; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -331,78 +71,120 @@ svg.lucide {
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
-      </a>
-      <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
-        <span id="modeText">الوضع النهاري</span>
-      </button>
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
-    <div class="header-title">
-      <i data-lucide="grid-3x3" style="color: var(--accent); width: 28px; height: 28px;"></i>
-      <h1>الوحدة 5: المصفوفات</h1>
-    </div>
+    <div class="header-title"><h1>الوحدة 5: المصفوفات</h1></div>
     <p class="header-desc">شرح شامل وموسع للرتبة وأنواع المصفوفات والعمليات عليها والمحددات والنظير الضربي — رزمة عاشر</p>
   </div>
 </header>
 
 <div class="container">
-
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="help-circle"></i></div>
-      <h2>أولاً: ما هي المصفوفة؟ ولماذا ندرسها؟</h2>
-    </div>
-    <p>المصفوفة هي تنظيم مستطيل الشكل من الأعداد الحقيقية مرتبة في <b>صفوف أفقية</b> و<b>أعمدة رأسية</b> ومحصورة بين قوسين.</p>
-    <p>تُستخدم المصفوفات في حياتنا اليومية في جداول البيانات والدرجات، وفي علوم الحاسوب ومعالجة الصور الرقمية، والذكاء الاصطناعي، وأنظمة الملاحة (GPS).</p>
+    <div class="section-header"><h2>أولاً: تعريف المصفوفة ورتبتها ومواقع العناصر</h2></div>
+    <p>المصفوفة هي تنظيم مستطيل الشكل من الأعداد الحقيقية مرتبة في <b>صفوف أفقية</b> و<b>أعمدة رأسية</b> ومحصورة بين قوسين، وتُكتب رتبتها على الصورة <b>(عدد الصفوف × عدد الأعمدة)</b>.</p>
     <div class="example">
-      <div class="box-label"><i data-lucide="sparkles"></i> مثال لمصفوفة من الرتبة 2 × 3 (صفان و 3 أعمدة)</div>
+      <div class="box-label">مثال: المصفوفة ب من الرتبة 3 × 2</div>
       <div>
-        أ = <span class="matrix-box">1 &nbsp; 2 &nbsp; 3<br>4 &nbsp; 5 &nbsp; 6</span>
+        ب = <span class="matrix-box">1 &nbsp; 2<br>3 &nbsp; 4<br>5 &nbsp; 6</span> ⇐ <b>ب<sub>12</sub> = 2</b> (الصف 1، العمود 2) ، <b>ب<sub>31</sub> = 5</b> (الصف 3، العمود 1).
       </div>
     </div>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="hash"></i></div>
-      <h2>ثانياً: رتبة المصفوفة ومواقع العناصر</h2>
-    </div>
-    <p><b>رتبة المصفوفة:</b> تساوي <b>(عدد الصفوف × عدد الأعمدة)</b>، ونكتبها على الصورة <b>م × ن</b> (دائماً نبدأ بعدد الصفوف أولاً).</p>
-    <p><b>موقع العنصر:</b> نرمز للعنصر الواقع في الصف (هـ) والعمود (ي) بالرمز <b>أ<sub>هـ ي</sub></b>.</p>
-    <div class="example">
-      في المصفوفة: ب = <span class="matrix-box">1 &nbsp; 2<br>3 &nbsp; 4<br>5 &nbsp; 6</span> (رتبتها 3 × 2):<br>
-      • <b>ب<sub>11</sub> = 1</b> (الصف الأول، العمود الأول)<br>
-      • <b>ب<sub>12</sub> = 2</b> (الصف الأول، العمود الثاني)<br>
-      • <b>ب<sub>32</sub> = 6</b> (الصف الثالث، العمود الثاني)
-    </div>
+    <div class="section-header"><h2>ثانياً: أنواع المصفوفات وتساوي مصفوفتين</h2></div>
+    <ul>
+      <li><b>المصفوفة الصفرية (و):</b> جميع مدخلاتها أصفار.</li>
+      <li><b>المصفوفة المربعة:</b> يتساوى فيها عدد الصفوف مع عدد الأعمدة (مثل 2×2 أو 3×3).</li>
+      <li><b>مصفوفة الوحدة (ت أو I):</b> مصفوفة مربعة عناصر قطرها الرئيسي تساوي (1) وباقي عناصرها أصفار، وهي العنصر المحايد في ضرب المصفوفات.</li>
+      <li><b>شرط تساوي مصفوفتين:</b> تتساوى مصفوفتان إذا كانتا <b>من الرتبة نفسها</b> وتساوت جميع العناصر المتناظرة فيهما.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="section-header"><h2>ثالثاً: العمليات على المصفوفات (الجمع والطرح والضرب)</h2></div>
+    <h3>1. الجمع والطرح والضرب بعدد ثابت</h3>
+    <ul>
+      <li><b>شرط الجمع والطرح:</b> يجب أن تكون المصفوفتان <b>من الرتبة نفسها تماماً</b>، ونجمع أو نطرح العناصر المتناظرة.</li>
+      <li><b>الضرب بعدد ثابت (ك):</b> نضرب العدد الثابت (ك) في <b>جميع</b> مدخلات المصفوفة.</li>
+    </ul>
+
+    <h3>2. ضرب المصفوفات (أ × ب)</h3>
+    <p><b>شرط الضرب:</b> يجب أن يتساوى <b>عدد أعمدة المصفوفة الأولى (أ)</b> مع <b>عدد صفوف المصفوفة الثانية (ب)</b>.</p>
+    <p>إذا كانت رتبة أ هي <b>(م × ن)</b> ورتبة ب هي <b>(ن × ل)</b>، فإن الضرب ممكن ورتبة الناتج هي <b>(م × ل)</b>.</p>
     <div class="warn">
-      <div class="box-label"><i data-lucide="alert-triangle"></i> تنبيه مهم</div>
-      <div>الرتبة <b>2 × 3</b> تختلف تماماً عن الرتبة <b>3 × 2</b>؛ الرقم الأول يمثل الصفوف والثاني يمثل الأعمدة.</div>
+      <div class="box-label">قاعدة مهمة للامتحان</div>
+      <div>عملية ضرب المصفوفات <b>ليست تبديلية</b>؛ أي أن <b>أ × ب ≠ ب × أ</b> في العموم.</div>
     </div>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="layers"></i></div>
-      <h2>ثالثاً: أنواع المصفوفات وتساوي مصفوفتين</h2>
-    </div>
+    <div class="section-header"><h2>رابعاً: المحددات والنظير الضربي لمصفوفة 2×2</h2></div>
+    <p>إذا كانت المصفوفة المربعة أ = <span class="matrix-box">أ &nbsp; ب<br>جـ &nbsp; د</span> ، فإن:</p>
     <ul>
-      <li><b>المصفوفة الصفرية (و):</b> جميع مدخلاتها أصفار.</li>
-      <li><b>المصفوفة المربعة:</b> يتساوى فيها عدد الصفوف مع عدد الأعمدة (مثل 2×2 أو 3×3).</li>
-      <li><b>مصفوفة الصف:</b> تتكون من صف واحد فقط (رتبتها 1 × ن).</li>
-      <li><b>مصفوفة العمود:</b> تتكون من عمود واحد فقط (رتبتها م × 1).</li>
-      <li><b>المصفوفة القطرية:</b> مصفوفة مربعة جميع عناصرها أصفار ما عدا عناصر القطر الرئيسي.</li>
-      <li><b>مصفوفة الوحدة (ت أو I):</b> مصفوفة مربعة عناصر قطرها الرئيسي تساوي (1) وباقي عناصرها أصفار، وهي العنصر المحايد في ضرب المصفوفات.</li>
-      <li><b>المصفوفة المثلثية العلوية / السفلية:</b> مصفوفة مربعة تكون جميع العناصر تحت القطر الرئيسي (أو فوقه) أصفاراً.</li>
-      <li><b>المصفوفة المتماثلة:</b> مصفوفة مربعة تتساوى مع منقولها (أ<sub>هـ ي</sub> = أ<sub>ي هـ</sub>).</li>
+      <li><b>محدد المصفوفة |أ|:</b> يساوي حاصل ضرب عناصر القطر الرئيسي ناقص حاصل ضرب عناصر القطر الثانوي: <b>|أ| = (أ × د) - (ب × جـ)</b>.</li>
+      <li><b>المصفوفة المنفردة:</b> هي مصفوفة مربعة محددها يساوي صفراً (<b>|أ| = 0</b>)، ولا يوجد لها نظير ضربي.</li>
+      <li><b>النظير الضربي (أ⁻¹):</b> إذا كان <b>|أ| ≠ 0</b> فإن:
+        <br><b>أ⁻¹ = (1 ÷ |أ|) × <span class="matrix-box">د &nbsp; -ب<br>-جـ &nbsp; أ</span></b> (نبدّل عناصر القطر الرئيسي ونعكس إشارات القطر الثانوي).
+      </li>
     </ul>
-
+    <div class="tip">
+      <div class="box-label">حل المعادلات المصفوفية</div>
+      <div>
+        • لحل المعادلة <b>أ × س = ب</b> ⇐ نضرب بالنظير الضربي من اليمين: <b>س = أ⁻¹ × ب</b>.<br>
+        • لحل المعادلة <b>س × أ = ب</b> ⇐ نضرب بالنظير الضربي من اليسار: <b>س = ب × أ⁻¹</b>.
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-header"><h2>خامساً: مسائل امتحانات محلولة</h2></div>
     <div class="example">
-      <div class="box-label"><i data-lucide="check-circle-2"></i> شرط تساوي مصفوفتين</div>
-      <div>تتساوى مصفوفتان إذا كانتا <b>من الرتبة نفسها</b> وتساوت جميع العناصر المتناظرة فيهما.<br>
-      إذا كان <span class="matrix-box">أ &nbsp; ب<br>جـ &nbsp; د</span> = <span class="matrix-box">1 &nbsp; 2<br>3 &nbsp; 4</span> فإن: <b>أ = 1 ، ب = 2 ، جـ = 3 ، د = 4</b>.</div>
+      1. إذا كانت رتبة أ هي (2 × 3) ورتبة ب هي (3 × 4)، فما رتبة المصفوفة (أ × ب)؟<br>
+      أعمدة الأولى (3) = صفوف الثانية (3) ⇐ الضرب ممكن، ورتبة الناتج = <b>2 × 4</b>.<br>
+      2. أوجد محدد المصفوفة أ = <span class="matrix-box">4 &nbsp; -2<br>3 &nbsp; 5</span>:<br>
+
+      |أ| = (4 × 5) - (-2 × 3) = 20 - (-6) = <b>26</b>.<br>
+      3. ما قيمة (س) التي تجعل المصفوفة <span class="matrix-box">س &nbsp; 4<br>3 &nbsp; 6</span> منفردة؟<br>
+      المحدد = 0 ⇐ 6س - 12 = 0 ⇐ 6س = 12 ⇐ <b>س = 2</b>.<br>
+      4. أوجد النظير الضربي للمصفوفة ب = <span class="matrix-box">3 &nbsp; 1<br>5 &nbsp; 2</span>:<br>
+
+      |ب| = (3 × 2) - (1 × 5) = 6 - 5 = 1 ⇐ ب⁻¹ = (1 ÷ 1) × <span class="matrix-box">2 &nbsp; -1<br>-5 &nbsp; 3</span> = <b><span class="matrix-box">2 &nbsp; -1<br>-5 &nbsp; 3</span></b>.
     </div>
   </div>
 
+  <div class="actions-grid">
+    <button class="btn btn-green" onclick="markUnitDone()">أتممت الوحدة الخامسة (+50 XP)</button>
+    <a class="btn btn-gold" href="unit6.html">الانتقال للوحدة 6: الإحصاء</a>
+    <a class="btn" href="quiz.html">اختبر نفسك في الوحدة 5</a>
+    <a class="btn btn-secondary" href="index.html">رجوع للوحة التحكم</a>
+  </div>
+</div>
+
+<script>
+function markUnitDone() {
+  let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"الوحدة 5: المصفوفات","link":"unit5.html"}');
+  if (!d.done.includes(5)) {
+    d.done.push(5);
+    d.xp += 50;
+    d.last = 'الوحدة 6: الإحصاء';
+    d.link = 'unit6.html';
+    localStorage.setItem('mmp', JSON.stringify(d));
+    alert('أحسنت! أتممت الوحدة الخامسة وحصلت على +50 XP.');
+  } else {
+    alert('لقد سجلت إتمام هذه الوحدة مسبقاً!');
+  }
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+</script>
+</body>
+</html>
