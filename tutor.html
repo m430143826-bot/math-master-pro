@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المدرس الذكي أونلاين - رزمة عاشر - Math Master PRO</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com"></script>
+<title>المدرس الذكي - رزمة عاشر - Math Master PRO</title>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -22,355 +20,47 @@
   --green: #10b981;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.8;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
-                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
-  min-height: 100vh;
-}
-
-/* Header */
-header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.unit-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card h2 {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.clear-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.clear-btn:hover {
-  background: #ef4444;
-  color: #fff;
-}
-
-/* Quick Prompts */
-.quick {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.quick button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 50px;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 13px;
-  background: var(--surface-alt);
-  color: var(--text);
-  transition: all 0.2s ease;
-}
-
-.quick button:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-/* Chat Window */
-.chat {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 16px;
-  min-height: 280px;
-  max-height: 440px;
-  overflow-y: auto;
-  margin-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.msg {
-  padding: 12px 16px;
-  border-radius: 16px;
-  max-width: 85%;
-  font-size: 15px;
-  line-height: 1.75;
-  word-wrap: break-word;
-}
-
-.me {
-  background: linear-gradient(135deg, #2563eb, #3b82f6);
-  color: #fff;
-  align-self: flex-end;
-  border-bottom-left-radius: 4px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-}
-
-.bot {
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  align-self: flex-start;
-  border-bottom-right-radius: 4px;
-}
-
-.bot-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.typing {
-  opacity: 0.75;
-  font-style: italic;
-}
-
-/* Input Area */
-.input-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-textarea {
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  color: var(--text);
-  font-size: 15px;
-  min-height: 76px;
-  resize: vertical;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-textarea:focus {
-  border-color: var(--accent);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 13px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  border: 0;
-  cursor: pointer;
-  width: 100%;
-  transition: all 0.2s ease;
-}
-
-.btn:hover:not(:disabled) {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-.btn-green {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-.alt-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.small {
-  font-size: 13px;
-  color: var(--text-muted);
-  text-align: center;
-  margin-top: 10px;
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 600px) {
-  .alt-grid {
-    grid-template-columns: 1fr;
-  }
-  .msg {
-    max-width: 94%;
-  }
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 900px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 900px; margin: auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card h2 { font-size: 18px; font-weight: 800; color: var(--text); }
+.clear-btn { background: rgba(239, 68, 68, 0.12); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.25); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.quick button { padding: 8px 14px; border-radius: 50px; border: 1px solid var(--border); cursor: pointer; font-weight: 700; font-size: 13px; background: var(--surface-alt); color: var(--text); }
+.quick button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chat { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 18px; padding: 16px; min-height: 280px; max-height: 440px; overflow-y: auto; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; }
+.msg { padding: 12px 16px; border-radius: 16px; max-width: 85%; font-size: 15px; line-height: 1.75; word-wrap: break-word; }
+.me { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; align-self: flex-end; border-bottom-left-radius: 4px; }
+.bot { background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); align-self: flex-start; border-bottom-right-radius: 4px; }
+.bot-badge { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+.input-box { display: flex; flex-direction: column; gap: 10px; }
+textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 15px; min-height: 76px; resize: vertical; outline: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 13px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; border: 0; cursor: pointer; width: 100%; }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.alt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .alt-grid { grid-template-columns: 1fr; } .msg { max-width: 94%; } }
 </style>
 </head>
 <body>
@@ -378,18 +68,10 @@ svg.lucide {
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
-      </a>
-      <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
-        <span id="modeText">الوضع النهاري</span>
-      </button>
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
-    <div class="header-title">
-      <i data-lucide="bot" style="color: var(--accent); width: 28px; height: 28px;"></i>
-      <h1>المدرس الذكي أونلاين - رزمة عاشر</h1>
-    </div>
+    <div class="header-title"><h1>المدرس الذكي - رزمة عاشر</h1></div>
     <p class="header-desc">مساعدك الشخصي في رياضيات الصف العاشر — اسأل عن أي قانون أو مسألة وسيشرحها لك بالخطوات</p>
   </div>
 </header>
@@ -397,45 +79,126 @@ svg.lucide {
 <div class="container">
   <div class="card">
     <div class="section-header">
-      <div class="title-wrap">
-        <div class="unit-icon"><i data-lucide="sparkles"></i></div>
-        <h2>أسئلة مقترحة سريعة</h2>
-      </div>
-      <button class="clear-btn" onclick="clearChat()"><i data-lucide="trash-2"></i> مسح المحادثة</button>
+      <h2>أسئلة مقترحة سريعة</h2>
+      <button class="clear-btn" onclick="clearChat()">مسح المحادثة</button>
     </div>
 
     <div class="quick">
-      <button onclick="askQuick('اشرح لي معادلة الدائرة ببساطة')"><i data-lucide="circle-dot"></i> معادلة الدائرة؟</button>
-      <button onclick="askQuick('ما هو جا 30 وجتا 30 وظا 30؟')"><i data-lucide="compass"></i> النسب للزاوية 30°؟</button>
-      <button onclick="askQuick('كيف أحسب محدد مصفوفة 2×2؟')"><i data-lucide="grid"></i> محدد مصفوفة 2×2؟</button>
-      <button onclick="askQuick('ما الفرق بين المتوسط والوسيط والمنوال؟')"><i data-lucide="bar-chart-2"></i> المتوسط والوسيط؟</button>
-      <button onclick="askQuick('اشرح الاقتران التربيعي ورأس القطع')"><i data-lucide="trending-up"></i> الاقتران التربيعي؟</button>
+      <button onclick="askQuick('اشرح لي معادلة الدائرة ببساطة')">معادلة الدائرة؟</button>
+      <button onclick="askQuick('ما هو جا 30 وجتا 30 وظا 30؟')">النسب للزاوية 30°؟</button>
+      <button onclick="askQuick('كيف أحسب محدد مصفوفة 2×2؟')">محدد مصفوفة 2×2؟</button>
+      <button onclick="askQuick('ما الفرق بين المتوسط والوسيط والمنوال؟')">المتوسط والوسيط؟</button>
+      <button onclick="askQuick('اشرح الاقتران التربيعي ورأس القطع')">الاقتران التربيعي؟</button>
+      <button onclick="askQuick('اشرح قوانين دي مورغان في المنطق')">قوانين دي مورغان؟</button>
     </div>
 
     <div class="chat" id="chat">
       <div class="msg bot">
-        <div class="bot-badge"><i data-lucide="bot" style="width:14px;height:14px;"></i> المدرس الذكي</div>
-        <div>أهلاً بك! أنا مدرس رياضيات الصف العاشر.<br>اسألني أي سؤال من الرزمة: المنطق، الاقترانات، الدائرة، النسب المثلثية، المصفوفات، أو الإحصاء.<br><span style="color:var(--text-muted); font-size:13px;">مثال: اكتب "اشرح قانون الجيب مع مثال" واضغط إرسال.</span></div>
+        <div class="bot-badge">المدرس الذكي • جاهز للشرح</div>
+        <div>أهلاً بك! أنا مدرس رياضيات الصف العاشر.<br>اسألني أي سؤال من الرزمة: <b>المنطق، الاقترانات، الدائرة، النسب المثلثية، المصفوفات، أو الإحصاء</b>.<br><span style="color:var(--text-muted); font-size:13px;">مثال: اكتب "اشرح قانون الجيب" أو اختر سؤالاً من الأزرار أعلاه.</span></div>
       </div>
     </div>
 
     <div class="input-box">
-      <textarea id="q" placeholder="اكتب سؤالك هنا... مثلاً: كيف أجد مساحة الدائرة إذا كان نصف قطرها 7 سم؟"></textarea>
-      <button class="btn" onclick="sendQ()" id="sendBtn"><i data-lucide="send"></i> إرسال للمدرس الذكي</button>
+      <textarea id="q" placeholder="اكتب سؤالك هنا... مثلاً: كيف أجد محدد المصفوفة؟ أو اشرح معادلة الدائرة" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendQ();}"></textarea>
+      <button class="btn" onclick="sendQ()">إرسال للمدرس الذكي</button>
     </div>
-    <p class="small">خدمة مجانية مخصصة لشرح دروس رزمة الصف العاشر بالخطوات</p>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="title-wrap">
-        <div class="unit-icon" style="color: var(--gold);"><i data-lucide="external-link"></i></div>
-        <h2>منصات مساعدة إضافية</h2>
-      </div>
-    </div>
+    <div class="section-header"><h2>أدوات ومنصات مساعدة إضافية</h2></div>
     <div class="alt-grid">
-      <a class="btn btn-green" href="https://www.meta.ai" target="_blank"><i data-lucide="message-square"></i> اسأل Meta AI أونلاين</a>
-      <a class="btn" href="https://chatgpt.com" target="_blank"><i data-lucide="message-circle"></i> اسأل ChatGPT أونلاين</a>
+      <a class="btn btn-green" href="formulas.html">مكتبة القوانين الكاملة</a>
+      <a class="btn btn-gold" href="index.html">رجوع للوحة التحكم</a>
     </div>
   </div>
+</div>
+
+<script>
+const kb = [
+  {
+    keys: ['دائرة', 'معادلة الدائرة', 'نصف القطر', 'المركز', 'قوس', 'قطاع'],
+    ans: '<b>معادلة الدائرة (الصورة القياسية):</b><br>(س - هـ)² + (ص - ك)² = نق²<br>• <b>المركز:</b> (هـ ، ك) — تذكّر أن تعكس الإشارات داخل الأقواس!<br>• <b>نصف القطر (نق):</b> الجذر التربيعي للطرف الأيسر.<br>• <b>مثال:</b> (س - 3)² + (ص + 2)² = 25 ⇐ المركز (3 ، -2) ونصف القطر نق = 5.'
+  },
+  {
+    keys: ['30', 'جا', 'جتا', 'ظا', 'مثلثية', 'زاوية'],
+    ans: '<b>النسب المثلثية للزاوية الخاصة 30°:</b><br>• <b>جا 30°</b> = 1/2 = <b>0.5</b><br>• <b>جتا 30°</b> = √3 / 2 ≈ <b>0.866</b><br>• <b>ظا 30°</b> = 1 / √3 ≈ <b>0.577</b><br>• <b>المتطابقة الأساسية:</b> جا²θ + جتا²θ = 1 دائماً لأي زاوية θ.'
+  },
+  {
+    keys: ['محدد', 'مصفوفة', 'مصفوفات', 'نظير', 'معكوس'],
+    ans: '<b>حساب محدد مصفوفة 2×2 والنظير الضربي:</b><br>إذا كانت المصفوفة أ = [ أ  ب / جـ  د ]:<br>• <b>المحدد |أ|</b> = (أ × د) - (ب × جـ) (القطر الرئيسي ناقص القطر الثانوي).<br>• <b>النظير الضربي أ⁻¹</b> = (1 ÷ |أ|) × [ د  -ب / -جـ  أ ] بشرط أن |أ| ≠ 0.'
+  },
+  {
+    keys: ['متوسط', 'وسيط', 'منوال', 'تباين', 'انحراف', 'إحصاء', 'احصاء'],
+    ans: '<b>الفرق بين مقاييس النزعة المركزية:</b><br>• <b>المتوسط الحسابي:</b> مجموع القيم ÷ عددها.<br>• <b>الوسيط:</b> القيمة التي تتوسط البيانات <u>بعد ترتيبها</u> تصاعدياً.<br>• <b>المنوال:</b> القيمة الأكثر تكراراً بين البيانات.<br>• <b>الانحراف المعياري:</b> الجذر التربيعي الموجب للتباين (ع = √التباين).'
+  },
+  {
+    keys: ['تربيعي', 'اقتران', 'رأس', 'قطع', 'مجال', 'تركيب'],
+    ans: '<b>الاقتران التربيعي ورأس القطع المكافئ:</b><br>الصورة العامة: ق(س) = أ س² + ب س + جـ<br>• <b>الإحداثي السيني للرأس:</b> س = -ب ÷ (2أ)<br>• <b>الإحداثي الصادي للرأس:</b> ص = ق(-ب ÷ 2أ)<br>• إذا كانت <b>أ > 0</b> فالفتحة للأعلى (قيمة صغرى)، وإذا <b>أ < 0</b> فالفتحة للأسفل (قيمة عظمى).'
+  },
+  {
+    keys: ['منطق', 'دي مورغان', 'نفي', 'شرطية', 'وصل', 'فصل'],
+    ans: '<b>قواعد المنطق الرياضي وقوانين دي مورغان:</b><br>• <b>نفي الوصل:</b> ~(ق و ك) ≡ (~ق أو ~ك)<br>• <b>نفي الفصل:</b> ~(ق أو ك) ≡ (~ق و ~ك)<br>• <b>العبارة الشرطية (إذا ق فإن ك):</b> تكون خاطئة في حالة واحدة فقط وهي عندما تكون (ق صحيحة) و (ك خاطئة).'
+  },
+  {
+    keys: ['جيب', 'قانون الجيب', 'جيب التمام'],
+    ans: '<b>قانونا الجيب وجيب التمام للمثلثات:</b><br>• <b>قانون الجيب:</b> أ / جا أ = ب / جا ب = جـ / جا جـ (يُستخدم عند معرفة زاويتين وضلع، أو ضلعين وزاوية مقابلة لأحدهما).<br>• <b>قانون جيب التمام:</b> جـ² = أ² + ب² - 2 أ ب جتا جـ (يُستخدم عند معرفة ضلعين وزاوية محصورة، أو ثلاثة أضلاع).'
+  }
+];
+
+function getSmartReply(text) {
+  let t = text.trim().toLowerCase();
+  for (let item of kb) {
+    if (item.keys.some(k => t.includes(k))) return item.ans;
+  }
+  return 'سؤال رائع! لتوضيح الإجابة بدقة، اكتب اسم الدرس أو الموضوع (مثل: <b>معادلة الدائرة، محدد المصفوفة، قانون الجيب، الاقتران التربيعي، الوسيط، أو دي مورغان</b>) وسأعطيك القانون مع الشرح والخطوات فوراً.';
+}
+
+function appendMsg(html, type) {
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  if (type === 'bot') {
+    div.innerHTML = `<div class="bot-badge">المدرس الذكي</div><div>${html}</div>`;
+  } else {
+    div.innerText = html;
+  }
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendQ() {
+  const inp = document.getElementById('q');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  appendMsg(txt, 'me');
+  inp.value = '';
+  setTimeout(() => {
+    appendMsg(getSmartReply(txt), 'bot');
+  }, 300);
+}
+
+function askQuick(qText) {
+  document.getElementById('q').value = qText;
+  sendQ();
+}
+
+function clearChat() {
+  document.getElementById('chat').innerHTML = `<div class="msg bot"><div class="bot-badge">المدرس الذكي</div><div>تم مسح المحادثة. اسألني أي سؤال جديد من منهاج الصف العاشر!</div></div>`;
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+</script>
+</body>
+</html>
 
