@@ -181,7 +181,7 @@ document.getElementById('unitsGrid').innerHTML = units.map((u, i) => `
 
 let db, currentStudent = localStorage.getItem('math_student_name');
 const s = document.createElement('script');
-s.src = 'https://unpkg.com';
+s.src = ['https:/', 'unpkg.com', '@supabase', 'supabase-js@2'].join('/');
 s.onload = () => {
   db = window.supabase.createClient('https://' + 'wmodiakjqpndcrpyaoxe.supabase.co', 'sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2');
   if (!currentStudent) {
