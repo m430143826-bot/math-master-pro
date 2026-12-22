@@ -3,61 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Master Pro - الصف العاشر</title>
+<title>Math Master PRO - رزمة رياضيات الصف العاشر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-- { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-body { background:#0f172a; color:white; min-height:100vh; }
-header { padding:20px; text-align:center; background:linear-gradient(135deg,#4f46e5,#7c3aed); }
-header h1 { font-size:28px; }
-header p { opacity:.9; margin-top:5px; }
-.container { max-width:900px; margin:0 auto; padding:20px; }
-.card { background:#1e293b; border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid #334155; }
-.card h2 { margin-bottom:10px; }
-.stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0; }
-.stat { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:14px; text-align:center; }
-.stat b { font-size:22px; display:block; color:#a5b4fc; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.unit { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:18px; text-decoration:none; color:white; display:block; }
-.unit:hover { border-color:#6366f1; }
-.unit b { font-size:18px; display:block; margin-bottom:6px; }
-.unit span { opacity:.7; font-size:14px; }
-.btn { display:block; background:#4f46e5; color:white; text-align:center; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:12px; }
-.btn-gold { background:#f59e0b; color:#111; }
-@media(max-width:600px){ .grid{grid-template-columns:1fr} }
+_{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0f172a;color:#fff;line-height:1.8}
+http://body.light{background:#f1f5f9;color:#0f172a}
+http://body.light .card,body.light .dash{background:#fff;color:#0f172a}
+header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
+.top button{background:#fff;color:#111;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.container{max-width:900px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#2563eb,#38bdf8);border-radius:20px;padding:24px;color:#fff;margin-bottom:16px}
+.hero h1{font-size:26px}
+.dash{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:#0f172a;border-radius:14px;padding:14px;text-align:center}
+http://body.light .stat{background:#f1f5f9}
+.stat b{font-size:22px;color:#38bdf8;display:block}
+.progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);width:0%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1e293b;border-radius:18px;padding:18px}
+.card h3{margin-bottom:6px}.card p{opacity:.85;font-size:14px}
+.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-gold{background:#f59e0b;color:#111}.btn-green{background:#059669}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>🎓 Math Master Pro</h1>
-<p>منصة الرياضيات الكاملة - الصف العاشر</p>
-</header>
+<header><div class="top"><b>🎓 Math Master PRO - رزمة عاشر</b><button onclick="toggleMode()">🌙 / ☀️ الوضع</button></div></header>
 <div class="container">
-<div class="card">
-<h2>أهلاً فيك يا بطل 👋</h2>
-<p>هون رح تدرس كل الوحدات، تحل اختبارات، وتجرب الأدوات بنفسك.</p>
+<div class="hero"><h1>رزمة رياضيات الصف العاشر 🔥</h1><p>Learn Mathematics. Master Your Future.</p><p>كل الدروس من رزمة عاشر، بنفس المسار، بنفس الترتيب.</p></div>
+<div class="dash">
+<h2>📊 لوحة تحكمك - رزمة عاشر</h2>
+<p>تقدمك: <b id="perc">0%</b> | آخر درس: <b id="last">لسه ما بلشت</b></p>
+<div class="progress"><div id="bar"></div></div>
 <div class="stats">
-<div class="stat"><b>6</b>وحدات</div>
-<div class="stat"><b>28</b>درس</div>
-<div class="stat"><b>0%</b>تقدمك</div>
+<div class="stat"><b id="done">0 / 6</b>دروس مكتملة</div>
+<div class="stat"><b id="xp">0 XP</b>نقاطك</div>
+<div class="stat"><b id="level">مستوى 1</b>🌟 مبتدئ</div>
 </div>
-<a class="btn" href="unit1.html">ابدأ من الوحدة 1 🚀</a>
+<p style="margin-top:12px">💡 توصية من الرزمة: <span id="rec">ابدأ بالوحدة 1: المنطق</span></p>
+<a class="btn btn-gold" id="continueBtn" href="unit1.html">▶️ تابع من آخر نقطة في الرزمة</a>
+<button class="btn" onclick="resetP()" style="background:#334155;border:0;width:100%;cursor:pointer">إعادة التقدم 🔄</button>
 </div>
-<h2 style="margin:12px 4px">الوحدات - كل وحدة في صفحة لحالها</h2>
 <div class="grid">
-<a class="unit" href="unit1.html"><b>📘 الوحدة 1: المنطق</b><span>6 دروس - اقتران، نفي، أدوات الربط</span></a>
-<a class="unit" href="unit2.html"><b>📗 الوحدة 2: الاقترانات</b><span>6 دروس - متصلة، متقطعة، تركيب</span></a>
-<a class="unit" href="unit3.html"><b>📙 الوحدة 3: الدائرة</b><span>4 دروس - معادلة، مماس، قاطع</span></a>
-<a class="unit" href="unit4.html"><b>📕 الوحدة 4: المثلثية</b><span>4 دروس - sin cos tan</span></a>
-<a class="unit" href="unit5.html"><b>📓 الوحدة 5: المصفوفات</b><span>4 دروس - جمع، ضرب، محدد</span></a>
-<a class="unit" href="unit6.html"><b>📔 الوحدة 6: طرق العد</b><span>4 دروس - توافيق، تباديل</span></a>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 1</span><h3>🧠 المنطق</h3><p>من رزمة عاشر: القضايا، النفي، جداول الصواب، الاستدلال</p><a class="btn" href="unit1.html" onclick="saveP('الوحدة 1: المنطق - رزمة عاشر','unit1.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(1)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 2</span><h3>📈 الاقترانات</h3><p>من رزمة عاشر: المجال، المدى، التركيب، الخطي والتربيعي</p><a class="btn" href="unit2.html" onclick="saveP('الوحدة 2: الاقترانات - رزمة عاشر','unit2.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(2)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 3</span><h3>⭕ الدائرة</h3><p>من رزمة عاشر: معادلة الدائرة، المماس، الزوايا، القوس</p><a class="btn" href="unit3.html" onclick="saveP('الوحدة 3: الدائرة - رزمة عاشر','unit3.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(3)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 4</span><h3>📐 المثلثية</h3><p>من رزمة عاشر: جا، جتا، ظا، قانون الجيب وجيب التمام</p><a class="btn" href="unit4.html" onclick="saveP('الوحدة 4: المثلثية - رزمة عاشر','unit4.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(4)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 5</span><h3>🔢 المصفوفات</h3><p>من رزمة عاشر: جمع وطرح وضرب المصفوفات، المحدد، المعكوس</p><a class="btn" href="unit5.html" onclick="saveP('الوحدة 5: المصفوفات - رزمة عاشر','unit5.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(5)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 6</span><h3>📊 الإحصاء</h3><p>من رزمة عاشر: المتوسط، الوسيط، المنوال، المدى، الانحراف المعياري</p><a class="btn" href="unit6.html" onclick="saveP('الوحدة 6: الإحصاء - رزمة عاشر','unit6.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(6)">✅ خلصت الدرس +50 XP</button></div>
 </div>
-<div class="card" style="margin-top:16px">
-<h2>أقسام الموقع</h2>
-<a class="btn" href="quiz.html">📝 الاختبار - اختبر حالك</a>
-<a class="btn" href="tools.html">🧪 التجريبي - جرب بنفسك</a>
-<a class="btn btn-gold" href="pro.html">👑 قسم PRO - قوانين + مدرس ذكي</a>
+<div class="dash" style="margin-top:16px"><h2>⚡ أدوات رزمة عاشر</h2><a class="btn" href="quiz.html">📝 اختبار رزمة عاشر - 30 سؤال</a><a class="btn" href="formulas.html">📚 قوانين رزمة عاشر - المرحلة 2</a></div>
 </div>
-<p style="text-align:center; opacity:.6; margin-top:16px; font-size:13px;">Math Master Pro - الصف العاشر</p>
-</div>
+<script>
+function get(){return http://JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
+function set(d){localStorage.setItem('mmp',JSON.stringify(d));render()}
+function saveP(t,l){let d=get();d.last=t;d.link=l;set(d)}
+function complete(n){let d=get();if(!d.done.includes(n)){d.done.push(n);d.xp+=50;alert('مبروك! +50 XP 🔥')}else{alert('هاد الدرس خلصته قبل، روح للي بعده')}set(d)}
+function render(){let d=get();let p=Math.round(d.done.length/6_100);document.getElementById('perc').innerText=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('done').innerText=d.done.length+' / 6';document.getElementById('xp').innerText=d.xp+' XP';document.getElementById('last').innerText=d.last;document.getElementById('continueBtn').href=d.link;let lv=d.xp<100?'مستوى 1 🌟 مبتدئ':d.xp<200?'مستوى 2 🔥 متقدم':d.xp>=300?'مستوى 4 👑 ماستر':'مستوى 3 💪 محترف';document.getElementById('level').innerText=lv;document.getElementById('rec').innerText=d.done.length==0?'ابدأ بالوحدة 1: المنطق':d.done.length<6?'كمل الوحدة '+(d.done.length+1):'خلصت كل رزمة عاشر! روح للاختبار';}
+function toggleMode(){document.body.classList.toggle('light');localStorage.setItem('mode',document.body.classList.contains('light')?'light':'dark')}
+if(localStorage.getItem('mode')=='light')document.body.classList.add('light');
+function resetP(){localStorage.removeItem('mmp');render()}
+render();
+</script>
 </body>
 </html>
