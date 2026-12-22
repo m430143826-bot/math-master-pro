@@ -3,160 +3,398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الوحدة 2: الاقترانات - شرح شامل موسع جدا - الصف العاشر</title>
+<title>الوحدة 2: الاقترانات - رزمة عاشر - Math Master PRO</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://unpkg.com"></script>
 <style>
-- { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-body { background:#0f172a; color:white; min-height:100vh; line-height:2; }
-header { padding:22px 16px; text-align:center; background:linear-gradient(135deg,#059669,#0d9488); position:sticky; top:0; z-index:10; }
-header a { color:white; text-decoration:none; font-size:14px; opacity:.9; }
-header h1 { font-size:26px; margin-top:8px; }
-.container { max-width:850px; margin:0 auto; padding:18px; }
-.card { background:#1e293b; border-radius:16px; padding:22px; margin-bottom:16px; border:1px solid #334155; }
-.card h2 { color:#6ee7b7; margin-bottom:12px; font-size:22px; }
-.card h3 { color:#fbbf24; margin:16px 0 8px; font-size:18px; }
-.card p { opacity:.95; margin-bottom:10px; }
-ul { margin:8px 18px 12px 0; }
-li { margin-bottom:7px; opacity:.95; }
-.example { background:#064e3b; border-radius:12px; padding:14px; margin:12px 0; border:1px solid #10b981; }
-.warn { background:#451a03; border:1px solid #f59e0b; border-radius:12px; padding:14px; margin:12px 0; }
-.tip { background:#1e3a8a; border:1px solid #60a5fa; border-radius:12px; padding:14px; margin:12px 0; }
-table { width:100%; border-collapse:collapse; margin:12px 0; background:#0f172a; border-radius:10px; overflow:hidden; }
-th,td { border:1px solid #334155; padding:10px; text-align:center; font-size:14px; }
-th { background:#059669; }
-.btn { display:block; background:#059669; color:white; text-align:center; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:12px; }
-.btn-back { background:#334155; }
-.btn-gold { background:#f59e0b; color:#111; }
+:root {
+  --bg: #0b1120;
+  --surface: rgba(30, 41, 59, 0.75);
+  --surface-solid: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.9;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
+                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  padding: 18px 20px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.header-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.unit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  margin: 16px 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.card p {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.card p b {
+  color: var(--text);
+}
+
+ul {
+  margin: 8px 20px 14px 0;
+  color: var(--text-muted);
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+li b {
+  color: var(--text);
+}
+
+/* Callout Boxes */
+.example, .warn, .tip {
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.example {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-right: 4px solid var(--primary);
+  color: var(--text);
+}
+
+.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-right: 4px solid var(--gold);
+  color: var(--text);
+}
+
+.tip {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-right: 4px solid var(--green);
+  color: var(--text);
+}
+
+.box-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.example .box-label { color: var(--accent); }
+.warn .box-label { color: var(--gold); }
+.tip .box-label { color: var(--green); }
+
+/* Actions */
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 600px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
-<a href="index.html">⬅ رجوع للرئيسية</a>
-<h1>📗 الوحدة 2: الاقترانات</h1>
-<p>شرح شامل موسع جدا جدا - الصف العاشر</p>
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-right"></i> رجوع للرئيسية
+      </a>
+      <button class="mode-btn" onclick="toggleMode()">
+        <i data-lucide="sun" id="modeIcon"></i>
+        <span id="modeText">الوضع النهاري</span>
+      </button>
+    </div>
+    <div class="header-title">
+      <i data-lucide="trending-up" style="color: var(--accent); width: 28px; height: 28px;"></i>
+      <h1>الوحدة 2: الاقترانات</h1>
+    </div>
+    <p class="header-desc">شرح شامل ومفصل للمجال والمدى وأنواع الاقترانات والتركيب والاقتران العكسي — رزمة الصف العاشر</p>
+  </div>
 </header>
+
 <div class="container">
 
-<div class="card">
-<h2>أولا: ما هو الاقتران؟ ولماذا ندرسه؟</h2>
-<p>الاقتران هو أهم فكرة في الرياضيات كلها. تقريبا كل الرياضيات اللي بعد العاشر مبنية عليه: التفاضل، التكامل، الفيزياء، الاقتصاد، البرمجة، كلها اقترانات.</p>
-<p>الفكرة بسيطة جدا: عندك آلة، بتحط فيها عدد، بيطلعلك عدد تاني، حسب قاعدة معينة.</p>
-<p>مثال: آلة تضرب العدد في 2 وتزيد 1. إذا حطيت 3، بيطلع 7. إذا حطيت 10، بيطلع 21. إذا حطيت -1، بيطلع -1.</p>
-<p>هاي الآلة هي الاقتران: ق(س) = 2س + 1.</p>
-<h3>التعريف الدقيق</h3>
-<p>الاقتران هو علاقة تربط كل عنصر من مجموعة أولى تسمى المجال، بعنصر واحد فقط من مجموعة ثانية تسمى المدى. الشرط الأساسي: كل مدخل له مخرج واحد فقط، مش اثنين، مش صفر.</p>
-<p>نرمز للاقتران بـ: ق(س) أو د(س) أو ع(س) أو ر(س). نقرأها: قاف سين.</p>
-<div class="example">ق(س) = 2س + 1<br>ق(3) = 7<br>ق(0) = 1<br>ق(-1) = -1<br>ق(10) = 21<br>ق(100) = 201</div>
-<h3>أمثلة من حياتك</h3>
-<ul>
-<li>كل طالب له رقم جلوس واحد فقط - هذا اقتران، لأنه المخرج واحد.</li>
-<li>كل شخص له عمر واحد فقط في لحظة معينة - اقتران.</li>
-<li>كل مدينة لها درجة حرارة واحدة في لحظة معينة - اقتران.</li>
-<li>كل طالب له أكثر من صديق - مش اقتران، لأنه المخرج مش واحد.</li>
-<li>كل عدد له جذران تربيعيان، موجب وسالب - مش اقتران، إذا اعتبرنا المخرج هو الجذر، لأنه المخرج اثنين.</li>
-</ul>
-<h3>الفرق بين العلاقة والاقتران</h3>
-<p>كل اقتران هو علاقة، لكن مش كل علاقة هي اقتران. العلاقة ممكن تربط العنصر بأكثر من عنصر. الاقتران لازم يربطه بواحد فقط.</p>
-<div class="example">العلاقة: س مرتبطة بـ ص إذا كان ص تربيع = س. هنا س = 4 مرتبطة بـ 2 و -2، إذن علاقة، مش اقتران.<br>الاقتران: ص = س تربيع. هنا س = 2 مرتبطة بـ 4 فقط، إذن اقتران.</div>
-<h3>اختبار الخط العمودي</h3>
-<p>عشان تعرف من الرسم إذا كان اقتران ولا لا، ارسم خط عمودي في أي مكان. إذا قطع الرسم في نقطة واحدة فقط، فهو اقتران. إذا قطع في نقطتين أو أكثر، فهو مش اقتران.</p>
-<p>مثال: الدائرة مش اقتران، لأن الخط العمودي بيقطعها في نقطتين. الخط المستقيم غير العمودي هو اقتران، لأن الخط العمودي بيقطعه في نقطة واحدة فقط.</p>
-</div>
+  <div class="card">
+    <div class="section-header">
+      <div class="unit-icon"><i data-lucide="help-circle"></i></div>
+      <h2>أولاً: ما هو الاقتران؟ ولماذا ندرسه؟</h2>
+    </div>
+    <p>الاقتران هو حجر الأساس في الرياضيات الحديثة؛ فجميع فروع الرياضيات المتقدمة مثل التفاضل والتكامل، والفيزياء، والاقتصاد، والبرمجة تعتمد عليه.</p>
+    <p>تخيّل الاقتران كآلة حسابية: تُدخل فيها عدداً (مدخل)، فتُجري عليه عملية محددة، وتُخرج لك عدداً واحداً فقط (مخرج). فمثلاً: آلة تضرب العدد في 2 وتضيف 1 هي الاقتران: <b>ق(س) = 2س + 1</b>.</p>
 
-<div class="card">
-<h2>ثانيا: المجال والمدى - بالتفصيل الممل</h2>
-<h3>المجال</h3>
-<p>المجال هو مجموعة كل القيم اللي بنقدر نحطها مكان س، يعني كل المدخلات المسموحة. بنسميه أحيانا: مجموعة التعريف.</p>
-<p>سؤال المجال هو: شو القيم اللي ممنوع نحطها؟</p>
-<h3>المدى</h3>
-<p>المدى هو مجموعة كل القيم اللي بتطلع، يعني كل المخرجات الممكنة. بنسميه أحيانا: مجموعة الصور.</p>
-<h3>كيف نجيب المجال؟ 3 حالات ممنوعة فقط</h3>
-<p><b>الحالة 1: القسمة على صفر ممنوعة.</b> إذا كان فيه كسر، المقام لا يساوي صفر.</p>
-<div class="example">ق(س) = 1 / س<br>المقام س، لازم س لا تساوي 0.<br>المجال: كل الأعداد الحقيقية ما عدا 0.<br><br>ق(س) = 1 / (س - 2)<br>س - 2 لا تساوي 0، إذن س لا تساوي 2.<br>المجال: كل الأعداد ما عدا 2.<br><br>ق(س) = (س + 1) / (س تربيع - 9)<br>س تربيع - 9 لا يساوي 0، إذن س تربيع لا يساوي 9، إذن س لا تساوي 3 ولا -3.<br>المجال: كل الأعداد ما عدا 3 و -3.</div>
-<p><b>الحالة 2: الجذر الزوجي لعدد سالب ممنوع في الأعداد الحقيقية.</b> ما تحت الجذر التربيعي أو الجذر الرابع أو أي جذر زوجي، لازم يكون أكبر من أو يساوي صفر.</p>
-<div class="example">ق(س) = جذر س<br>س أكبر من أو يساوي 0.<br>المجال: [0، ما لا نهاية).<br><br>ق(س) = جذر (س - 1)<br>س - 1 أكبر من أو يساوي 0، إذن س أكبر من أو يساوي 1.<br><br>ق(س) = جذر (5 - س)<br>5 - س أكبر من أو يساوي 0، إذن س أصغر من أو يساوي 5.<br><br>ق(س) = جذر تكعيبي س<br>الجذر التكعيبي مسموح لأي عدد، حتى السالب، لأن  -2 تكعيب = -8. إذن المجال كل الأعداد.</div>
-<p><b>الحالة 3: اللوغاريتم لعدد سالب أو صفر ممنوع.</b> رح تاخده في حادي عشر، بس اعرفها من هلا: ما داخل اللوغاريتم لازم يكون أكبر من صفر.</p>
-<h3>كيف نجيب المدى؟</h3>
-<p>المدى أصعب شوي من المجال. طرق إيجاد المدى:</p>
-<ul>
-<li>إذا كان الاقتران خطي: المدى كل الأعداد الحقيقية، إلا إذا كان ثابت.</li>
-<li>إذا كان تربيعي: ق(س) = س تربيع، المدى: أكبر من أو يساوي 0، لأنه التربيع ما بيعطي سالب.</li>
-<li>إذا كان ق(س) = س تربيع + 3، المدى: أكبر من أو يساوي 3، لأنه س تربيع أكبر من أو يساوي 0، زيد 3، بصير أكبر من أو يساوي 3.</li>
-<li>إذا كان ق(س) = -س تربيع، المدى: أصغر من أو يساوي 0.</li>
-<li>إذا كان ق(س) = |س|، المدى: أكبر من أو يساوي 0.</li>
-<li>إذا كان ق(س) = 1 / س، المدى: كل الأعداد ما عدا 0، لأنه الكسر ما بيصير صفر أبدا.</li>
-</ul>
-<div class="example">ق(س) = س + 2، المجال: كل الأعداد، المدى: كل الأعداد.<br>ق(س) = س تربيع - 4، المجال: كل الأعداد، المدى: أكبر من أو يساوي -4.<br>ق(س) = -س تربيع + 5، المجال: كل الأعداد، المدى: أصغر من أو يساوي 5.</div>
-<div class="warn">أخطاء شائعة: نسيان أن المقام لا يساوي صفر، ونسيان أن ما تحت الجذر الزوجي لازم يكون أكبر من أو يساوي صفر، والخلط بين المجال والمدى. المجال على محور السينات، المدى على محور الصادات.</div>
-<h3>تمثيل المجال والمدى على خط الأعداد</h3>
-<p>نستخدم الفترات:</p>
-<ul>
-<li>[ ] قوس مربع يعني مغلق، العدد داخل.</li>
-<li>( ) قوس دائري يعني مفتوح، العدد مش داخل.</li>
-<li>مثال: المجال [1، 5] يعني من 1 إلى 5، الاثنين داخلين.</li>
-<li>المجال [1، 5) يعني من 1 داخل، إلى 5 مش داخل.</li>
-<li>المجال ( - ما لا نهاية، 3 ] يعني كل الأعداد أصغر من أو تساوي 3.</li>
-</ul>
-</div>
+    <h3><i data-lucide="bookmark"></i> التعريف الدقيق</h3>
+    <p>الاقتران هو علاقة تربط كل عنصر من مجموعة أولى تُسمى <b>المجال</b>، بعنصر واحد فقط من مجموعة ثانية تُسمى <b>المدى</b>. الشرط الأساسي: <b>لكل مدخل مخرج واحد فقط</b>.</p>
+    <p>نرمز للاقتران بالرموز: <b>ق(س) ، د(س) ، هـ(س) ، ل(س)</b>.</p>
 
-<div class="card">
-<h2>ثالثا: أنواع الاقترانات - شرح موسع لكل نوع</h2>
-<h3>1. الاقتران الثابت</h3>
-<p>شكله: ق(س) = عدد ثابت، مثل ق(س) = 5. مهما حطيت س، الناتج 5. رسمه خط أفقي.</p>
-<div class="example">ق(س) = 5<br>ق(0) = 5، ق(100) = 5، ق(-50) = 5، دايما 5.<br>المجال: كل الأعداد، المدى: {5} فقط.</div>
-<h3>2. الاقتران الخطي</h3>
-<p>شكله: ق(س) = أ س + ب، حيث أ لا تساوي صفر. رسمه خط مستقيم.</p>
-<p>أ هو الميل، ب هو نقطة تقاطع مع محور الصادات.</p>
-<div class="example">ق(س) = 2س + 1<br>الميل 2، يعني كلما زادت س بمقدار 1، زادت ق بمقدار 2.<br>نقطة التقاطع: (0، 1).<br><br>ق(س) = -3س + 4<br>الميل -3، يعني نازل.<br>ق(س) = س<br>الميل 1، خط يمر من نقطة الأصل، بزاوية 45 درجة.</div>
-<p>إذا كان الميل موجب، الاقتران متزايد. إذا كان الميل سالب، الاقتران متناقص. إذا كان الميل صفر، الاقتران ثابت.</p>
-<h3>3. الاقتران التربيعي</h3>
-<p>شكله: ق(س) = أ س تربيع + ب س + ج، حيث أ لا تساوي صفر. رسمه قطع مكافئ، مثل حرف U أو مقلوب U.</p>
-<p>إذا أ موجب، القطع مفتوح لفوق، وله نقطة صغرى. إذا أ سالب، القطع مفتوح لتحت، وله نقطة عظمى.</p>
-<div class="example">ق(س) = س تربيع<br>رسمه U، رأسه (0،0)، متناقص لما س أصغر من 0، متزايد لما س أكبر من 0.<br><br>ق(س) = س تربيع - 4<br>رسمه نفس س تربيع، لكن نازل 4 لتحت، رأسه (0، -4).<br><br>ق(س) = -س تربيع + 2س + 1<br>مفتوح لتحت، له نقطة عظمى.</div>
-<h3>4. الاقتران التكعيبي</h3>
-<p>شكله: ق(س) = س تكعيب. رسمه منحني يطلع من تحت، يمر من نقطة الأصل، ويكمل لفوق. هو دايما متزايد.</p>
-<div class="example">ق(س) = س تكعيب<br>ق(2) = 8<br>ق(-2) = -8<br>ق(0) = 0<br>ق(1) = 1<br>ق(-1) = -1</div>
-<h3>5. اقتران القيمة المطلقة</h3>
-<p>شكله: ق(س) = |س|. القيمة المطلقة تعني المسافة من الصفر، دايما موجبة أو صفر.</p>
-<div class="example">|3| = 3<br>|-3| = 3<br>|-5| = 5<br>|0| = 0<br>|س - 2| يعني المسافة بين س و 2.<br>ق(س) = |س| رسمه مثل حرف V، رأسه (0،0).<br>ق(س) = |س - 2| + 1 رسمه V، رأسه (2،1).</div>
-<p>تعريف القيمة المطلقة: |س| = س إذا س أكبر من أو يساوي 0، و = -س إذا س أصغر من 0.</p>
-<h3>6. الاقتران الكسري</h3>
-<p>شكله: ق(س) = 1 / س، أو أي اقتران فيه س في المقام. رسمه منفصل، فيه خط مقارب.</p>
-<div class="example">ق(س) = 1 / س<br>ق(1) = 1، ق(2) = 0.5، ق(-1) = -1، ق(10) = 0.1<br>كلما كبرت س، اقتربت ق من صفر، لكن ما بتوصل صفر أبدا.<br>المجال: كل الأعداد ما عدا 0. المدى: كل الأعداد ما عدا 0.</div>
-<h3>7. اقتران الجذر التربيعي</h3>
-<p>شكله: ق(س) = جذر س. يبدأ من (0،0) ويطلع ببطء، كلما زادت س، زادت ق ببطء.</p>
-<div class="example">جذر 0 = 0<br>جذر 1 = 1<br>جذر 4 = 2<br>جذر 9 = 3<br>جذر 16 = 4<br>لاحظ: كلما كبر العدد، الفرق بين الجذور بيصغر.</div>
-<h3>8. الاقتران المتعدد التعريف</h3>
-<p>هذا اقتران له أكثر من قاعدة، حسب قيمة س. مثال: سعر التاكسي: أول كيلو بسعر، وبعدين كل كيلو بسعر تاني.</p>
-<div class="example">ق(س) = س + 1 إذا س أصغر من 0<br>ق(س) = 2س إذا س أكبر من أو يساوي 0<br><br>ق(-2) = -1<br>ق(0) = 0<br>ق(3) = 6</div>
-</div>
+    <div class="example">
+      <div class="box-label"><i data-lucide="sparkles"></i> مثال تطبيقي: ق(س) = 2س + 1</div>
+      <div>
+        • ق(3) = 2(3) + 1 = <b>7</b><br>
+        • ق(0) = 2(0) + 1 = <b>1</b><br>
+        • ق(-1) = 2(-1) + 1 = <b>-1</b><br>
+        • ق(10) = 2(10) + 1 = <b>21</b>
+      </div>
+    </div>
 
-<div class="card">
-<h2>رابعا: الاقتران الزوجي والفردي - بالتفصيل</h2>
-<h3>الاقتران الزوجي</h3>
-<p>الاقتران زوجي إذا كان: ق(-س) = ق(س) لكل س في المجال. يعني رسمه متماثل حول محور الصادات، مثل المرآة. إذا طويت الرسم على محور الصادات، الجهتين بينطبقوا على بعض.</p>
-<div class="example">ق(س) = س تربيع<br>ق(-2) = 4، ق(2) = 4، نفس القيمة، إذن زوجي.<br>ق(س) = |س| زوجي.<br>ق(س) = 5 زوجي.<br>ق(س) = س تربيع + 1 زوجي.<br>ق(س) = جتا س زوجي، رح تاخده في المثلثية.</div>
-<h3>الاقتران الفردي</h3>
-<p>الاقتران فردي إذا كان: ق(-س) = -ق(س) لكل س في المجال. يعني رسمه متماثل حول نقطة الأصل. إذا دورت الرسم 180 درجة حول نقطة الأصل، بيرجع زي ما هو.</p>
-<div class="example">ق(س) = س تكعيب<br>ق(-2) = -8، ق(2) = 8، إذن ق(-2) = - ق(2)، فردي.<br>ق(س) = س فردي.<br>ق(س) = 2س فردي.<br>ق(س) = س تكعيب - س فردي.<br>ق(س) = جا س فردي.</div>
-<h3>لا زوجي ولا فردي</h3>
-<p>في اقترانات لا زوجية ولا فردية، وهي الأكثر.</p>
-<div class="example">ق(س) = س تربيع + س<br>ق(-1) = 0، ق(1) = 2، مش متساويين، ومش معكوسين، إذن لا زوجي ولا فردي.<br><br>ق(س) = س + 1<br>ق(-1) = 0، ق(1) = 2، لا زوجي ولا فردي.<br><br>ق(س) = 2س + 3 لا زوجي ولا فردي.</div>
-<div class="tip">طريقة الفحص السريعة: احسب ق(-س)، بسطها.<br>إذا طلع نفس ق(س) تماما، فهو زوجي.<br>إذا طلع سالب ق(س) تماما، يعني كل الحدود انقلبت إشارتها، فهو فردي.<br>إذا طلع اشي تاني، فهو لا زوجي ولا فردي.<br><br>تلميح سريع: إذا كان الاقتران فيه قوى زوجية فقط، مثل س تربيع، س قوة 4، وثوابت، فهو زوجي. إذا كان فيه قوى فردية فقط، مثل س، س تكعيب، س قوة 5، فهو فردي. إذا كان مخلوط، فهو لا زوجي ولا فردي.</div>
-<h3>أمثلة إضافية محلولة</h3>
-<div class="example">هل ق(س) = س قوة 4 - 3س تربيع + 2 زوجي؟ نعم، لأن كل القوى زوجية.<br>هل ق(س) = 5س تكعيب + س فردي؟ نعم، لأن كل القوى فردية.<br>هل ق(س) = س تربيع + س تكعيب؟ لا زوجي ولا فردي، لأنه مخلوط.</div>
-</div>
+    <h3><i data-lucide="list-checks"></i> أمثلة من واقع الحياة</h3>
+    <ul>
+      <li><b>رقم جلوس الطالب:</b> لكل طالب رقم جلوس واحد فقط ⇐ <b>اقتران</b>.</li>
+      <li><b>درجة حرارة المدينة:</b> لكل مدينة درجة حرارة واحدة في لحظة معينة ⇐ <b>اقتران</b>.</li>
+      <li><b>أصدقاء الطالب:</b> الطالب الواحد قد يكون له أكثر من صديق ⇐ <b>ليس اقتراناً</b>.</li>
+    </ul>
 
-<div class="card">
-<h2>خامسا: الاقتران المتزايد والمتناقص والثابت - بالتفصيل</h2>
-<p><b>متزايد:</b> كلما زادت س، زادت ق(س). مثل الطلوع على درج. رسمه طالع لفوق من اليسار لليمين.</p>
-<p><b>متناقص:</b> كلما زادت س، قلت ق(س). مثل النزول على درج. رسمه نازل لتحت من اليسار لليمين.</p>
-<p><b>ثابت:</b> ق(س) ثابتة مهما زادت س. رسمه خط أفقي.</p>
-<div class="example">ق(س) = 2س + 1 متزايد على كل الأعداد، لأنه معامله موجب.<br>ق(س) = -2س + 1 متناقص على كل الأعداد، لأنه معامله سالب.<br>ق(س) = 5 ثابت على كل الأعداد.<br><br>ق(س) = س تربيع: متناقص لما س أصغر من صفر، ومتزايد لما س أكبر من صفر. يعني بينزل بعدين بيطلع، مثل الوادي.<br><br>ق(س) = -س تربيع: متزايد لما س أصغر من صفر، ومتناقص لما س أكبر من صفر. يعني بيطلع بعدين بينزل، مثل الجبل.<br><br>ق(س) = س تكعيب: متزايد على كل الأعداد.<br>ق(س) = |س|: متناقص لما س أصغر من صفر، متزايد لما س أكبر من صفر.</div>
-<p>في الامتحان، ممكن يطلب منك فترات التزايد والتناقص من الرسم. انتبه: الفترات بنكتبها على محور السينات، يعني على س، مش على ق(س).</p>
-</div>
+    <h3><i data-lucide="scan-line"></i> اختبار الخط العمودي</h3>
+    <p>لمعرفة ما إذا كان التمثيل البياني يمثل اقتراناً أم لا، نرسم خطاً عمودياً يوازي محور الصادات: إذا قطع الخط المنحنى في <b>نقطة واحدة فقط</b> في كل مكان فهو اقتران، أما إذا قطعه في نقطتين أو أكثر (مثل الدائرة) فهو ليس اقتراناً.</p>
+  </div>
 
-<div class="card">
-<h2>سادسا: تركيب الاقترانات - شرح موسع جدا</h2>
-<p>التركيب يعني نحط اقتران جوا اقتران. نرمز له بـ: (ق بعد ك)(س) = ق(ك(س)). يعني أول نطبق ك، بعدين نطبق ق على الناتج.</p>
-<p>تخيل عندك آلتين: الآلة الأولى ك، والآلة الثانية ق. بتحط العدد في الآلة الأولى، بيطلع ناتج، بتحط الناتج في الآلة الثانية، بيطلع الناتج النهائي.</p>
-<div class="example">ق(س) = س + 2، ك(س) = 2س<br>(ق بعد ك)(س) = ق(ك(س)) = ق(2س) = 2س + 2<br>(ك بعد ق)(س) = ك(ق(س)) = ك(س + 2) = 2(
+  <div class="card">
+    <div class="section-header">
+      <div class="unit-icon"><i data-lucide="maximize-2"></i></div>
+      <h2>ثانياً: المجال والمدى بالتفصيل</h2>
+    </div>
+    <p><b>المجال:</b> مجموعة جميع قيم (س) المسموح التعويض بها في الاقتران (على محور السينات).<br>
+    <b>المدى:</b> مجموعة جميع القيم الناتجة (ص) من التعويض (على محور الصادات).</p>
+
+    <h3><i data-lucide="shield-alert"></i> كيفية إيجاد المجال (الحالات الممنوعة)</h3>
+    <p><b>الحالة 1: الاقتران النسبي (الكسر) — المقام لا يساوي صفراً.</b></p>
+    <div class="example">
+      • ق(س) = 1 / س ⇐ المجال: <b>ح - {0}</b><br>
+      • ق(س) = 1 / (س - 2) ⇐ س - 2 ≠ 0 ⇐ المجال: <b>ح - {2}</b><br>
+      • ق(س) = (س + 1) / (س² - 9) ⇐ س² - 9 ≠ 0 ⇐ المجال: <b>ح - {3 ، -3}</b>
+    </div>
+
+    <p><b>الحالة 2: الجذر الزوجي (مثل الجذر التربيعي) — ما تحت الجذر ≥ 0.</b></p>
+    <div class="example">
+      • ق(س) = √س ⇐ س ≥ 0 ⇐ المجال: <b>[0 ، ∞)</b><br>
+      • ق(س) = √(س - 1) ⇐ س - 1 ≥ 0 ⇐ س ≥ 1 ⇐ المجال: <b>[1 ، ∞)</b><br>
+      • ق(س) = √(5 - س) ⇐ 5 - س ≥ 0 ⇐ س ≤ 5 ⇐ المجال: <b>(-∞ ، 5]</b><br>
+      • ق(س) = الجذر التكعيبي لـ (س) ⇐ الجذر الفردي يقبل السالب والموجب ⇐ المجال: <b>ح</b>
+    </div>
+
+    <h3><i data-lucide="layers"></i> كيفية إيجاد المدى لأشهر الاقترانات</h3>
+    <ul>
+      <li><b>الاقتران الخطي:</b> المدى = <b>ح</b> (جميع الأعداد الحقيقية).</li>
+      <li><b>الاقتران التربيعي ق(س) = س²:</b> المدى = <b>[0 ، ∞)</b> لأن التربيع لا يعطي قيماً سالبة.</li>
+      <li><b>ق(س) = س² + 3:</b> المدى = <b>[3 ، ∞)</b>.</li>
+      <li><b>ق(س) = -س² + 5:</b> المدى = <b>(-∞ ، 5]</b>.</li>
+      <li><b>اقتران القيمة المطلقة ق(س) = |س|:</b> المدى = <b>[0 ، ∞)</b>.</li>
+    </ul>
+
