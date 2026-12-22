@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المدرس الذكي أونلاين - رزمة عاشر - Math Master PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0f172a;color:#fff;line-height:1.9}
+header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);position:sticky;top:0;z-index:10}
+header a{color:#fff;text-decoration:none;font-size:14px}
+header h1{font-size:22px;margin-top:6px}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:14px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.quick button{padding:10px 14px;border-radius:20px;border:0;cursor:pointer;font-weight:bold;background:#334155;color:#fff}
+.chat{background:#0f172a;border-radius:14px;padding:14px;min-height:260px;max-height:420px;overflow-y:auto;margin-bottom:12px}
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:90%;font-size:15px}
+.me{background:#2563eb;margin-right:auto;text-align:left}
+.bot{background:#1e293b;border:1px solid #334155}
+textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;min-height:70px}
+.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px;border:0;cursor:pointer;width:100%;font-size:16px}
+.btn-gold{background:#f59e0b;color:#111}
+.btn-green{background:#10b981}
+.small{font-size:13px;opacity:.8;text-align:center;margin-top:8px}
+.typing{opacity:.7}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">⬅ رجوع للرئيسية - رزمة عاشر</a>
+<h1>🤖 المدرس الذكي أونلاين - رزمة عاشر</h1>
+<p>اسأل أي سؤال في رياضيات عاشر، بيجاوبك أونلاين بدون مفتاح</p>
+</header>
+<div class="container">
+<div class="card">
+<h2 style="color:#38bdf8">جرب اسأل:</h2>
+<div class="quick">
+<button onclick="askQuick('اشرح لي معادلة الدائرة ببساطة')">معادلة الدائرة؟</button>
+<button onclick="askQuick('ما هو جا 30 وجتا 30 وظا 30؟')">جا 30؟</button>
+<button onclick="askQuick('كيف أحسب محدد مصفوفة 2×2؟')">محدد مصفوفة؟</button>
+<button onclick="askQuick('ما الفرق بين المتوسط والوسيط والمنوال؟')">متوسط ووسيط؟</button>
+<button onclick="askQuick('اشرح الاقتران التربيعي ورأس القطع')">اقتران تربيعي؟</button>
+</div>
+<div class="chat" id="chat">
+<div class="msg bot">أهلا! أنا مدرس رياضيات عاشر 🤖<br>اسألني أي سؤال من الرزمة: منطق، اقترانات، دائرة، مثلثية، مصفوفات، إحصاء.<br>مثال: اكتب "اشرح قانون الجيب" واضغط إرسال.</div>
+</div>
+<textarea id="q" placeholder="اكتب سؤالك هون... مثلا: كيف أجيب مساحة الدائرة إذا نق = 7؟"></textarea>
+<button class="btn" onclick="sendQ()" id="sendBtn">🚀 إرسال للمدرس أونلاين</button>
+<p class="small">مدرس أونلاين مجاني - بدون API Key - بيجاوب على أسئلة رزمة عاشر</p>
+</div>
+<div class="card">
+<h2 style="color:#fbbf24">ما زبط؟ جرب هون:</h2>
+<a class="btn btn-green" href="https://www.meta.ai" target="_blank">💬 اسأل Meta AI أونلاين</a>
+<a class="btn" href="https://chatgpt.com" target="_blank">💬 اسأل ChatGPT أونلاين</a>
+</div>
+<a class="btn btn-gold" href="index.html">⬅ رجوع للوحة التحكم</a>
+</div>
+<script>
+let chat=document.getElementById('chat');
+function addMsg(text,who){let d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function askQuick(t){document.getElementById('q').value=t;sendQ()}
+async function sendQ(){
+let input=document.getElementById('q');let q=input.value.trim();if(!q){alert('اكتب سؤالك أول');return}
+addMsg(q,'me');input.value='';
+let btn=document.getElementById('sendBtn');btn.disabled=true;btn.innerText='⏳ المدرس بيفكر...';
+let typing=addMsg('⏳ المدرس بيكتب...','bot typing');
+try{
+let prompt='انت مدرس رياضيات للصف العاشر في فلسطين، رزمة عاشر. اشرح ببساطة وبالعربي، مع مثال واحد، وبخطوات. لا تطول كثير. السؤال: '+q;
+let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+let text=await res.text();
+typing.classList.remove('typing');
+typing.innerHTML=text.replace(/\n/g,'<br>').substring(0,3000);
+}catch(e){
+typing.innerHTML='صار مشكلة في النت. جرب مرة تانية، أو اضغط زر Meta AI فوق، وانسخ سؤالك: '+q;
+}
+btn.disabled=false;btn.innerText='🚀 إرسال للمدرس أونلاين';
+}
+document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQ()}});
+</script>
+</body>
+</html>
