@@ -3,19 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Master PRO</title>
+<title>Math Master Pro - الصف العاشر</title>
 <style>
-*{box-sizing:border-box;font-family:Tahoma}
-body{margin:0;background:#F1F5F9;color:#1e293b;line-height:1.9;text-align:center}
-.hero{background:linear-gradient(135deg,#0A1931,#2563EB,#38BDF8);color:#fff;padding:40px 16px;border-radius:0 0 30px 30px}
-.hero h1{font-size:36px;margin:0}
-.card{background:#fff;border-radius:20px;padding:20px;margin:20px auto;max-width:600px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.btn{background:#0A1931;color:#fff;border:0;padding:14px;border-radius:14px;font-weight:900;font-size:17px;cursor:pointer;width:100%}
+- { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
+body { background:#0f172a; color:white; min-height:100vh; }
+header { padding:20px; text-align:center; background:linear-gradient(135deg,#4f46e5,#7c3aed); }
+header h1 { font-size:28px; }
+header p { opacity:.9; margin-top:5px; }
+.container { max-width:900px; margin:0 auto; padding:20px; }
+.card { background:#1e293b; border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid #334155; }
+.card h2 { margin-bottom:10px; }
+.stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0; }
+.stat { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:14px; text-align:center; }
+.stat b { font-size:22px; display:block; color:#a5b4fc; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.unit { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:18px; text-decoration:none; color:white; display:block; }
+.unit:hover { border-color:#6366f1; }
+.unit b { font-size:18px; display:block; margin-bottom:6px; }
+.unit span { opacity:.7; font-size:14px; }
+.btn { display:block; background:#4f46e5; color:white; text-align:center; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold; margin-top:12px; }
+.btn-gold { background:#f59e0b; color:#111; }
+@media(max-width:600px){ .grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
-<div class="hero"><h1>🧮 Math Master PRO</h1><p>Learn Mathematics. Master Your Future.</p><p>رياضيات الصف العاشر - بنفس ترتيب كتاب الوزارة</p><p>✨ إعداد محمد الأسطل | غزة</p></div>
-<div class="card"><h2>أهلاً فيك 👋</h2><p>هاد هو المشروع الجديد. هون بنبني النسخة PRO على مهل.</p><p>القديم بيضل شغال، وهاد بنبنيه خطوة خطوة.</p><button class="btn" onclick="alert('عاش 🔥 المشروع الجديد شغال!')">جرب الزر</button></div>
-<p>Math Master PRO © محمد الأسطل - 2026</p>
+<header>
+<h1>🎓 Math Master Pro</h1>
+<p>منصة الرياضيات الكاملة - الصف العاشر</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>أهلاً فيك يا بطل 👋</h2>
+<p>هون رح تدرس كل الوحدات، تحل اختبارات، وتجرب الأدوات بنفسك.</p>
+<div class="stats">
+<div class="stat"><b>6</b>وحدات</div>
+<div class="stat"><b>28</b>درس</div>
+<div class="stat"><b>0%</b>تقدمك</div>
+</div>
+<a class="btn" href="unit1.html">ابدأ من الوحدة 1 🚀</a>
+</div>
+<h2 style="margin:12px 4px">الوحدات - كل وحدة في صفحة لحالها</h2>
+<div class="grid">
+<a class="unit" href="unit1.html"><b>📘 الوحدة 1: المنطق</b><span>6 دروس - اقتران، نفي، أدوات الربط</span></a>
+<a class="unit" href="unit2.html"><b>📗 الوحدة 2: الاقترانات</b><span>6 دروس - متصلة، متقطعة، تركيب</span></a>
+<a class="unit" href="unit3.html"><b>📙 الوحدة 3: الدائرة</b><span>4 دروس - معادلة، مماس، قاطع</span></a>
+<a class="unit" href="unit4.html"><b>📕 الوحدة 4: المثلثية</b><span>4 دروس - sin cos tan</span></a>
+<a class="unit" href="unit5.html"><b>📓 الوحدة 5: المصفوفات</b><span>4 دروس - جمع، ضرب، محدد</span></a>
+<a class="unit" href="unit6.html"><b>📔 الوحدة 6: طرق العد</b><span>4 دروس - توافيق، تباديل</span></a>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>أقسام الموقع</h2>
+<a class="btn" href="quiz.html">📝 الاختبار - اختبر حالك</a>
+<a class="btn" href="tools.html">🧪 التجريبي - جرب بنفسك</a>
+<a class="btn btn-gold" href="pro.html">👑 قسم PRO - قوانين + مدرس ذكي</a>
+</div>
+<p style="text-align:center; opacity:.6; margin-top:16px; font-size:13px;">Math Master Pro - الصف العاشر</p>
+</div>
 </body>
 </html>
