@@ -5,132 +5,416 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مكتبة قوانين رزمة عاشر - Math Master PRO</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:#0f172a;color:#fff;line-height:1.9}
-header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);position:sticky;top:0;z-index:10}
-header a{color:#fff;text-decoration:none;font-size:14px}
-header h1{font-size:24px;margin-top:6px}
-.container{max-width:900px;margin:auto;padding:16px}
-.search{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;margin-bottom:16px}
-.card{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:14px}
-.card h2{color:#38bdf8;margin-bottom:10px}
-.card h3{color:#fbbf24;margin:12px 0 6px}
-.formula{background:#0f172a;border:1px solid #38bdf8;border-radius:12px;padding:12px;margin:8px 0;font-weight:bold;text-align:center;font-size:17px}
-.card p{opacity:.9;font-size:14px}
-.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
-.btn-back{background:#334155}
-.btn-gold{background:#f59e0b;color:#111}
-.fav{background:#f59e0b;color:#111;border:0;padding:6px 12px;border-radius:20px;cursor:pointer;font-weight:bold;margin-top:6px}
+:root {
+  --bg: #0b1120;
+  --surface: rgba(30, 41, 59, 0.75);
+  --surface-solid: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
+                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  padding: 18px 20px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.header-inner {
+  max-width: 920px;
+  margin: auto;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.header-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Container & Search */
+.container {
+  max-width: 920px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search {
+  width: 100%;
+  padding: 14px 46px 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 15px;
+  box-shadow: var(--shadow);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search:focus {
+  border-color: var(--accent);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.unit-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unit-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 16px;
+  margin: 16px 0 8px;
+}
+
+.formula {
+  position: relative;
+  background: var(--surface-alt);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-right: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px 42px 12px 14px;
+  margin: 8px 0;
+  font-weight: 700;
+  text-align: center;
+  font-size: 16px;
+  color: var(--text);
+  transition: background 0.2s ease;
+}
+
+.copy-btn {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Favorite Button */
+.fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 7px 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.fav:hover, .fav.saved {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+/* Bottom Actions */
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 13px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 600px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
-<a href="index.html">⬅ رجوع للرئيسية - رزمة عاشر</a>
-<h1>📚 مكتبة قوانين رزمة عاشر</h1>
-<p>كل قوانين الصف العاشر في مكان واحد - ابحث وادرس</p>
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="index.html" class="back-link">
+        <i data-lucide="arrow-right"></i> رجوع للرئيسية
+      </a>
+      <button class="mode-btn" onclick="toggleMode()">
+        <i data-lucide="sun" id="modeIcon"></i>
+        <span id="modeText">الوضع النهاري</span>
+      </button>
+    </div>
+    <div class="header-title">
+      <i data-lucide="book-open" style="color: var(--accent); width: 28px; height: 28px;"></i>
+      <h1>مكتبة قوانين رزمة عاشر</h1>
+    </div>
+    <p class="header-desc">جميع قوانين الصف العاشر منظمة في مكان واحد — ابحث، انسخ، واحفظ للمراجعة السريعة</p>
+  </div>
 </header>
+
 <div class="container">
-<input class="search" id="s" oninput="filterF()" placeholder="🔍 ابحث عن قانون... مثلا: الدائرة، جا، المتوسط، المحدد">
-<div id="list">
-<div class="card" data-t="المنطق نفي جداول">
-<h2>🧠 الوحدة 1: المنطق - رزمة عاشر</h2>
-<h3>النفي</h3>
-<div class="formula">نفي (p) = ليس p</div>
-<p>مثال: نفي: اليوم مشمس = اليوم مش مشمس</p>
-<h3>الوصل والفصل</h3>
-<div class="formula">p و q صحيحة فقط إذا الاثنين صح</div>
-<div class="formula">p أو q خاطئة فقط إذا الاثنين خطأ</div>
-<h3>الشرط</h3>
-<div class="formula">إذا p فإن q</div>
-<p>المعكوس: إذا لم p فإن لم q</p>
-<button class="fav" onclick="fav(this)">⭐ حفظ كمفضل</button>
-</div>
-<div class="card" data-t="الاقترانات مجال مدى خطي تربيعي">
-<h2>📈 الوحدة 2: الاقترانات - رزمة عاشر</h2>
-<h3>الاقتران الخطي</h3>
-<div class="formula">ق(س) = أ س + ب</div>
-<p>الميل = أ، المقطع = ب</p>
-<h3>الاقتران التربيعي</h3>
-<div class="formula">ق(س) = أ س تربيع + ب س + ج</div>
-<p>الرأس: س = -ب / 2أ</p>
-<h3>تركيب الاقترانات</h3>
-<div class="formula">(ق ∘ هـ)(س) = ق(هـ(س))</div>
-<button class="fav" onclick="fav(this)">⭐ حفظ كمفضل</button>
-</div>
-<div class="card" data-t="الدائرة معادلة محيط مساحة مماس قوس">
-<h2>⭕ الوحدة 3: الدائرة - رزمة عاشر</h2>
-<h3>معادلة الدائرة</h3>
-<div class="formula">(س - هـ) تربيع + (ص - ك) تربيع = نق تربيع</div>
-<p>المركز (هـ، ك)، نصف القطر نق</p>
-<p>إذا المركز (0،0): س تربيع + ص تربيع = نق تربيع</p>
-<h3>المحيط والمساحة</h3>
-<div class="formula">المحيط = 2 × ط × نق</div>
-<div class="formula">المساحة = ط × نق تربيع</div>
-<h3>طول القوس ومساحة القطاع</h3>
-<div class="formula">طول القوس = (هـ / 360) × 2 ط نق</div>
-<div class="formula">مساحة القطاع = (هـ / 360) × ط × نق تربيع</div>
-<h3>الزوايا</h3>
-<div class="formula">الزاوية المحيطية = نصف الزاوية المركزية على نفس القوس</div>
-<div class="formula">الزاوية على القطر = 90 درجة</div>
-<div class="formula">في الرباعي الدائري: زاويتان متقابلتان = 180 درجة</div>
-<button class="fav" onclick="fav(this)">⭐ حفظ كمفضل</button>
-</div>
-<div class="card" data-t="المثلثية جا جتا ظا قانون الجيب جيب التمام">
-<h2>📐 الوحدة 4: المثلثية - رزمة عاشر</h2>
-<h3>النسب الأساسية</h3>
-<div class="formula">جا س = المقابل / الوتر</div>
-<div class="formula">جتا س = المجاور / الوتر</div>
-<div class="formula">ظا س = المقابل / المجاور = جا / جتا</div>
-<h3>المتطابقة الأساسية</h3>
-<div class="formula">جا تربيع س + جتا تربيع س = 1</div>
-<h3>الزوايا الخاصة</h3>
-<div class="formula">جا 30 = 0.5 ، جا 45 = جذر 2 / 2 ، جا 60 = جذر 3 / 2</div>
-<div class="formula">جتا 30 = جذر 3 / 2 ، جتا 45 = جذر 2 / 2 ، جتا 60 = 0.5</div>
-<div class="formula">ظا 30 = 1 / جذر 3 ، ظا 45 = 1 ، ظا 60 = جذر 3</div>
-<h3>قانون الجيب وجيب التمام</h3>
-<div class="formula">أ / جا أ = ب / جا ب = ج / جا ج</div>
-<div class="formula">ج تربيع = أ تربيع + ب تربيع - 2 أ ب جتا ج</div>
-<div class="formula">مساحة المثلث = 0.5 × أ × ب × جا الزاوية بينهم</div>
-<button class="fav" onclick="fav(this)">⭐ حفظ كمفضل</button>
-</div>
-<div class="card" data-t="المصفوفات محدد معكوس ضرب جمع منقول">
-<h2>🔢 الوحدة 5: المصفوفات - رزمة عاشر</h2>
-<h3>الجمع والضرب في عدد</h3>
-<div class="formula">نجمع كل عنصر مع مقابله - لازم نفس الرتبة</div>
-<h3>ضرب المصفوفات</h3>
-<div class="formula">صف × عمود - لازم أعمدة الأولى = صفوف الثانية</div>
-<h3>المحدد 2×2</h3>
-<div class="formula">| أ ب | = أ × د - ب × ج</div>
-<div class="formula">| ج د |</div>
-<h3>المعكوس 2×2</h3>
-<div class="formula">أ سالب 1 = (1 / المحدد) × بدل القطر الرئيسي وغير إشارة الثانوي</div>
-<p>إذا المحدد = 0، لا يوجد معكوس</p>
-<h3>حل نظام</h3>
-<div class="formula">أ × س = ب ، إذن س = أ سالب 1 × ب</div>
-<button class="fav" onclick="fav(this)">⭐ حفظ كمفضل</button>
-</div>
-<div class="card" data-t="الإحصاء المتوسط الوسيط المنوال المدى الانحراف">
-<h2>📊 الوحدة 6: الإحصاء - رزمة عاشر</h2>
-<h3>المتوسط والوسيط والمنوال</h3>
-<div class="formula">المتوسط = مجموع القيم / عددها</div>
-<div class="formula">الوسيط = القيمة في النص بعد الترتيب</div>
-<div class="formula">المنوال = الأكثر تكرارا</div>
-<h3>التشتت</h3>
-<div class="formula">المدى = أكبر قيمة - أصغر قيمة</div>
-<div class="formula">التباين = مجموع (القيمة - المتوسط) تربيع / العدد</div>
-<div class="formula">الانحراف المعياري = جذر التباين</div>
-<h3>الدائرة البيانية</h3>
-<div class="formula">زاوية القطاع = (التكرار / المجموع) × 360</div>
-<button class="fav" onclick="fav(this)">⭐ حفظ كمفضل</button>
-</div>
-</div>
-<a class="btn" href="quiz.html">📝 روح اختبر حالك في القوانين</a>
-<a class="btn btn-gold" href="index.html">⬅ رجوع للوحة التحكم</a>
-</div>
-<script>
-function filterF(){let v=document.getElementById('s').value;let cs=document.querySelectorAll('.card');cs.forEach(c=>{let t=c.getAttribute('data-t')+c.innerText;if(t.includes(v)){c.style.display='block'}else{c.style.display='none'}})}
-function fav(b){b.innerText='✅ محفوظ في المفضلة';b.style.background='#10b981';b.style.color='#fff'}
-</script>
-</body>
-</html>
+  <div class="search-wrap">
+    <i data-lucide="search" class="search-icon"></i>
+    <input class="search" id="s" oninput="filterF()" placeholder="ابحث عن قانون أو وحدة... مثلاً: الدائرة، جا، المتوسط، المحدد">
+  </div>
+
+  <div id="emptyState" class="empty-state">
+    <i data-lucide="search-x" style="width: 40px; height: 40px; margin-bottom: 10px; color: var(--accent);"></i>
+    <p>لم يتم العثور على قانون مطابق لبحثك</p>
+  </div>
+
+  <div id="list">
+    <!-- الوحدة 1 -->
+    <div class="card" data-id="u1" data-t="المنطق نفي جداول وصل فصل شرط">
+      <div class="card-head">
+        <div class="unit-title">
+          <div class="unit-icon"><i data-lucide="cpu"></i></div>
+          <h2>الوحدة 1: المنطق الرياضي</h2>
+        </div>
+        <button class="fav" onclick="fav(this, 'u1')"><i data-lucide="bookmark"></i> حفظ للمراجعة</button>
+      </div>
+
+      <h3><i data-lucide="hash"></i> النفي</h3>
+      <div class="formula">نفي (p) = ليس p <button class="copy-btn" onclick="copyText(this)" title="نسخ"><i data-lucide="copy"></i></button></div>
+      <p>مثال: نفي عبارة "اليوم مشمس" هو "اليوم ليس مشمساً".</p>
+
+      <h3><i data-lucide="hash"></i> الوصل والفصل</h3>
+      <div class="formula">p و q : صحيحة فقط إذا كانت العبارتان صحيحتين معاً <button class="copy-btn" onclick="copyText(this)" title="نسخ"><i data-lucide="copy"></i></button></div>
+      <div class="formula">p أو q : خاطئة فقط إذا كانت العبارتان خاطئتين معاً <button class="copy-btn" onclick="copyText(this)" title="نسخ"><i data-lucide="copy"></i></button></div>
+
+      <h3><i data-lucide="hash"></i> العبارة الشرطية</h3>
+      <div class="formula">إذا p فإن q <button class="copy-btn" onclick="copyText(this)" title="نسخ"><i data-lucide="copy"></i></button></div>
+      <p>المعكوس: إذا لم p فإن لم q</p>
+    </div>
+
+    <!-- الوحدة 2 -->
+    <div class="card" data-id="u2" data-t="الاقترانات مجال مدى خطي تربيعي تركيب">
+      <div class="card-head">
+        <div class="unit-title">
+          <div class="unit-icon"><i data-lucide="trending-up"></i></div>
+          <h2>الوحدة 2: الاقترانات</h2>
+        </div>
+        <button class="fav" onclick="fav(this, 'u2')"><i data-lucide="bookmark"></i> حفظ للمراجعة</button>
+      </div>
+
+      <h3><i data-lucide="hash"></i> الاقتران الخطي</h3>
+      <div class="formula">ق(س) = أ س + ب <button class="copy-btn" onclick="copyText(this)" title="نسخ"><i data-lucide="copy"></i></button></div>
+      <p>الميل = أ ، المقطع الصادي = ب</p>
+
+      <h3><i data-lucide="hash"></i> الاقتران التربيعي</h3>
+      <div class="formula">ق(س) = أ س² + ب س + جـ <button class="copy-btn" onclick="copyText(this)" title="نسخ"><i data-lucide="copy"></i></button></div>
+      <p>إحداثي الرأس السيني: س = -ب / 2أ</p>
+
+      <h3><i data-lucide="hash"></i> تركيب الاقترانات</h3>
