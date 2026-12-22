@@ -3,169 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Master Pro - سيد الرياضيات</title>
+<title>Math Master PRO - رزمة رياضيات الصف العاشر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;min-height:100vh}
-header{background:#1e293b;padding:15px;text-align:center;position:sticky;top:0}
-header h1{margin:0;color:#facc15;font-size:26px}
-.container{max-width:800px;margin:auto;padding:15px}
-.card{background:#1e293b;border-radius:16px;padding:20px;margin:12px 0}
-input{width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#facc15;color:#111;font-weight:bold;font-size:17px;cursor:pointer;margin-top:8px}
-button.secondary{background:#334155;color:#fff}
-.hidden{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.game-btn{background:#0ea5e9;color:#fff;padding:20px;border-radius:14px;font-size:18px;cursor:pointer;text-align:center}
-.game-btn b{display:block;font-size:28px}
-#question{font-size:48px;text-align:center;margin:20px 0;font-weight:bold}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{background:#334155;padding:18px;border-radius:12px;text-align:center;font-size:24px;cursor:pointer}
-.opt:hover{background:#facc15;color:#000}
-.top{display:flex;justify-content:space-between;align-items:center}
-.score{color:#4ade80;font-weight:bold}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border-bottom:1px solid #334155;text-align:center}
+_{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0f172a;color:#fff;line-height:1.8}
+body.light{background:#f1f5f9;color:#0f172a}
+body.light .card,body.light .dash{background:#fff;color:#0f172a}
+header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
+.top button{background:#fff;color:#111;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.container{max-width:900px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#2563eb,#38bdf8);border-radius:20px;padding:24px;color:#fff;margin-bottom:16px}
+.hero h1{font-size:26px}
+.dash{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:#0f172a;border-radius:14px;padding:14px;text-align:center}
+http://body.light .stat{background:#f1f5f9}
+.stat b{font-size:22px;color:#38bdf8;display:block}
+.progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);width:0%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1e293b;border-radius:18px;padding:18px}
+.card h3{margin-bottom:6px}.card p{opacity:.85;font-size:14px}
+.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-gold{background:#f59e0b;color:#111}.btn-green{background:#059669}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><h1>🧮 Math Master Pro</h1><div id="userInfo"></div></header>
+<header><div class="top"><b>🎓 Math Master PRO - رزمة عاشر</b><button onclick="toggleMode()">🌙 / ☀️ الوضع</button></div></header>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:#1e293b">
+<a href="formulas.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📚 القوانين</a>
+<a href="questions.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📝 بنك الأسئلة</a>
+<a href="graphs.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📈 رسوم تفاعلية</a>
+<a href="reports.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📊 تقاريري</a>
+<a href="tutor.html" style="background:#f59e0b;color:#111;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">🤖 المدرس الذكي</a>
+</div>
 <div class="container">
-<div id="authCard" class="card">
-<h2>سجل دخولك عشان تحفظ نقاطك 🏆</h2>
-<input id="nameInput" placeholder="اسمك">
-<input id="emailInput" placeholder="ايميلك">
-<input id="passInput" type="password" placeholder="كلمة السر">
-<button id="registerBtn">إنشاء حساب جديد</button>
-<button id="loginBtn" class="secondary">دخول</button>
-<p id="authMsg" style="color:#f87171;text-align:center"></p>
+<div class="hero"><h1>رزمة رياضيات الصف العاشر 🔥</h1><p>Learn Mathematics. Master Your Future.</p><p>كل الدروس من رزمة عاشر، بنفس المسار، بنفس الترتيب.</p></div>
+<div class="dash">
+<h2>📊 لوحة تحكمك - رزمة عاشر</h2>
+<p>تقدمك: <b id="perc">0%</b> | آخر درس: <b id="last">لسه ما بلشت</b></p>
+<div class="progress"><div id="bar"></div></div>
+<div class="stats">
+<div class="stat"><b id="done">0 / 6</b>دروس مكتملة</div>
+<div class="stat"><b id="xp">0 XP</b>نقاطك</div>
+<div class="stat"><b id="level">مستوى 1</b>🌟 مبتدئ</div>
 </div>
-<div id="mainCard" class="card hidden">
-<div class="top"><span>أهلا <b id="displayName"></b> 👋</span><span class="score">⭐ نقاطك: <span id="myPoints">0</span></span></div>
-<button id="logoutBtn" class="secondary">تسجيل خروج</button>
-<h3>اختار لعبة</h3>
+<p style="margin-top:12px">💡 توصية من الرزمة: <span id="rec">ابدأ بالوحدة 1: المنطق</span></p>
+<a class="btn btn-gold" id="continueBtn" href="unit1.html">▶️ تابع من آخر نقطة في الرزمة</a>
+<button class="btn" onclick="resetP()" style="background:#334155;border:0;width:100%;cursor:pointer">إعادة التقدم 🔄</button>
+</div>
 <div class="grid">
-<div class="game-btn" onclick="startGame('add')"><b>➕</b>جمع</div>
-<div class="game-btn" onclick="startGame('sub')"><b>➖</b>طرح</div>
-<div class="game-btn" onclick="startGame('mul')"><b>✖️</b>ضرب</div>
-<div class="game-btn" onclick="startGame('div')"><b>➗</b>قسمة</div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 1</span><h3>🧠 المنطق</h3><p>من رزمة عاشر: القضايا، النفي، جداول الصواب، الاستدلال</p><a class="btn" href="unit1.html" onclick="saveP('الوحدة 1: المنطق - رزمة عاشر','unit1.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(1)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 2</span><h3>📈 الاقترانات</h3><p>من رزمة عاشر: المجال، المدى، التركيب، الخطي والتربيعي</p><a class="btn" href="unit2.html" onclick="saveP('الوحدة 2: الاقترانات - رزمة عاشر','unit2.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(2)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 3</span><h3>⭕ الدائرة</h3><p>من رزمة عاشر: معادلة الدائرة، المماس، الزوايا، القوس</p><a class="btn" href="unit3.html" onclick="saveP('الوحدة 3: الدائرة - رزمة عاشر','unit3.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(3)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 4</span><h3>📐 المثلثية</h3><p>من رزمة عاشر: جا، جتا، ظا، قانون الجيب وجيب التمام</p><a class="btn" href="unit4.html" onclick="saveP('الوحدة 4: المثلثية - رزمة عاشر','unit4.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(4)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 5</span><h3>🔢 المصفوفات</h3><p>من رزمة عاشر: جمع وطرح وضرب المصفوفات، المحدد، المعكوس</p><a class="btn" href="unit5.html" onclick="saveP('الوحدة 5: المصفوفات - رزمة عاشر','unit5.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(5)">✅ خلصت الدرس +50 XP</button></div>
+<div class="card"><span class="badge">رزمة عاشر - الوحدة 6</span><h3>📊 الإحصاء</h3><p>من رزمة عاشر: المتوسط، الوسيط، المنوال، المدى، الانحراف المعياري</p><a class="btn" href="unit6.html" onclick="saveP('الوحدة 6: الإحصاء - رزمة عاشر','unit6.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(6)">✅ خلصت الدرس +50 XP</button></div>
 </div>
+<div class="dash" style="margin-top:16px"><h2>⚡ أدوات رزمة عاشر</h2><a class="btn" href="quiz.html">📝 اختبار رزمة عاشر - 30 سؤال</a><a class="btn" href="formulas.html">📚 قوانين رزمة عاشر - المرحلة 2</a></div>
 </div>
-<div id="gameCard" class="card hidden">
-<h3 id="gameTitle">لعبة</h3>
-<div id="question">؟</div>
-<div class="opts" id="opts"></div>
-<p style="text-align:center">صح: <span id="correctCount">0</span> | غلط: <span id="wrongCount">0</span></p>
-<button onclick="backToMenu()" class="secondary">رجوع للقائمة</button>
-</div>
-<div id="leaderCard" class="card">
-<h3>🏆 لوحة الأبطال</h3>
-<table><thead><tr><th>المركز</th><th>الاسم</th><th>النقاط</th></tr></thead><tbody id="leaderBody"><tr><td colspan="3">جاري التحميل...</td></tr></tbody></table>
-</div>
-</div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, getDocs, orderBy, query, limit, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {
-apiKey: "AIzaSyAqZPxwwJ5-0eID75L-Aw7xGrMZ4wNgvgM",
-authDomain: "math-master-pro-12bd8.firebaseapp.com",
-projectId: "math-master-pro-12bd8",
-storageBucket: "math-master-pro-12bd8.firebasestorage.app",
-messagingSenderId: "944549408806",
-appId: "1:944549408806:web:fbd4b908bfda2ddc9136e7",
-measurementId: "G-5YBS16WXSR"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = (id) => document.getElementById(id);
-let currentUser=null, myName="", currentGame="", correct=0, wrong=0, answer=0;
-$("registerBtn").onclick=async()=>{
-const name=$("nameInput").value.trim();
-const email=$("emailInput").value.trim();
-const pass=$("passInput").value;
-if(!name||!email||!pass) return $("authMsg").innerText="عبي كل الخانات";
-try{
-const c=await createUserWithEmailAndPassword(auth,email,pass);
-await setDoc(doc(db,"users",c.user.uid),{name, email, points:0, createdAt:new Date()});
-}catch(e){ $("authMsg").innerText=e.message; }
-};
-$("loginBtn").onclick=async()=>{
-const email=$("emailInput").value.trim();
-const pass=$("passInput").value;
-try{ await signInWithEmailAndPassword(auth,email,pass); }catch(e){ $("authMsg").innerText="الايميل او كلمة السر غلط"; }
-};
-$("logoutBtn").onclick=()=>signOut(auth);
-onAuthStateChanged(auth, async(user)=>{
-if(user){
-currentUser=user;
-const snap=await getDoc(doc(db,"users",user.uid));
-myName=snap.exists()?snap.data().name:"بطل";
-$("displayName").innerText=myName;
-$("myPoints").innerText=snap.exists()?snap.data().points:0;
-$("authCard").classList.add('hidden');
-$("mainCard").classList.remove('hidden');
-$("userInfo").innerText="متصل: "+myName;
-} else {
-currentUser=null;
-$("authCard").classList.remove('hidden');
-$("mainCard").classList.add('hidden');
-$("gameCard").classList.add('hidden');
-}
-loadLeader();
-});
-globalThis.startGame=(type)=>{
-currentGame=type; correct=0; wrong=0;
-$("mainCard").classList.add('hidden');
-$("gameCard").classList.remove('hidden');
-$("gameTitle").innerText= type=='add'?'لعبة الجمع':type=='sub'?'لعبة الطرح':type=='mul'?'لعبة الضرب':'لعبة القسمة';
-nextQ();
-};
-globalThis.backToMenu=()=>{
-$("gameCard").classList.add('hidden');
-$("mainCard").classList.remove('hidden');
-};
-function nextQ(){
-let a=Math.floor(Math.random()*10)+1, b=Math.floor(Math.random()*10)+1;
-let q="";
-if(currentGame=='add'){answer=a+b;q=`${a} + ${b} = ?`;}
-if(currentGame=='sub'){if(a<b)[a,b]=[b,a];answer=a-b;q=`${a} - ${b} = ?`;}
-if(currentGame=='mul'){answer=a*b;q=`${a} × ${b} = ?`;}
-if(currentGame=='div'){answer=a; let c=a*b; q=`${c} ÷ ${b} = ?`;}
-$("question").innerText=q;
-let set=new Set([answer]);
-while(set.size<4){ set.add(answer+Math.floor(Math.random()*11)-5); }
-let arr=[...set].filter(n=>n>=0).slice(0,4);
-while(arr.length<4) arr.push(answer+arr.length+1);
-arr.sort(()=>Math.random()-0.5);
-$("opts").innerHTML=arr.map(n=>`<div class="opt" onclick="checkAns(${n})">${n}</div>`).join('');
-$("correctCount").innerText=correct;
-$("wrongCount").innerText=wrong;
-}
-globalThis.checkAns=async(n)=>{
-if(n===answer){
-correct++;
-if(currentUser){
-await updateDoc(doc(db,"users",currentUser.uid),{points:increment(10)});
-let snap=await getDoc(doc(db,"users",currentUser.uid));
-$("myPoints").innerText=snap.data().points;
-}
-alert("صح! 🎉 +10 نقاط");
-} else { wrong++; alert("غلط، حاول تاني 💪 الجواب "+answer); }
-loadLeader(); nextQ();
-};
-async function loadLeader(){
-try{
-const q=query(collection(db,"users"),orderBy("points","desc"),limit(10));
-const snap=await getDocs(q);
-let i=1, html="";
-snap.forEach(d=>{ let u=d.data(); html+=`<tr><td>${i++}</td><td>${u.name}</td><td>${u.points}</td></tr>`; });
-if(!html) html="<tr><td colspan='3'>لسا ما حدا لعب، كن أول بطل!</td></tr>";
-$("leaderBody").innerHTML=html;
-}catch(e){ $("leaderBody").innerHTML="<tr><td colspan='3'>افتح الموقع من GitHub Pages عشان تشتغل اللوحة</td></tr>"; }
-}
-loadLeader();
+<script>
+function get(){return http://JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
+function set(d){localStorage.setItem('mmp',JSON.stringify(d));render()}
+function saveP(t,l){let d=get();d.last=t;d.link=l;set(d)}
+function complete(n){let d=get();if(!d.done.includes(n)){d.done.push(n);d.xp+=50;alert('مبروك! +50 XP 🔥')}else{alert('هاد الدرس خلصته قبل، روح للي بعده')}set(d)}
+function render(){let d=get();let p=Math.round(d.done.length/6_100);document.getElementById('perc').innerText=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('done').innerText=d.done.length+' / 6';document.getElementById('xp').innerText=d.xp+' XP';document.getElementById('last').innerText=d.last;document.getElementById('continueBtn').href=d.link;let lv=d.xp<100?'مستوى 1 🌟 مبتدئ':d.xp<200?'مستوى 2 🔥 متقدم':d.xp>=300?'مستوى 4 👑 ماستر':'مستوى 3 💪 محترف';document.getElementById('level').innerText=lv;document.getElementById('rec').innerText=d.done.length==0?'ابدأ بالوحدة 1: المنطق':d.done.length<6?'كمل الوحدة '+(d.done.length+1):'خلصت كل رزمة عاشر! روح للاختبار';}
+function toggleMode(){document.body.classList.toggle('light');localStorage.setItem('mode',document.body.classList.contains('light')?'light':'dark')}
+if(localStorage.getItem('mode')=='light')document.body.classList.add('light');
+function resetP(){localStorage.removeItem('mmp');render()}
+render();
 </script>
 </body>
 </html>
