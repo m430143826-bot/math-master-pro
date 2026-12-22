@@ -6,10 +6,10 @@
 <title>Math Master PRO - رزمة رياضيات الصف العاشر</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-_{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+*﴾margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
 body{background:#0f172a;color:#fff;line-height:1.8}
-http://body.light{background:#f1f5f9;color:#0f172a}
-http://body.light .card,body.light .dash{background:#fff;color:#0f172a}
+body.light{background:#f1f5f9;color:#0f172a}
+body.light .card,body.light .dash{background:#fff;color:#0f172a}
 header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;position:sticky;top:0;z-index:10}
 .top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
 .top button{background:#fff;color:#111;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
@@ -19,7 +19,7 @@ header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#ff
 .dash{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:16px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:#0f172a;border-radius:14px;padding:14px;text-align:center}
-http://body.light .stat{background:#f1f5f9}
+body.light .stat{background:#f1f5f9}
 .stat b{font-size:22px;color:#38bdf8;display:block}
 .progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin-top:10px}
 .progress div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);width:0%}
@@ -34,6 +34,13 @@ http://body.light .stat{background:#f1f5f9}
 </head>
 <body>
 <header><div class="top"><b>🎓 Math Master PRO - رزمة عاشر</b><button onclick="toggleMode()">🌙 / ☀️ الوضع</button></div></header>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:#1e293b">
+<a href="formulas.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📚 القوانين</a>
+<a href="questions.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📝 بنك الأسئلة</a>
+<a href="graphs.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📈 رسوم تفاعلية</a>
+<a href="reports.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📊 تقاريري</a>
+<a href="tutor.html" style="background:#f59e0b;color:#111;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">🤖 المدرس الذكي</a>
+</div>
 <div class="container">
 <div class="hero"><h1>رزمة رياضيات الصف العاشر 🔥</h1><p>Learn Mathematics. Master Your Future.</p><p>كل الدروس من رزمة عاشر، بنفس المسار، بنفس الترتيب.</p></div>
 <div class="dash">
@@ -60,7 +67,7 @@ http://body.light .stat{background:#f1f5f9}
 <div class="dash" style="margin-top:16px"><h2>⚡ أدوات رزمة عاشر</h2><a class="btn" href="quiz.html">📝 اختبار رزمة عاشر - 30 سؤال</a><a class="btn" href="formulas.html">📚 قوانين رزمة عاشر - المرحلة 2</a></div>
 </div>
 <script>
-function get(){return http://JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
+function get(){return JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
 function set(d){localStorage.setItem('mmp',JSON.stringify(d));render()}
 function saveP(t,l){let d=get();d.last=t;d.link=l;set(d)}
 function complete(n){let d=get();if(!d.done.includes(n)){d.done.push(n);d.xp+=50;alert('مبروك! +50 XP 🔥')}else{alert('هاد الدرس خلصته قبل، روح للي بعده')}set(d)}
