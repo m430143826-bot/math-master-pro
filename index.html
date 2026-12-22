@@ -4,79 +4,513 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Math Master PRO - رزمة رياضيات الصف العاشر</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://unpkg.com"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:#0f172a;color:#fff;line-height:1.8}
-body.light{background:#f1f5f9;color:#0f172a}
-body.light .card,body.light .dash{background:#fff;color:#0f172a}
-header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);color:#fff;position:sticky;top:0;z-index:10}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
-.top button{background:#fff;color:#111;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.container{max-width:900px;margin:auto;padding:16px}
-.hero{background:linear-gradient(135deg,#2563eb,#38bdf8);border-radius:20px;padding:24px;color:#fff;margin-bottom:16px}
-.hero h1{font-size:26px}
-.dash{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
-.stat{background:#0f172a;border-radius:14px;padding:14px;text-align:center}
-body.light .stat{background:#f1f5f9}
-.stat b{font-size:22px;color:#38bdf8;display:block}
-.progress{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin-top:10px}
-.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8);width:0%;transition:0.3s}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#1e293b;border-radius:18px;padding:18px}
-.card h3{margin-bottom:6px}.card p{opacity:.85;font-size:14px}
-.btn{display:block;width:100%;border:0;cursor:pointer;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px;font-size:15px}
-.btn-gold{background:#f59e0b;color:#111}.btn-green{background:#059669}
-.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+:root {
+  --bg: #0b1120;
+  --surface: rgba(30, 41, 59, 0.75);
+  --surface-solid: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
+                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  padding: 14px 20px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+body.light header {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 960px;
+  margin: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #3b82f6, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+/* Navbar */
+.nav-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 9px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+.nav-link.ai {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  border: none;
+}
+
+.nav-link.ai:hover {
+  box-shadow: 0 6px 15px rgba(245, 158, 11, 0.35);
+}
+
+/* Container */
+.container {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%);
+  border-radius: 24px;
+  padding: 32px 28px;
+  color: #fff;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 35px -15px rgba(37, 99, 235, 0.5);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 180px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  opacity: 0.92;
+  font-size: 15px;
+}
+
+/* Dashboard */
+.dash {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.section-title i {
+  color: var(--accent);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.progress-info b {
+  color: var(--text);
+}
+
+.progress {
+  height: 12px;
+  background: var(--surface-alt);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  width: 0%;
+  border-radius: 20px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.stat {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 8px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat b {
+  font-size: 20px;
+  color: var(--text);
+  display: block;
+  font-weight: 800;
+}
+
+.stat span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.rec-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: rgba(59, 130, 246, 0.1);
+  border-right: 4px solid var(--primary);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.dash-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Grid & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.light .badge {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.unit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.card-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+}
+
+.btn-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-green:hover {
+  background: #10b981;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+.unit-icon svg.lucide {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 650px) {
+  .grid, .dash-actions, .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
-<header><div class="top"><b>🎓 Math Master PRO - رزمة عاشر</b><button onclick="toggleMode()">🌙 / ☀️ الوضع</button></div></header>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;background:#1e293b">
-<a href="formulas.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📚 القوانين</a>
-<a href="questions.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📝 بنك الأسئلة</a>
-<a href="graphs.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📈 رسوم تفاعلية</a>
-<a href="reports.html" style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📊 تقاريري</a>
-<a href="tutor.html" style="background:#f59e0b;color:#111;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:bold">🤖 المدرس الذكي</a>
-</div>
-<div class="container">
-<div class="hero"><h1>رزمة رياضيات الصف العاشر 🔥</h1><p>Learn Mathematics. Master Your Future.</p><p>كل الدروس من رزمة عاشر، بنفس المسار، بنفس الترتيب.</p></div>
-<div class="dash">
-<h2>📊 لوحة تحكمك - رزمة عاشر</h2>
-<p>تقدمك: <b id="perc">0%</b> | آخر درس: <b id="last">لسه ما بلشت</b></p>
-<div class="progress"><div id="bar"></div></div>
-<div class="stats">
-<div class="stat"><b id="done">0 / 6</b>دروس مكتملة</div>
-<div class="stat"><b id="xp">0 XP</b>نقاطك</div>
-<div class="stat"><b id="level">مستوى 1</b>🌟 مبتدئ</div>
-</div>
-<p style="margin-top:12px">💡 توصية من الرزمة: <span id="rec">ابدأ بالوحدة 1: المنطق</span></p>
-<a class="btn btn-gold" id="continueBtn" href="unit1.html">▶️ تابع من آخر نقطة في الرزمة</a>
-<button class="btn" onclick="resetP()" style="background:#334155">إعادة التقدم 🔄</button>
-</div>
-<div class="grid">
-<div class="card"><span class="badge">رزمة عاشر - الوحدة 1</span><h3>🧠 المنطق</h3><p>من رزمة عاشر: القضايا، النفي، جداول الصواب، الاستدلال</p><a class="btn" href="unit1.html" onclick="saveP('الوحدة 1: المنطق - رزمة عاشر','unit1.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(1)">✅ خلصت الدرس +50 XP</button></div>
-<div class="card"><span class="badge">رزمة عاشر - الوحدة 2</span><h3>📈 الاقترانات</h3><p>من رزمة عاشر: المجال، المدى، التركيب، الخطي والتربيعي</p><a class="btn" href="unit2.html" onclick="saveP('الوحدة 2: الاقترانات - رزمة عاشر','unit2.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(2)">✅ خلصت الدرس +50 XP</button></div>
-<div class="card"><span class="badge">رزمة عاشر - الوحدة 3</span><h3>⭕ الدائرة</h3><p>من رزمة عاشر: معادلة الدائرة، المماس، الزوايا، القوس</p><a class="btn" href="unit3.html" onclick="saveP('الوحدة 3: الدائرة - رزمة عاشر','unit3.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(3)">✅ خلصت الدرس +50 XP</button></div>
-<div class="card"><span class="badge">رزمة عاشر - الوحدة 4</span><h3>📐 المثلثية</h3><p>من رزمة عاشر: جا، جتا، ظا، قانون الجيب وجيب التمام</p><a class="btn" href="unit4.html" onclick="saveP('الوحدة 4: المثلثية - رزمة عاشر','unit4.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(4)">✅ خلصت الدرس +50 XP</button></div>
-<div class="card"><span class="badge">رزمة عاشر - الوحدة 5</span><h3>🔢 المصفوفات</h3><p>من رزمة عاشر: جمع وطرح وضرب المصفوفات، المحدد، المعكوس</p><a class="btn" href="unit5.html" onclick="saveP('الوحدة 5: المصفوفات - رزمة عاشر','unit5.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(5)">✅ خلصت الدرس +50 XP</button></div>
-<div class="card"><span class="badge">رزمة عاشر - الوحدة 6</span><h3>📊 الإحصاء</h3><p>من رزمة عاشر: المتوسط، الوسيط، المنوال، المدى، الانحراف المعياري</p><a class="btn" href="unit6.html" onclick="saveP('الوحدة 6: الإحصاء - رزمة عاشر','unit6.html')">ادخل الدرس</a><button class="btn btn-green" onclick="complete(6)">✅ خلصت الدرس +50 XP</button></div>
-</div>
-<div class="dash" style="margin-top:16px"><h2>⚡ أدوات رزمة عاشر</h2><a class="btn" href="quiz.html">📝 اختبار رزمة عاشر - 30 سؤال</a><a class="btn" href="formulas.html">📚 قوانين رزمة عاشر - المرحلة 2</a></div>
-</div>
-<script>
-function get(){return JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لسه ما بلشت","link":"unit1.html"}')}
-function set(d){localStorage.setItem('mmp',JSON.stringify(d));render()}
-function saveP(t,l){let d=get();d.last=t;d.link=l;set(d)}
-function complete(n){let d=get();if(!d.done.includes(n)){d.done.push(n);d.xp+=50;alert('مبروك! +50 XP 🔥')}else{alert('هاد الدرس خلصته قبل، روح للي بعده')}set(d)}
-function render(){let d=get();let p=Math.round(d.done.length/6*100);document.getElementById('perc').innerText=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('done').innerText=d.done.length+' / 6';document.getElementById('xp').innerText=d.xp+' XP';document.getElementById('last').innerText=d.last;document.getElementById('continueBtn').href=d.link;let lv=d.xp<100?'مستوى 1 🌟 مبتدئ':d.xp<200?'مستوى 2 🔥 متقدم':d.xp>=300?'مستوى 4 👑 ماستر':'مستوى 3 💪 محترف';document.getElementById('level').innerText=lv;document.getElementById('rec').innerText=d.done.length==0?'ابدأ بالوحدة 1: المنطق':d.done.length<6?'كمل الوحدة '+(d.done.length+1):'خلصت كل رزمة عاشر! روح للاختبار';}
-function toggleMode(){document.body.classList.toggle('light');localStorage.setItem('mode',document.body.classList.contains('light')?'light':'dark')}
-if(localStorage.getItem('mode')=='light')document.body.classList.add('light');
-function resetP(){localStorage.removeItem('mmp');render()}
-render();
-</script>
-</body>
-</html>
 
+<header>
+  <div class="top">
+    <div class="logo">
+      <div class="logo-icon"><i data-lucide="graduation-cap"></i></div>
+      <span>Math Master PRO</span>
+    </div>
+    <button class="mode-btn" onclick="toggleMode()" id="modeToggleBtn">
+      <i data-lucide="sun" id="modeIcon"></i>
+      <span id="modeText">الوضع النهاري</span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <a href="formulas.html" class="nav-link"><i data-lucide="book-open"></i> القوانين</a>
+  <a href="questions.html" class="nav-link"><i data-lucide="file-question"></i> بنك الأسئلة</a>
+  <a href="graphs.html" class="nav-link"><i data-lucide="line-chart"></i> رسوم تفاعلية</a>
+  <a href="reports.html" class="nav-link"><i data-lucide="bar-chart-3"></i> تقاريري</a>
+  <a href="tutor.html" class="nav-link ai"><i data-lucide="bot"></i> المدرس الذكي</a>
+</nav>
+
+<div class="container">
