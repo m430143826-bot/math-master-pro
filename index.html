@@ -261,6 +261,53 @@ if (localStorage.getItem('mode') == 'light') document.body.classList.add('light'
 updateModeUI();
 function resetP() { if (confirm('هل أنت متأكد من إعادة ضبط تقدمك ونقاطك؟')) { localStorage.removeItem('mmp'); render(); } }
 render();
-</script>
+</script>  <!-- هذا هو السكربت الأصلي الموجود في موقعك -->
+  <script>
+    // ... أكواد موقعك القديمة هنا ...
+  </script>
+
+  <!-- 👇 هنا تلصق الكود الجديد الخاص بقاعدة البيانات 👇 -->
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let currentStudent = localStorage.getItem('math_student_name');
+    if (!currentStudent) {
+      currentStudent = prompt('أهلاً بك في Math Master PRO! أدخل اسمك لحفظ نقاطك وتقدمك:') || 'طالب زائر';
+      localStorage.setItem('math_student_name', currentStudent);
+    }
+
+    async function syncProgressToDB(xpValue, completedCount, lastLessonTitle) {
+      const { error } = await db
+        .from('students_progress')
+        .upsert({
+          student_name: currentStudent,
+          xp: xpValue,
+          completed_lessons: completedCount,
+          last_lesson: lastLessonTitle
+        }, { onConflict: 'student_name' });
+
+      if (error) console.error('خطأ في المزامنة:', error.message);
+      else console.log('تم حفظ التقدم بنجاح!');
+    }
+
+    async function fetchProgressFromDB() {
+      const { data } = await db
+        .from('students_progress')
+        .select('*')
+        .eq('student_name', currentStudent)
+        .single();
+
+      if (data) console.log('تم استرجاع بيانات الطالب:', data);
+      return data;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchProgressFromDB();
+    });
+ </script>
 </body>
 </html>
+ 
