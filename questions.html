@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنك الأسئلة - رزمة عاشر - Math Master PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+_{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0f172a;color:#fff;line-height:1.9}
+header{padding:18px;background:linear-gradient(135deg,#0f172a,#2563eb);position:sticky;top:0;z-index:10}
+header a{color:#fff;text-decoration:none;font-size:14px}
+header h1{font-size:24px;margin-top:6px}
+.container{max-width:900px;margin:auto;padding:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button,.filters select{padding:10px 14px;border-radius:20px;border:0;cursor:pointer;font-weight:bold;background:#1e293b;color:#fff}
+.filters http://button.active{background:#2563eb}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;margin-bottom:14px}
+.card{background:#1e293b;border-radius:18px;padding:18px;margin-bottom:12px}
+.card h3{color:#38bdf8}
+.card p{margin:8px 0}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-left:6px}
+.easy{background:#dcfce7;color:#166534}.med{background:#fef9c3;color:#854d0e}.hard{background:#fee2e2;color:#991b1b}
+.opt{display:block;background:#0f172a;padding:10px;border-radius:10px;margin:6px 0;cursor:pointer;border:1px solid #334155}
+.opt.correct{background:#064e3b;border-color:#10b981}
+.opt.wrong{background:#7f1d1d;border-color:#ef4444}
+.ans{display:none;background:#064e3b;padding:10px;border-radius:10px;margin-top:8px}
+.btn{display:block;background:#2563eb;color:#fff;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+.btn-gold{background:#f59e0b;color:#111}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">⬅ رجوع للرئيسية - رزمة عاشر</a>
+<h1>📚 بنك الأسئلة - رزمة عاشر</h1>
+<p>ابحث، فلتر، وحل - كل أسئلة الصف العاشر</p>
+</header>
+<div class="container">
+<input id="search" oninput="doFilter()" placeholder="🔍 ابحث في الأسئلة... مثلا: الدائرة، جا، مصفوفة، متوسط">
+<div class="filters">
+<button class="active" onclick="setUnit('all',this)">الكل</button>
+<button onclick="setUnit('u1',this)">المنطق</button>
+<button onclick="setUnit('u2',this)">الاقترانات</button>
+<button onclick="setUnit('u3',this)">الدائرة</button>
+<button onclick="setUnit('u4',this)">المثلثية</button>
+<button onclick="setUnit('u5',this)">المصفوفات</button>
+<button onclick="setUnit('u6',this)">الإحصاء</button>
+</div>
+<div class="filters">
+<select id="diff" onchange="doFilter()"><option value="all">كل الصعوبات</option><option value="easy">سهل</option><option value="med">متوسط</option><option value="hard">صعب</option></select>
+<button onclick="randomQ()" style="background:#f59e0b;color:#111">🎲 سؤال عشوائي</button>
+<button onclick="showWrong()" style="background:#ef4444">🔁 أعد الأسئلة الخاطئة</button>
+</div>
+<p id="count"></p>
+<div id="list">
+<div class="qcard card" data-unit="u1" data-diff="easy" data-text="منطق نفي اليوم مشمس">
+<h3>المنطق <span class="badge easy">سهل</span></h3>
+<p><b>ما نفي العبارة: اليوم مشمس؟</b></p>
+<label class="opt" onclick="check(this,1)">اليوم مش مشمس</label>
+<label class="opt" onclick="check(this,0)">اليوم مشمس جدا</label>
+<label class="opt" onclick="check(this,0)">اليوم بارد</label>
+<div class="ans">الجواب: اليوم مش مشمس. النفي بعكس المعنى.</div>
+</div>
+<div class="qcard card" data-unit="u1" data-diff="med" data-text="منطق p و q صحيحة خاطئة">
+<h3>المنطق <span class="badge med">متوسط</span></h3>
+<p><b>إذا p صحيحة و q خاطئة، ما قيمة p و q؟</b></p>
+<label class="opt" onclick="check(this,0)">صحيحة</label>
+<label class="opt" onclick="check(this,1)">خاطئة</label>
+<div class="ans">الجواب: خاطئة، لأن الوصل يحتاج الاثنين صح.</div>
+</div>
+<div class="qcard card" data-unit="u2" data-diff="easy" data-text="اقترانات ق س 2س 3">
+<h3>الاقترانات <span class="badge easy">سهل</span></h3>
+<p><b>إذا ق(س) = 2س + 3، ما ق(2)؟</b></p>
+<label class="opt" onclick="check(this,0)">5</label>
+<label class="opt" onclick="check(this,1)">7</label>
+<label class="opt" onclick="check(this,0)">9</label>
+<div class="ans">الجواب: 7، لأن 2×2+3=7.</div>
+</div>
+<div class="qcard card" data-unit="u2" data-diff="hard" data-text="اقترانات مجال 1 س 2">
+<h3>الاقترانات <span class="badge hard">صعب</span></h3>
+<p><b>ما مجال ق(س) = 1 / (س - 2)؟</b></p>
+<label class="opt" onclick="check(this,0)">كل الأعداد</label>
+<label class="opt" onclick="check(this,1)">كل الأعداد ما عدا 2</label>
+<div class="ans">الجواب: كل الأعداد ما عدا 2، لأن المقام لا يساوي صفر.</div>
+</div>
+<div class="qcard card" data-unit="u3" data-diff="easy" data-text="دائرة قطر نصف قطر 5">
+<h3>الدائرة <span class="badge easy">سهل</span></h3>
+<p><b>دائرة نصف قطرها 5، ما طول قطرها؟</b></p>
+<label class="opt" onclick="check(this,0)">5</label>
+<label class="opt" onclick="check(this,1)">10</label>
+<label class="opt" onclick="check(this,0)">25</label>
+<div class="ans">الجواب: 10، لأن القطر = 2 × نق.</div>
+</div>
+<div class="qcard card" data-unit="u3" data-diff="med" data-text="دائرة زاوية محيطية 80">
+<h3>الدائرة <span class="badge med">متوسط</span></h3>
+<p><b>زاوية محيطية على قوس 80، قياسها؟</b></p>
+<label class="opt" onclick="check(this,0)">80</label>
+<label class="opt" onclick="check(this,1)">40</label>
+<div class="ans">الجواب: 40، لأن المحيطية نصف القوس.</div>
+</div>
+<div class="qcard card" data-unit="u4" data-diff="easy" data-text="مثلثية جا 30">
+<h3>المثلثية <span class="badge easy">سهل</span></h3>
+<p><b>جا 30 = ؟</b></p>
+<label class="opt" onclick="check(this,1)">0.5</label>
+<label class="opt" onclick="check(this,0)">0.866</label>
+<label class="opt" onclick="check(this,0)">1</label>
+<div class="ans">الجواب: 0.5، من جدول الزوايا الخاصة في الرزمة.</div>
+</div>
+<div class="qcard card" data-unit="u4" data-diff="hard" data-text="مثلثية جا تربيع جتا تربيع">
+<h3>المثلثية <span class="badge hard">صعب</span></h3>
+<p><b>جا تربيع س + جتا تربيع س = ؟</b></p>
+<label class="opt" onclick="check(this,0)">0</label>
+<label class="opt" onclick="check(this,1)">1</label>
+<div class="ans">الجواب: 1، المتطابقة الأساسية.</div>
+</div>
+<div class="qcard card" data-unit="u5" data-diff="easy" data-text="مصفوفات رتبة 1 2 3">
+<h3>المصفوفات <span class="badge easy">سهل</span></h3>
+<p><b>ما رتبة المصفوفة [1 2 3]؟</b></p>
+<label class="opt" onclick="check(this,1)">1×3</label>
+<label class="opt" onclick="check(this,0)">3×1</label>
+<div class="ans">الجواب: 1×3، صف واحد و 3 أعمدة.</div>
+</div>
+<div class="qcard card" data-unit="u5" data-diff="med" data-text="مصفوفات محدد 3 2 1 4">
+<h3>المصفوفات <span class="badge med">متوسط</span></h3>
+<p><b>محدد [3 2 / 1 4] = ؟</b></p>
+<label class="opt" onclick="check(this,0)">14</label>
+<label class="opt" onclick="check(this,1)">10</label>
+<div class="ans">الجواب: 10، لأن 3×4 - 2×1 = 10.</div>
+</div>
+<div class="qcard card" data-unit="u6" data-diff="easy" data-text="إحصاء متوسط 4 6 8">
+<h3>الإحصاء <span class="badge easy">سهل</span></h3>
+<p><b>متوسط 4، 6، 8 = ؟</b></p>
+<label class="opt" onclick="check(this,0)">5</label>
+<label class="opt" onclick="check(this,1)">6</label>
+<div class="ans">الجواب: 6، لأن (4+6+8)/3=6.</div>
+</div>
+<div class="qcard card" data-unit="u6" data-diff="med" data-text="إحصاء وسيط 3 5 7 9">
+<h3>الإحصاء <span class="badge med">متوسط</span></h3>
+<p><b>وسيط 3، 5، 7، 9 = ؟</b></p>
+<label class="opt" onclick="check(this,0)">5</label>
+<label class="opt" onclick="check(this,1)">6</label>
+<div class="ans">الجواب: 6، لأن (5+7)/2=6.</div>
+</div>
+</div>
+<a class="btn" href="quiz.html">📝 روح للاختبار الشامل</a>
+<a class="btn btn-gold" href="index.html">⬅ رجوع للوحة التحكم</a>
+</div>
+<script>
+let curUnit='all';let wrongOnly=false;
+function setUnit(u,btn){curUnit=u;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doFilter()}
+function doFilter(){let s=document.getElementById('search').value;let d=document.getElementById('diff').value;let n=0;document.querySelectorAll('.qcard').forEach(c=>{let ok=true;if(curUnit!=='all'&&c.dataset.unit!==curUnit)ok=false;if(d!=='all'&&c.dataset.diff!==d)ok=false;if(s&&!(c.dataset.text+c.innerText).includes(s))ok=false;if(wrongOnly&&!c.classList.contains('was-wrong'))ok=false;c.style.display=ok?'block':'none';if(ok)n++});document.getElementById('count').innerText='عدد الأسئلة الظاهرة: '+n}
+function check(el,ok){let card=el.closest('.qcard');let ans=card.querySelector('.ans');ans.style.display='block';if(ok){el.classList.add('correct');card.classList.remove('was-wrong')}else{el.classList.add('wrong');card.classList.add('was-wrong');alert('غلط، جرب مرة تانية، شوف الشرح تحت')} }
+function randomQ(){let cards=[...document.querySelectorAll('.qcard')];let r=cards[Math.floor(Math.random()_cards.length)];r.scrollIntoView({behavior:'smooth'});r.style.border='2px solid #f59e0b'}
+function showWrong(){wrongOnly=!wrongOnly;alert(wrongOnly?'هلقيت بتشوف بس الأسئلة اللي غلطت فيها':'رجعت لكل الأسئلة');doFilter()}
+doFilter();
+</script>
+</body>
+</html>
