@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الوحدة 2: الاقترانات - رزمة عاشر - Math Master PRO</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://unpkg.com"></script>
 <style>
 :root {
   --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.75);
+  --surface: rgba(30, 41, 59, 0.85);
   --surface-solid: #1e293b;
   --surface-alt: #0f172a;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --primary: #3b82f6;
   --primary-hover: #2563eb;
   --accent: #38bdf8;
@@ -22,291 +20,49 @@
   --green: #10b981;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
-
 body.light {
   --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.9);
+  --surface: rgba(255, 255, 255, 0.95);
   --surface-solid: #ffffff;
   --surface-alt: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+  --border: rgba(15, 23, 42, 0.1);
+  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Cairo', sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  transition: background 0.3s ease, color 0.3s ease;
-  background-image: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 35%),
-                    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%);
-  min-height: 100vh;
-}
-
-/* Header */
-header {
-  padding: 18px 20px;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-body.light header {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.header-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.1);
-  transition: all 0.2s ease;
-}
-
-.back-link:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.mode-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-title h1 {
-  font-size: 24px;
-  font-weight: 900;
-}
-
-.header-desc {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* Container */
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 24px 16px;
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.unit-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.2));
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.card h2 {
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.card h3 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--gold);
-  margin: 16px 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.card p {
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-
-.card p b {
-  color: var(--text);
-}
-
-ul {
-  margin: 8px 20px 14px 0;
-  color: var(--text-muted);
-}
-
-li {
-  margin-bottom: 6px;
-  font-size: 15px;
-}
-
-li b {
-  color: var(--text);
-}
-
-/* Callout Boxes */
-.example, .warn, .tip {
-  border-radius: 14px;
-  padding: 15px 18px;
-  margin: 14px 0;
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.example {
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-right: 4px solid var(--primary);
-  color: var(--text);
-}
-
-.warn {
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  border-right: 4px solid var(--gold);
-  color: var(--text);
-}
-
-.tip {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-right: 4px solid var(--green);
-  color: var(--text);
-}
-
-.box-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 800;
-  margin-bottom: 6px;
-  font-size: 14px;
-}
-
-.example .box-label { color: var(--accent); }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.9; min-height: 100vh; }
+svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-inner { max-width: 900px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title { display: flex; align-items: center; gap: 10px; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 900px; margin: auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+.section-header { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.card h2 { color: var(--text); font-size: 20px; font-weight: 800; }
+.card h3 { color: var(--gold); margin: 16px 0 8px; font-size: 17px; font-weight: 800; }
+.card p { color: var(--text-muted); margin-bottom: 10px; font-size: 15px; }
+.card p b, li b { color: var(--text); }
+ul { margin: 8px 20px 14px 0; color: var(--text-muted); }
+li { margin-bottom: 6px; font-size: 15px; }
+.example, .warn, .tip { border-radius: 14px; padding: 15px 18px; margin: 14px 0; font-size: 15px; line-height: 1.85; color: var(--text); }
+.example { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-right: 4px solid var(--primary); }
+.warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-right: 4px solid var(--gold); }
+.tip { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-right: 4px solid var(--green); }
+.box-label { font-weight: 800; margin-bottom: 6px; font-size: 14px; color: var(--accent); }
 .warn .box-label { color: var(--gold); }
 .tip .box-label { color: var(--green); }
-
-/* Actions */
-.actions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  text-align: center;
-  padding: 14px 16px;
-  border-radius: 14px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
-
-.btn-green {
-  background: linear-gradient(135deg, #059669, #10b981);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #fff;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-svg.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2.2;
-}
-
-@media (max-width: 600px) {
-  .actions-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 14px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; border: none; cursor: pointer; width: 100%; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -314,87 +70,132 @@ svg.lucide {
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <a href="index.html" class="back-link">
-        <i data-lucide="arrow-right"></i> رجوع للرئيسية
-      </a>
-      <button class="mode-btn" onclick="toggleMode()">
-        <i data-lucide="sun" id="modeIcon"></i>
-        <span id="modeText">الوضع النهاري</span>
-      </button>
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
-    <div class="header-title">
-      <i data-lucide="trending-up" style="color: var(--accent); width: 28px; height: 28px;"></i>
-      <h1>الوحدة 2: الاقترانات</h1>
-    </div>
+    <div class="header-title"><h1>الوحدة 2: الاقترانات</h1></div>
     <p class="header-desc">شرح شامل ومفصل للمجال والمدى وأنواع الاقترانات والتركيب والاقتران العكسي — رزمة الصف العاشر</p>
   </div>
 </header>
 
 <div class="container">
-
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="help-circle"></i></div>
-      <h2>أولاً: ما هو الاقتران؟ ولماذا ندرسه؟</h2>
-    </div>
-    <p>الاقتران هو حجر الأساس في الرياضيات الحديثة؛ فجميع فروع الرياضيات المتقدمة مثل التفاضل والتكامل، والفيزياء، والاقتصاد، والبرمجة تعتمد عليه.</p>
-    <p>تخيّل الاقتران كآلة حسابية: تُدخل فيها عدداً (مدخل)، فتُجري عليه عملية محددة، وتُخرج لك عدداً واحداً فقط (مخرج). فمثلاً: آلة تضرب العدد في 2 وتضيف 1 هي الاقتران: <b>ق(س) = 2س + 1</b>.</p>
-
-    <h3><i data-lucide="bookmark"></i> التعريف الدقيق</h3>
+    <div class="section-header"><h2>أولاً: ما هو الاقتران؟ واختبار الخط العمودي</h2></div>
     <p>الاقتران هو علاقة تربط كل عنصر من مجموعة أولى تُسمى <b>المجال</b>، بعنصر واحد فقط من مجموعة ثانية تُسمى <b>المدى</b>. الشرط الأساسي: <b>لكل مدخل مخرج واحد فقط</b>.</p>
-    <p>نرمز للاقتران بالرموز: <b>ق(س) ، د(س) ، هـ(س) ، ل(س)</b>.</p>
-
     <div class="example">
-      <div class="box-label"><i data-lucide="sparkles"></i> مثال تطبيقي: ق(س) = 2س + 1</div>
+      <div class="box-label">مثال تطبيقي: ق(س) = 2س + 1</div>
       <div>
-        • ق(3) = 2(3) + 1 = <b>7</b><br>
-        • ق(0) = 2(0) + 1 = <b>1</b><br>
-        • ق(-1) = 2(-1) + 1 = <b>-1</b><br>
-        • ق(10) = 2(10) + 1 = <b>21</b>
+        • ق(3) = 2(3) + 1 = <b>7</b>  |  ق(0) = 2(0) + 1 = <b>1</b>  |  ق(-1) = 2(-1) + 1 = <b>-1</b>
       </div>
     </div>
-
-    <h3><i data-lucide="list-checks"></i> أمثلة من واقع الحياة</h3>
-    <ul>
-      <li><b>رقم جلوس الطالب:</b> لكل طالب رقم جلوس واحد فقط ⇐ <b>اقتران</b>.</li>
-      <li><b>درجة حرارة المدينة:</b> لكل مدينة درجة حرارة واحدة في لحظة معينة ⇐ <b>اقتران</b>.</li>
-      <li><b>أصدقاء الطالب:</b> الطالب الواحد قد يكون له أكثر من صديق ⇐ <b>ليس اقتراناً</b>.</li>
-    </ul>
-
-    <h3><i data-lucide="scan-line"></i> اختبار الخط العمودي</h3>
-    <p>لمعرفة ما إذا كان التمثيل البياني يمثل اقتراناً أم لا، نرسم خطاً عمودياً يوازي محور الصادات: إذا قطع الخط المنحنى في <b>نقطة واحدة فقط</b> في كل مكان فهو اقتران، أما إذا قطعه في نقطتين أو أكثر (مثل الدائرة) فهو ليس اقتراناً.</p>
+    <h3>اختبار الخط العمودي</h3>
+    <p>إذا قطع الخط العمودي الموازي لمحور الصادات المنحنى في <b>نقطة واحدة فقط</b> في كل مكان فهو اقتران، أما إذا قطعه في نقطتين أو أكثر (مثل الدائرة) فهو ليس اقتراناً.</p>
   </div>
 
   <div class="card">
-    <div class="section-header">
-      <div class="unit-icon"><i data-lucide="maximize-2"></i></div>
-      <h2>ثانياً: المجال والمدى بالتفصيل</h2>
-    </div>
-    <p><b>المجال:</b> مجموعة جميع قيم (س) المسموح التعويض بها في الاقتران (على محور السينات).<br>
-    <b>المدى:</b> مجموعة جميع القيم الناتجة (ص) من التعويض (على محور الصادات).</p>
-
-    <h3><i data-lucide="shield-alert"></i> كيفية إيجاد المجال (الحالات الممنوعة)</h3>
-    <p><b>الحالة 1: الاقتران النسبي (الكسر) — المقام لا يساوي صفراً.</b></p>
+    <div class="section-header"><h2>ثانياً: المجال والمدى بالتفصيل</h2></div>
+    <h3>كيفية إيجاد المجال (الحالات الممنوعة)</h3>
+    <p><b>1. الاقتران النسبي (الكسر):</b> المقام لا يساوي صفراً.</p>
     <div class="example">
-      • ق(س) = 1 / س ⇐ المجال: <b>ح - {0}</b><br>
-      • ق(س) = 1 / (س - 2) ⇐ س - 2 ≠ 0 ⇐ المجال: <b>ح - {2}</b><br>
-      • ق(س) = (س + 1) / (س² - 9) ⇐ س² - 9 ≠ 0 ⇐ المجال: <b>ح - {3 ، -3}</b>
+      • ق(س) = 1 / (س - 2) ⇐ المجال: <b>ح - {2}</b><br>
+      • ق(س) = (س + 1) / (س² - 9) ⇐ المجال: <b>ح - {3 ، -3}</b>
     </div>
-
-    <p><b>الحالة 2: الجذر الزوجي (مثل الجذر التربيعي) — ما تحت الجذر ≥ 0.</b></p>
+    <p><b>2. الجذر التربيعي (الزوجي):</b> ما تحت الجذر ≥ 0.</p>
     <div class="example">
-      • ق(س) = √س ⇐ س ≥ 0 ⇐ المجال: <b>[0 ، ∞)</b><br>
-      • ق(س) = √(س - 1) ⇐ س - 1 ≥ 0 ⇐ س ≥ 1 ⇐ المجال: <b>[1 ، ∞)</b><br>
-      • ق(س) = √(5 - س) ⇐ 5 - س ≥ 0 ⇐ س ≤ 5 ⇐ المجال: <b>(-∞ ، 5]</b><br>
-      • ق(س) = الجذر التكعيبي لـ (س) ⇐ الجذر الفردي يقبل السالب والموجب ⇐ المجال: <b>ح</b>
+      • ق(س) = √(س - 1) ⇐ س - 1 ≥ 0 ⇐ المجال: <b>[1 ، ∞)</b><br>
+      • ق(س) = √(5 - س) ⇐ 5 - س ≥ 0 ⇐ المجال: <b>(-∞ ، 5]</b>
     </div>
+  </div>
+  <div class="card">
+    <div class="section-header"><h2>ثالثاً: الاقتران الخطي والاقتران التربيعي</h2></div>
+    <h3>1. الاقتران الخطي: ق(س) = أ س + ب</h3>
+    <p>يُمثَّل بيانياً بخط مستقيم؛ حيث <b>أ</b> هو الميل (معدل التغير) و <b>ب</b> هو المقطع الصادي (ق(0) = ب).</p>
 
-    <h3><i data-lucide="layers"></i> كيفية إيجاد المدى لأشهر الاقترانات</h3>
+    <h3>2. الاقتران التربيعي: ق(س) = أ س² + ب س + جـ</h3>
     <ul>
-      <li><b>الاقتران الخطي:</b> المدى = <b>ح</b> (جميع الأعداد الحقيقية).</li>
-      <li><b>الاقتران التربيعي ق(س) = س²:</b> المدى = <b>[0 ، ∞)</b> لأن التربيع لا يعطي قيماً سالبة.</li>
-      <li><b>ق(س) = س² + 3:</b> المدى = <b>[3 ، ∞)</b>.</li>
-      <li><b>ق(س) = -س² + 5:</b> المدى = <b>(-∞ ، 5]</b>.</li>
-      <li><b>اقتران القيمة المطلقة ق(س) = |س|:</b> المدى = <b>[0 ، ∞)</b>.</li>
+      <li><b>اتجاه الفتحة:</b> إذا كان <b>أ &gt; 0</b> فالفتحة للأعلى (للاقتران قيمة صغرى)، وإذا كان <b>أ &lt; 0</b> فالفتحة للأسفل (قيمة عظمى).</li>
+      <li><b>معادلة محور التماثل والإحداثي السيني للرأس:</b> <b>س = -ب / (2أ)</b>.</li>
+      <li><b>إحداثيات رأس القطع المكافئ:</b> <b>( -ب/2أ ، ق(-ب/2أ) )</b>.</li>
     </ul>
+    <div class="example">
+      <div class="box-label">مثال: أوجد رأس القطع المكافئ للاقتران ق(س) = س² - 4س + 3</div>
+      <div>
+        • أ = 1 ، ب = -4 ، جـ = 3<br>
+        • س = -(-4) ÷ (2 × 1) = 4 ÷ 2 = <b>2</b><br>
+        • ص = ق(2) = (2)² - 4(2) + 3 = 4 - 8 + 3 = <b>-1</b><br>
+        • الرأس هو <b>(2 ، -1)</b> وهي قيمة صغرى لأن أ &gt; 0، والمدى = <b>[-1 ، ∞)</b>.
+      </div>
+    </div>
+  </div>
 
+  <div class="card">
+    <div class="section-header"><h2>رابعاً: تركيب الاقترانات والاقتران العكسي</h2></div>
+    <h3>1. تركيب الاقترانات: (ق ∘ هـ)(س) = ق(هـ(س))</h3>
+    <p>نبدأ دائماً بتعويض القيمة في الاقتران الداخلي <b>هـ(س)</b> أولاً، ثم نأخذ الناتج ونعوضه في الاقتران الخارجي <b>ق</b>.</p>
+    <div class="warn">
+      <div class="box-label">انتبه</div>
+      <div>عملية تركيب الاقترانات ليست تبديلية؛ أي أن <b>(ق ∘ هـ)(س) ≠ (هـ ∘ ق)(س)</b> في العموم.</div>
+    </div>
+
+    <h3>2. الاقتران العكسي: ق⁻¹(س)</h3>
+    <p>لإيجاد الاقتران العكسي لاقتران واحد لواحد:</p>
+    <ul>
+      <li>نكتب المعادلة بصورة <b>ص = ق(س)</b>.</li>
+      <li>نبدّل بين المتغيرين <b>س</b> و <b>ص</b>.</li>
+      <li>نجعل <b>ص</b> موضوع القانون، فتكون هي <b>ق⁻¹(س)</b>.</li>
+    </ul>
+    <div class="tip">
+      <div class="box-label">مثال: أوجد الاقتران العكسي لـ ق(س) = 3س - 5</div>
+      <div>
+        ص = 3س - 5 ⇐ نبدل المتغيرات: س = 3ص - 5 ⇐ س + 5 = 3ص ⇐ <b>ق⁻¹(س) = (س + 5) / 3</b>.
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-header"><h2>خامساً: مسائل امتحانات محلولة</h2></div>
+    <div class="example">
+      1. أوجد مجال الاقتران ق(س) = 7 / (2س - 8) ⇐ 2س - 8 = 0 ⇐ س = 4 ⇐ المجال: <b>ح - {4}</b>.<br>
+      2. أوجد مجال الاقتران ق(س) = √(3س + 6) ⇐ 3س + 6 ≥ 0 ⇐ س ≥ -2 ⇐ المجال: <b>[-2 ، ∞)</b>.<br>
+      3. إذا كان ق(س) = س² + 1 ، هـ(س) = س - 3، أوجد (ق ∘ هـ)(5) ⇐ هـ(5) = 2 ⇐ ق(2) = 2² + 1 = <b>5</b>.<br>
+      4. أوجد القيمة العظمى للاقتران ق(س) = -س² + 6س - 2 ⇐ س = -6 / -2 = 3 ⇐ ق(3) = -9 + 18 - 2 = <b>7</b>.<br>
+      5. إذا كان ق(س) = 2س + 4، فأوجد ق⁻¹(10) ⇐ نساوي 2س + 4 = 10 ⇐ 2س = 6 ⇐ <b>س = 3</b>.
+    </div>
+  </div>
+
+  <div class="actions-grid">
+    <button class="btn btn-green" onclick="markUnitDone()">أتممت الوحدة الثانية (+50 XP)</button>
+    <a class="btn btn-gold" href="unit3.html">الانتقال للوحدة 3: الدائرة</a>
+    <a class="btn" href="graphs.html">جرّب رسم الاقتران تفاعلياً</a>
+    <a class="btn btn-secondary" href="index.html">رجوع للوحة التحكم</a>
+  </div>
+</div>
+
+<script>
+function markUnitDone() {
+  let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"الوحدة 2: الاقترانات","link":"unit2.html"}');
+  if (!d.done.includes(2)) {
+    d.done.push(2);
+    d.xp += 50;
+    d.last = 'الوحدة 3: الدائرة';
+    d.link = 'unit3.html';
+    localStorage.setItem('mmp', JSON.stringify(d));
+    alert('أحسنت! أتممت الوحدة الثانية وحصلت على +50 XP.');
+  } else {
+    alert('لقد سجلت إتمام هذه الوحدة مسبقاً!');
+  }
+}
+
+function updateModeUI() {
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
+}
+function toggleMode() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+  updateModeUI();
+}
+if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+updateModeUI();
+</script>
+</body>
+</html>
