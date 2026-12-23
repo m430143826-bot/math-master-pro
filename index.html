@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Master PRO - رزمة رياضيات الصف العاشر</title>
+<title>Math Master PRO - محمد الاسطل - رزمة رياضيات الصف العاشر</title>
 <style>
 :root {
   --bg: #0b1120;
@@ -30,7 +30,7 @@ body.light {
   --border: rgba(15, 23, 42, 0.1);
   --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; user-select: none; -webkit-user-select: none; }
 body {
   background: var(--bg); color: var(--text); line-height: 1.7;
   transition: background 0.3s ease, color 0.3s ease;
@@ -124,7 +124,7 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
 @media (max-width: 650px) { .grid, .dash-actions, .tools-grid, .stats, .daily-opts { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
 <div class="streak-bar">
   <div class="streak-inner">
@@ -137,7 +137,7 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
   <div class="top">
     <div class="logo">
       <div class="logo-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-      <span>Math Master PRO</span>
+      <span>Math Master PRO<br><small style="font-size:11px;color:#94a3b8;">إعداد: محمد الاسطل</small></span>
     </div>
     <button class="mode-btn" onclick="toggleMode()">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -148,8 +148,8 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
 
 <nav class="nav-bar">
   <a href="formulas.html" class="nav-link"><svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> القوانين</a>
-  <a href="questions.html" class="nav-link"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> بنك الأسئلة</a><a href="exams.html" class="nav-link">اختبارات سابقة</a>
-
+  <a href="questions.html" class="nav-link"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> بنك الأسئلة</a>
+  <a href="exams.html" class="nav-link">اختبارات سابقة</a>
   <a href="graphs.html" class="nav-link"><svg class="ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> رسوم تفاعلية</a>
   <a href="reports.html" class="nav-link"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> تقاريري</a>
   <a href="tutor.html" class="nav-link ai"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg> المدرس الذكي</a>
@@ -160,6 +160,7 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
     <div class="hero-badge"><svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> المنهاج المطور - الصف العاشر</div>
     <h1>رزمة رياضيات الصف العاشر</h1>
     <p>افهم الرياضيات بذكاء واضمن تفوقك — كل الدروس والاختبارات في مسار واحد تفاعلي.</p>
+    <p style="font-size:13px;opacity:0.95;margin-top:10px;font-weight:700;">✨ إعداد وتطوير: محمد الاسطل</p>
   </div>
 
   <div class="dash daily-box" id="dailyChallengeBox">
@@ -201,6 +202,12 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
       <a class="btn btn-gold" href="formulas.html">ملخص القوانين - المرحلة 2</a>
     </div>
   </div>
+
+  <footer style="text-align:center;padding:24px 16px;margin-top:20px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px;line-height:1.9;">
+    <b style="color:var(--accent);font-size:15px;">Math Master PRO</b><br>
+    تصميم وبرمجة وإعداد المحتوى التعليمي: <b style="color:var(--text);">محمد الاسطل</b><br>
+    جميع الحقوق محفوظة © 2026 - <b>محمد الاسطل</b> | يُمنع النسخ أو إعادة النشر دون إذن مسبق.
+  </footer>
 </div>
 
 <button class="calc-fab" onclick="toggleCalc()" title="آلة حاسبة">🧮</button>
@@ -230,154 +237,10 @@ body.light header { background: rgba(255, 255, 255, 0.9); }
   </div>
 </div>
 <script>
-const units = [
-  ['الوحدة الأولى', 'المنطق الرياضي', 'القضايا المنطقية، النفي، جداول الصواب، وقواعد الاستدلال.', 'الوحدة 1: المنطق', 'unit1.html'],
-  ['الوحدة الثانية', 'الاقترانات', 'المجال والمدى، تركيب الاقترانات، والاقتران الخطي والتربيعي.', 'الوحدة 2: الاقترانات', 'unit2.html'],
-  ['الوحدة الثالثة', 'الدائرة', 'معادلة الدائرة، المماسات، الزوايا المركزية والمحيطية، وطول القوس.', 'الوحدة 3: الدائرة', 'unit3.html'],
-  ['الوحدة الرابعة', 'النسب المثلثية', 'الجيب، جيب التمام، الظل، وقانونا الجيوب وجيب التمام.', 'الوحدة 4: المثلثية', 'unit4.html'],
-  ['الوحدة الخامسة', 'المصفوفات', 'جمع وطرح وضرب المصفوفات، المحددات، والنظير الضربي.', 'الوحدة 5: المصفوفات', 'unit5.html'],
-  ['الوحدة السادسة', 'الإحصاء والاحتمالات', 'المتوسط الحسابي، الوسيط، المنوال، المدى، والانحراف المعياري.', 'الوحدة 6: الإحصاء', 'unit6.html']
-];
-document.getElementById('unitsGrid').innerHTML = units.map((u, i) => `
-  <div class="card">
-    <div><div class="card-header"><span class="badge">${u[0]}</span></div><h3>${u[1]}</h3><p>${u[2]}</p></div>
-    <div class="card-btns">
-      <a class="btn" href="${u[4]}" onclick="saveP('${u[3]}','${u[4]}')">ادخل الدرس</a>
-      <button class="btn btn-green" id="btn-u${i+1}" onclick="complete(${i+1})">إنجاز +50 XP</button>
-    </div>
-  </div>`).join('');
-
-function initStreak() {
-  const today = new Date().toDateString();
-  const lastV = localStorage.getItem('mmp_last_visit');
-  let streak = parseInt(localStorage.getItem('mmp_streak') || '0');
-  if (lastV !== today) {
-    const yest = new Date(); yest.setDate(yest.getDate() - 1);
-    streak = (lastV === yest.toDateString()) ? streak + 1 : 1;
-    localStorage.setItem('mmp_streak', streak);
-    localStorage.setItem('mmp_last_visit', today);
-  }
-  document.getElementById('streakBadge').innerText = `🔥 حماس: ${streak} ${streak === 1 ? 'يوم' : 'أيام'}`;
-}
-initStreak();
-
-function editName() {
-  const n = prompt('أدخل اسمك الجديد:');
-  if (n && n.trim()) { localStorage.setItem('math_student_name', n.trim()); location.reload(); }
-}
-
-const dailyBank = [
-  { q: 'ما قيمة جا(30°) + جتا(60°) ؟', opts: ['1', '0.5', 'صفر', '√3'], ans: 0 },
-  { q: 'إذا كان ق(س) = 2س + 3 ، فما قيمة ق(4) ؟', opts: ['9', '11', '14', '8'], ans: 1 },
-  { q: 'مجموع قياس الزاويتين المتقابلتين في الشكل الرباعي الدائري يساوي:', opts: ['90°', '360°', '180°', '270°'], ans: 2 },
-  { q: 'نفي العبارة (جميع الأعداد الأولية فردية) هو:', opts: ['لا يوجد عدد أولي فردي', 'بعض الأعداد الأولية ليست فردية', 'جميع الأعداد الأولية زوجية', 'كل عدد فردي أولي'], ans: 1 },
-  { q: 'الوسيط للقيم (8 ، 3 ، 10 ، 5 ، 7) هو:', opts: ['10', '5', '7', '8'], ans: 2 }
-];
-function initDaily() {
-  const todayKey = new Date().toDateString();
-  const box = document.getElementById('dailyChallengeBox');
-  if (localStorage.getItem('mmp_daily_done') === todayKey) {
-    box.innerHTML = `<div class="section-title" style="color:var(--green);">✅ أنجزت تحدي اليوم! عد غداً لسؤال جديد و +20 XP إضافية.</div>`;
-    return;
-  }
-  const qObj = dailyBank[new Date().getDate() % dailyBank.length];
-  document.getElementById('dailyQ').innerText = qObj.q;
-  document.getElementById('dailyOpts').innerHTML = qObj.opts.map((o, idx) =>
-    `<button class="opt-btn" onclick="checkDaily(${idx}, ${qObj.ans})">${o}</button>`
-  ).join('');
-}
-function checkDaily(chosen, correct) {
-  if (chosen === correct) {
-    localStorage.setItem('mmp_daily_done', new Date().toDateString());
-    let d = get(); d.xp += 20; set(d);
-    alert('إجابة عبقرية! 🎉 كسبت +20 XP إضافية');
-    initDaily();
-  } else {
-    alert('حاول مرة أخرى! فكّر قليلاً وستصل للإجابة الصحيحة 💪');
-  }
-}
-initDaily();
-
-let db, currentStudent = localStorage.getItem('math_student_name');
-if (currentStudent) document.getElementById('studentBadge').innerText = currentStudent;
-
-const s = document.createElement('script');
-s.src = ['https:/', 'unpkg.com', '@supabase', 'supabase-js@2'].join('/');
-s.onload = () => {
-  db = window.supabase.createClient('https://' + 'wmodiakjqpndcrpyaoxe.supabase.co', 'sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2');
-  if (!currentStudent) {
-    currentStudent = prompt('أهلاً بك في Math Master PRO! أدخل اسمك لحفظ نقاطك وتقدمك:') || 'طالب زائر';
-    localStorage.setItem('math_student_name', currentStudent);
-    document.getElementById('studentBadge').innerText = currentStudent;
-  }
-  fetchDB();
-  loadLeaderboard();
-};
-document.head.appendChild(s);
-
-async function syncDB(d) {
-  if (db) {
-    await db.from('students_progress').upsert({ student_name: currentStudent, xp: d.xp, completed_lessons: d.done.length, last_lesson: d.last }, { onConflict: 'student_name' });
-    loadLeaderboard();
-  }
-}
-async function fetchDB() {
-  if (!db) return;
-  const { data } = await db.from('students_progress').select('*').eq('student_name', currentStudent).single();
-  if (data && data.xp > get().xp) { localStorage.setItem('mmp', JSON.stringify({ ...get(), xp: data.xp, last: data.last_lesson })); render(); }
-}
-async function loadLeaderboard() {
-  if (!db) return;
-  const { data } = await db.from('students_progress').select('student_name, xp').order('xp', { ascending: false }).limit(5);
-  if (data && data.length) {
-    const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
-    document.getElementById('leaderboardList').innerHTML = data.map((st, idx) => `
-      <div class="leader-item" style="${st.student_name === currentStudent ? 'border-color:#38bdf8;' : ''}">
-        <span><span class="leader-rank">${medals[idx]}</span> <b>${st.student_name}</b></span>
-        <span style="color:#fbbf24;font-weight:800;">${st.xp} XP</span>
-      </div>`).join('');
-  }
-}
-
-function toggleCalc() {
-  const p = document.getElementById('calcPopup');
-  p.style.display = p.style.display === 'block' ? 'none' : 'block';
-}
-function cPress(v) {
-  const d = document.getElementById('calcDisp');
-  if (v === 'C') d.value = '';
-  else if (v === '√') d.value = Math.sqrt(eval(d.value || 0)).toFixed(4);
-  else if (v === '=') { try { d.value = eval(d.value); } catch { d.value = 'خطأ'; } }
-  else d.value += v;
-}
-
-function get() { return JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"لم تبدأ بعد","link":"unit1.html"}'); }
-function set(d) { localStorage.setItem('mmp', JSON.stringify(d)); render(); syncDB(d); }
-function saveP(t, l) { let d = get(); d.last = t; d.link = l; set(d); }
-function complete(n) {
-  let d = get();
-  if (!d.done.includes(n)) { d.done.push(n); d.xp += 50; alert('أحسنت يا ' + (currentStudent || 'بطل') + '! تم حفظ +50 XP في قاعدة البيانات'); }
-  else alert('لقد أكملت هذه الوحدة مسبقاً!');
-  set(d);
-}
-function render() {
-  let d = get(), p = Math.round(d.done.length / 6 * 100);
-  document.getElementById('perc').innerText = p + '%';
-  document.getElementById('bar').style.width = p + '%';
-  document.getElementById('done').innerText = d.done.length + ' / 6';
-  document.getElementById('xp').innerText = d.xp + ' XP';
-  document.getElementById('last').innerText = d.last;
-  document.getElementById('continueBtn').href = d.link;
-  document.getElementById('level').innerText = d.xp < 100 ? 'مستوى 1 • مبتدئ' : d.xp < 200 ? 'مستوى 2 • متقدم' : d.xp >= 300 ? 'مستوى 4 • ماستر' : 'مستوى 3 • محترف';
-  document.getElementById('rec').innerText = d.done.length == 0 ? 'ابدأ بالوحدة 1: المنطق' : d.done.length < 6 ? 'أكمل الوحدة ' + (d.done.length + 1) : 'أنهيت كل الوحدات!';
-  for (let i = 1; i <= 6; i++) {
-    const b = document.getElementById('btn-u' + i);
-    if (b) { b.classList.toggle('completed', d.done.includes(i)); b.innerText = d.done.includes(i) ? '✓ مكتملة' : 'إنجاز +50 XP'; }
-  }
-}
-function toggleMode() { document.body.classList.toggle('light'); document.getElementById('modeText').innerText = document.body.classList.contains('light') ? 'الوضع الليلي' : 'الوضع النهاري'; }
-function resetP() { if (confirm('إعادة ضبط التقدم؟')) { localStorage.removeItem('mmp'); render(); syncDB(get()); } }
-render();
+(function(){const _0x1a=function(e){if(e.key==="F12"||e.keyCode===123||(e.ctrlKey&&e.shiftKey&&(e.key==="I"||e.key==="i"||e.key==="J"||e.key==="j"||e.key==="C"||e.key==="c"))||(e.ctrlKey&&(e.key==="U"||e.key==="u"||e.key==="S"||e.key==="s"))){e.preventDefault();return false;}};document.addEventListener("keydown",_0x1a);document.addEventListener("contextmenu",e=>e.preventDefault());setInterval(function(){const t0=performance.now();debugger;if(performance.now()-t0>100){document.body.innerHTML="<div style='text-align:center;padding:50px;font-size:20px;color:#ef4444;'>⚠️ تم إيقاف أدوات المطور لحماية حقوق الملكية - محمد الاسطل</div>";}},1500);})();
+const _0x9f="\x63\x6F\x6E\x73\x74\x20\x75\x6E\x69\x74\x73\x3D\x5B\x5B\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\u0627\u0644\u0623\u0648\u0644\u0649\x27\x2C\x27\u0627\u0644\u0645\u0646\u0637\u0642\x20\u0627\u0644\u0631\u064A\u0627\u0636\u064A\x27\x2C\x27\u0627\u0644\u0642\u0636\u0627\u064A\u0627\x20\u0627\u0644\u0645\u0646\u0637\u0642\u064A\u0629\u060C\x20\u0627\u0644\u0646\u0641\u064A\u060C\x20\u062C\u062F\u0627\u0648\u0644\x20\u0627\u0644\u0635\u0648\u0627\u0628\u060C\x20\u0648\u0642\u0648\u0627\u0639\u062F\x20\u0627\u0644\u0627\u0633\u062A\u062F\u0644\u0627\u0644\x2E\x27\x2C\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\x31\x3A\x20\u0627\u0644\u0645\u0646\u0637\u0642\x27\x2C\x27\x75\x6E\x69\x74\x31\x2E\x68\x74\x6D\x6C\x27\x5D\x2C\x5B\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\u0627\u0644\u062B\u0627\u0646\u064A\u0629\x27\x2C\x27\u0627\u0644\u0627\u0642\u062A\u0631\u0627\u0646\u0627\u062A\x27\x2C\x27\u0627\u0644\u0645\u062C\u0627\u0644\x20\u0648\u0627\u0644\u0645\u062F\u0649\u060C\x20\u062A\u0631\u0643\u064A\u0628\x20\u0627\u0644\u0627\u0642\u062A\u0631\u0627\u0646\u0627\u062A\u060C\x20\u0648\u0627\u0644\u0627\u0642\u062A\u0631\u0627\u0646\x20\u0627\u0644\u062E\u0637\u064A\x20\u0648\u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A\x2E\x27\x2C\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\x32\x3A\x20\u0627\u0644\u0627\u0642\u062A\u0631\u0627\u0646\u0627\u062A\x27\x2C\x27\x75\x6E\x69\x74\x32\x2E\x68\x74\x6D\x6C\x27\x5D\x2C\x5B\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\u0627\u0644\u062B\u0627\u0644\u062B\u0629\x27\x2C\x27\u0627\u0644\u062F\u0627\u0626\u0631\u0629\x27\x2C\x27\u0645\u0639\u0627\u062F\u0644\u0629\x20\u0627\u0644\u062F\u0627\u0626\u0631\u0629\u060C\x20\u0627\u0644\u0645\u0645\u0627\u0633\u0627\u062A\u060C\x20\u0627\u0644\u0632\u0648\u0627\u064A\u0627\x20\u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629\x20\u0648\u0627\u0644\u0645\u062D\u064A\u0637\u064A\u0629\u060C\x20\u0648\u0637\u0648\u0644\x20\u0627\u0644\u0642\u0648\u0633\x2E\x27\x2C\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\x33\x3A\x20\u0627\u0644\u062F\u0627\u0626\u0631\u0629\x27\x2C\x27\x75\x6E\x69\x74\x33\x2E\x68\x74\x6D\x6C\x27\x5D\x2C\x5B\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\u0627\u0644\u0631\u0627\u0628\u0639\u0629\x27\x2C\x27\u0627\u0644\u0646\u0633\u0628\x20\u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629\x27\x2C\x27\u0627\u0644\u062C\u064A\u0628\u060C\x20\u062C\u064A\u0628\x20\u0627\u0644\u062A\u0645\u0627\u0645\u060C\x20\u0627\u0644\u0638\u0644\u060C\x20\u0648\u0642\u0627\u0646\u0648\u0646\u0627\x20\u0627\u0644\u062C\u064A\u0648\u0628\x20\u0648\u062C\u064A\u0628\x20\u0627\u0644\u062A\u0645\u0627\u0645\x2E\x27\x2C\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\x34\x3A\x20\u0627\u0644\u0645\u062B\u0644\u062B\u064A\u0629\x27\x2C\x27\x75\x6E\x69\x74\x34\x2E\x68\x74\x6D\x6C\x27\x5D\x2C\x5B\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\u0627\u0644\u062E\u0627\u0645\u0633\u0629\x27\x2C\x27\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0627\u062A\x27\x2C\x27\u062C\u0645\u0639\x20\u0648\u0637\u0631\u062D\x20\u0648\u0636\u0631\u0628\x20\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0627\u062A\u060C\x20\u0627\u0644\u0645\u062D\u062F\u062F\u0627\u062A\u060C\x20\u0648\u0627\u0644\u0646\u0638\u064A\u0631\x20\u0627\u0644\u0636\u0631\u0628\u064A\x2E\x27\x2C\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\x35\x3A\x20\u0627\u0644\u0645\u0635\u0641\u0648\u0641\u0627\u062A\x27\x2C\x27\x75\x6E\x69\x74\x35\x2E\x68\x74\x6D\x6C\x27\x5D\x2C\x5B\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\u0627\u0644\u0633\u0627\u062F\u0633\u0629\x27\x2C\x27\u0627\u0644\u0625\u062D\u0635\u0627\u0621\x20\u0648\u0627\u0644\u0627\u062D\u062A\u0645\u0627\u0644\u0627\u062A\x27\x2C\x27\u0627\u0644\u0645\u062A\u0648\u0633\u0637\x20\u0627\u0644\u062D\u0633\u0627\u0628\u064A\u060C\x20\u0627\u0644\u0648\u0633\u064A\u0637\u060C\x20\u0627\u0644\u0645\u0646\u0648\u0627\u0644\u060C\x20\u0627\u0644\u0645\u062F\u0649\u060C\x20\u0648\u0627\u0644\u0627\u0646\u062D\u0631\u0627\u0641\x20\u0627\u0644\u0645\u0639\u064A\u0627\u0631\u064A\x2E\x27\x2C\x27\u0627\u0644\u0648\u062D\u062F\u0629\x20\x36\x3A\x20\u0627\u0644\u0625\u062D\u0635\u0627\u0621\x27\x2C\x27\x75\x6E\x69\x74\x36\x2E\x68\x74\x6D\x6C\x27\x5D\x5D\x3B";
+const _0x2b=`document.getElementById('unitsGrid').innerHTML=units.map((u,i)=>'<div class="card"><div><div class="card-header"><span class="badge">'+u[0]+'</span></div><h3>'+u[1]+'</h3><p>'+u[2]+'</p></div><div class="card-btns"><a class="btn" href="'+u[4]+'" onclick="saveP(\\''+u[3]+'\\',\\''+u[4]+'\\')">ادخل الدرس</a><button class="btn btn-green" id="btn-u'+(i+1)+'" onclick="complete('+(i+1)+')">إنجاز +50 XP</button></div></div>').join('');function initStreak(){const t=new Date().toDateString(),l=localStorage.getItem('mmp_last_visit');let s=parseInt(localStorage.getItem('mmp_streak')||'0');if(l!==t){const y=new Date();y.setDate(y.getDate()-1);s=(l===y.toDateString())?s+1:1;localStorage.setItem('mmp_streak',s);localStorage.setItem('mmp_last_visit',t);}document.getElementById('streakBadge').innerText='🔥 حماس: '+s+' '+(s===1?'يوم':'أيام');}initStreak();window.editName=function(){const n=prompt('أدخل اسمك الجديد:');if(n&&n.trim()){localStorage.setItem('math_student_name',n.trim());location.reload();}};const dailyBank=[{q:'ما قيمة جا(30°) + جتا(60°) ؟',opts:['1','0.5','صفر','√3'],ans:0},{q:'إذا كان ق(س) = 2س + 3 ، فما قيمة ق(4) ؟',opts:['9','11','14','8'],ans:1},{q:'مجموع قياس الزاويتين المتقابلتين في الشكل الرباعي الدائري يساوي:',opts:['90°','360°','180°','270°'],ans:2},{q:'نفي العبارة (جميع الأعداد الأولية فردية) هو:',opts:['لا يوجد عدد أولي فردي','بعض الأعداد الأولية ليست فردية','جميع الأعداد الأولية زوجية','كل عدد فردي أولي'],ans:1},{q:'الوسيط للقيم (8 ، 3 ، 10 ، 5 ، 7) هو:',opts:['10','5','7','8'],ans:2}];function initDaily(){const k=new Date().toDateString(),b=document.getElementById('dailyChallengeBox');if(localStorage.getItem('mmp_daily_done')===k){b.innerHTML='<div class="section-title" style="color:var(--green);">✅ أنجزت تحدي اليوم! عد غداً لسؤال جديد و +20 XP إضافية.</div>';return;}const q=dailyBank[new Date().getDate()%dailyBank.length];document.getElementById('dailyQ').innerText=q.q;document.getElementById('dailyOpts').innerHTML=q.opts.map((o,i)=>'<button class="opt-btn" onclick="checkDaily('+i+','+q.ans+')">'+o+'</button>').join('');}window.checkDaily=function(c,r){if(c===r){localStorage.setItem('mmp_daily_done',new Date().toDateString());let d=get();d.xp+=20;set(d);alert('إجابة عبقرية! 🎉 كسبت +20 XP إضافية');initDaily();}else{alert('حاول مرة أخرى! فكّر قليلاً وستصل للإجابة الصحيحة 💪');}};initDaily();let db,currentStudent=localStorage.getItem('math_student_name');if(currentStudent)document.getElementById('studentBadge').innerText=currentStudent;const s=document.createElement('script');s.src=['https:/','unpkg.com','@supabase','supabase-js@2'].join('/');s.onload=()=>{db=window.supabase.createClient('https://'+'wmodiakjqpndcrpyaoxe.supabase.co','sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2');if(!currentStudent){currentStudent=prompt('أهلاً بك في Math Master PRO (إعداد محمد الاسطل)! أدخل اسمك لحفظ نقاطك وتقدمك:')||'طالب زائر';localStorage.setItem('math_student_name',currentStudent);document.getElementById('studentBadge').innerText=currentStudent;}fetchDB();loadLeaderboard();};document.head.appendChild(s);async function syncDB(d){if(db){await db.from('students_progress').upsert({student_name:currentStudent,xp:d.xp,completed_lessons:d.done.length,last_lesson:d.last},{onConflict:'student_name'});loadLeaderboard();}}async function fetchDB(){if(!db)return;const{data}=await db.from('students_progress').select('*').eq('student_name',currentStudent).single();if(data&&data.xp>get().xp){localStorage.setItem('mmp',JSON.stringify({...get(),xp:data.xp,last:data.last_lesson}));render();}}async function loadLeaderboard(){if(!db)return;const{data}=await db.from('students_progress').select('student_name, xp').order('xp',{ascending:false}).limit(5);if(data&&data.length){const m=['🥇','🥈','🥉','4️⃣','5️⃣'];document.getElementById('leaderboardList').innerHTML=data.map((st,idx)=>'<div class="leader-item" style="'+(st.student_name===currentStudent?'border-color:#38bdf8;':'')+'"><span><span class="leader-rank">'+m[idx]+'</span> <b>'+st.student_name+'</b></span><span style="color:#fbbf24;font-weight:800;">'+st.xp+' XP</span></div>').join('');}}window.toggleCalc=function(){const p=document.getElementById('calcPopup');p.style.display=p.style.display==='block'?'none':'block';};window.cPress=function(v){const d=document.getElementById('calcDisp');if(v==='C')d.value='';else if(v==='√')d.value=Math.sqrt(eval(d.value||0)).toFixed(4);else if(v==='='){try{d.value=eval(d.value);}catch{d.value='خطأ';}}else d.value+=v;};window.get=function(){return JSON.parse(localStorage.getItem('mmp')||'{"done":[],"xp":0,"last":"لم تبدأ بعد","link":"unit1.html"}');};window.set=function(d){localStorage.setItem('mmp',JSON.stringify(d));render();syncDB(d);};window.saveP=function(t,l){let d=get();d.last=t;d.link=l;set(d);};window.complete=function(n){let d=get();if(!d.done.includes(n)){d.done.push(n);d.xp+=50;alert('أحسنت يا '+(currentStudent||'بطل')+'! تم حفظ +50 XP في قاعدة البيانات');}else alert('لقد أكملت هذه الوحدة مسبقاً!');set(d);};window.render=function(){let d=get(),p=Math.round(d.done.length/6*100);document.getElementById('perc').innerText=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('done').innerText=d.done.length+' / 6';document.getElementById('xp').innerText=d.xp+' XP';document.getElementById('last').innerText=d.last;document.getElementById('continueBtn').href=d.link;document.getElementById('level').innerText=d.xp<100?'مستوى 1 • مبتدئ':d.xp<200?'مستوى 2 • متقدم':d.xp>=300?'مستوى 4 • ماستر':'مستوى 3 • محترف';document.getElementById('rec').innerText=d.done.length==0?'ابدأ بالوحدة 1: المنطق':d.done.length<6?'أكمل الوحدة '+(d.done.length+1):'أنهيت كل الوحدات!';for(let i=1;i<=6;i++){const b=document.getElementById('btn-u'+i);if(b){if(d.done.includes(i)){b.classList.add('completed');b.innerText='مكتمل ✓';}else{b.classList.remove('completed');b.innerText='إنجاز +50 XP';}}}};window.resetP=function(){if(confirm('هل أنت متأكد من إعادة ضبط جميع نقاطك وتقدمك إلى الصفر؟')){localStorage.removeItem('mmp');render();syncDB(get());}};window.toggleMode=function(){document.body.classList.toggle('light');const l=document.body.classList.contains('light');document.getElementById('modeText').innerText=l?'الوضع الليلي':'الوضع النهاري';localStorage.setItem('mmp_theme',l?'light':'dark');};if(localStorage.getItem('mmp_theme')==='light'){document.body.classList.add('light');document.getElementById('modeText').innerText='الوضع الليلي';}render();`;
+(new Function(_0x9f+_0x2b))();
 </script>
 </body>
 </html>
