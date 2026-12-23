@@ -1,233 +1,50 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بنك الأسئلة - رزمة عاشر - Math Master PRO</title>
-<style>
-:root {
-  --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.85);
-  --surface-solid: #1e293b;
-  --surface-alt: #0f172a;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.1);
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --accent: #38bdf8;
-  --gold: #f59e0b;
-  --green: #10b981;
-  --red: #ef4444;
-  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-}
-body.light {
-  --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.95);
-  --surface-solid: #ffffff;
-  --surface-alt: #f8fafc;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.1);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-}
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
-body { background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
-svg.ico { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
-.header-inner { max-width: 920px; margin: auto; }
-.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
-.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
-.header-title { display: flex; align-items: center; gap: 10px; }
-.header-title h1 { font-size: 24px; font-weight: 900; }
-.header-desc { color: var(--text-muted); font-size: 14px; }
-.container { max-width: 920px; margin: auto; padding: 24px 16px; }
-.search-wrap { position: relative; margin-bottom: 16px; }
-.search-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-.search { width: 100%; padding: 14px 46px 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; outline: none; }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.filters button, .filters select { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; font-weight: 700; font-size: 13px; background: var(--surface); color: var(--text); }
-.filters button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-.btn-random { background: rgba(245, 158, 11, 0.15) !important; color: var(--gold) !important; }
-.btn-wrong-filter { background: rgba(239, 68, 68, 0.15) !important; color: var(--red) !important; }
-.btn-wrong-filter.active-wrong { background: var(--red) !important; color: #fff !important; }
-.count-bar { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; font-weight: 700; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.unit-tag { color: var(--accent); font-weight: 800; font-size: 15px; }
-.badge { padding: 3px 12px; border-radius: 50px; font-size: 12px; font-weight: 800; }
-.easy { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-.med { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-.hard { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
-.q-text { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
-.opt { display: flex; align-items: center; justify-content: space-between; background: var(--surface-alt); padding: 12px 16px; border-radius: 12px; margin: 8px 0; cursor: pointer; border: 1px solid var(--border); font-weight: 600; }
-.opt.correct { background: rgba(16, 185, 129, 0.18); border-color: var(--green); color: #10b981; font-weight: 800; }
-.opt.wrong { background: rgba(239, 68, 68, 0.18); border-color: var(--red); color: #ef4444; }
-.ans { display: none; background: rgba(16, 185, 129, 0.12); border-right: 4px solid var(--green); padding: 12px 14px; border-radius: 10px; margin-top: 12px; font-size: 14px; }
-.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 13px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; }
-.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-<header>
-  <div class="header-inner">
-    <div class="header-top">
-      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
-      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
-    </div>
-    <div class="header-title"><h1>بنك الأسئلة التفاعلي - رزمة عاشر</h1></div>
-    <p class="header-desc">ابحث، صفِّ حسب الوحدة أو الصعوبة، وتدرّب على جميع أفكار المنهاج</p>
-  </div>
-</header>
-
-<div class="container">
-  <div class="search-wrap">
-    <svg class="ico search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input class="search" id="search" oninput="doFilter()" placeholder="ابحث في الأسئلة... مثلاً: الدائرة، جا، مصفوفة، متوسط">
-  </div>
-
-  <div class="filters" id="unitFilters">
-    <button class="active" onclick="setUnit('all', this)">الكل</button>
-    <button onclick="setUnit('u1', this)">المنطق</button>
-    <button onclick="setUnit('u2', this)">الاقترانات</button>
-    <button onclick="setUnit('u3', this)">الدائرة</button>
-    <button onclick="setUnit('u4', this)">المثلثية</button>
-    <button onclick="setUnit('u5', this)">المصفوفات</button>
-    <button onclick="setUnit('u6', this)">الإحصاء</button>
-  </div>
-
-  <div class="filters">
-    <select id="diff" onchange="doFilter()">
-      <option value="all">جميع مستويات الصعوبة</option>
-      <option value="easy">مستوى سهل</option>
-      <option value="med">مستوى متوسط</option>
-      <option value="hard">مستوى متقدم</option>
-    </select>
-    <button class="btn-random" onclick="randomQ()">سؤال عشوائي</button>
-    <button class="btn-wrong-filter" id="wrongBtn" onclick="showWrong(this)">الأسئلة الخاطئة فقط</button>
-  </div>
-
-  <div class="count-bar"><span id="count">عدد الأسئلة الظاهرة: 12</span></div>
-
-  <div id="list">
-    <div class="qcard card" data-unit="u1" data-diff="easy" data-text="منطق نفي اليوم مشمس">
-      <div class="card-top"><span class="unit-tag">الوحدة 1: المنطق</span><span class="badge easy">سهل</span></div>
-      <p class="q-text">1. ما نفي العبارة: "اليوم مشمس"؟</p>
-      <div class="opt" onclick="check(this, 1)"><span>اليوم ليس مشمساً</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>اليوم مشمس جداً</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>اليوم بارد</span></div>
-      <div class="ans">الشرح: نفي العبارة البسيطة يتم بإضافة أداة النفي "ليس".</div>
-    </div>
-
-    <div class="qcard card" data-unit="u1" data-diff="med" data-text="منطق دي مورغان نفي وصل فصل">
-      <div class="card-top"><span class="unit-tag">الوحدة 1: المنطق</span><span class="badge med">متوسط</span></div>
-      <p class="q-text">2. ما نفي العبارة المركبة: "العدد 6 زوجي و يقبل القسمة على 3"؟</p>
-      <div class="opt" onclick="check(this, 0)"><span>العدد 6 ليس زوجياً و لا يقبل القسمة على 3</span></div>
-      <div class="opt" onclick="check(this, 1)"><span>العدد 6 ليس زوجياً أو لا يقبل القسمة على 3</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>العدد 6 فردي و يقبل القسمة على 3</span></div>
-      <div class="ans">الشرح: حسب قوانين دي مورغان، عند إدخال النفي تنقلب أداة الوصل (و) إلى (أو).</div>
-    </div>
-
-    <div class="qcard card" data-unit="u2" data-diff="easy" data-text="اقترانات مجال نسبي كسر">
-      <div class="card-top"><span class="unit-tag">الوحدة 2: الاقترانات</span><span class="badge easy">سهل</span></div>
-      <p class="q-text">3. ما مجال الاقتران ق(س) = 5 / (س - 3)؟</p>
-      <div class="opt" onclick="check(this, 1)"><span>ح - {3}</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>ح - {-3}</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>ح</span></div>
-      <div class="ans">الشرح: مجال الاقتران النسبي هو جميع الأعداد الحقيقية ما عدا أصفار المقام (س - 3 = 0 ⇐ س = 3).</div>
-    </div>
-
-    <div class="qcard card" data-unit="u2" data-diff="med" data-text="اقترانات تركيب">
-      <div class="card-top"><span class="unit-tag">الوحدة 2: الاقترانات</span><span class="badge med">متوسط</span></div>
-      <p class="q-text">4. إذا كان ق(س) = س + 2 ، هـ(س) = 3س ، فما قيمة (ق ∘ هـ)(4)؟</p>
-      <div class="opt" onclick="check(this, 0)"><span>18</span></div>
-      <div class="opt" onclick="check(this, 1)"><span>14</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>12</span></div>
-      <div class="ans">الشرح: نحسب هـ(4) = 3×4 = 12 أولاً، ثم نعوض في ق(12) = 12 + 2 = 14.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u3" data-diff="easy" data-text="الدائرة مركز نصف قطر معادلة">
-      <div class="card-top"><span class="unit-tag">الوحدة 3: الدائرة</span><span class="badge easy">سهل</span></div>
-      <p class="q-text">5. ما مركز ونصف قطر الدائرة: (س - 4)² + (ص + 2)² = 36؟</p>
-      <div class="opt" onclick="check(this, 0)"><span>المركز (-4 ، 2) ، نق = 6</span></div>
-      <div class="opt" onclick="check(this, 1)"><span>المركز (4 ، -2) ، نق = 6</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>المركز (4 ، -2) ، نق = 36</span></div>
-      <div class="ans">الشرح: نعكس الإشارات داخل الأقواس فيكون المركز (4 ، -2)، ونصف القطر = √36 = 6.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u3" data-diff="hard" data-text="الدائرة زاوية مركزية محيطية قوس">
-      <div class="card-top"><span class="unit-tag">الوحدة 3: الدائرة</span><span class="badge hard">متقدم</span></div>
-      <p class="q-text">6. زاوية مركزية قياسها 110°، ما قياس الزاوية المحيطية المشتركة معها في نفس القوس؟</p>
-      <div class="opt" onclick="check(this, 1)"><span>55°</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>110°</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>220°</span></div>
-      <div class="ans">الشرح: قياس الزاوية المحيطية يساوي نصف قياس الزاوية المركزية المشتركة معها في القوس نفسه.</div>
-    </div>
-    <div class="qcard card" data-unit="u4" data-diff="easy" data-text="المثلثية جا جتا زاوية خاصة">
-      <div class="card-top"><span class="unit-tag">الوحدة 4: المثلثية</span><span class="badge easy">سهل</span></div>
-      <p class="q-text">7. ما قيمة جا 30° + جتا 60°؟</p>
-      <div class="opt" onclick="check(this, 0)"><span>0.5</span></div>
-      <div class="opt" onclick="check(this, 1)"><span>1</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>√3</span></div>
-      <div class="ans">الشرح: جا 30° = 0.5 و جتا 60° = 0.5، ومجموعهما يساوي 1.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u4" data-diff="med" data-text="المثلثية متطابقة فيثاغورس">
-      <div class="card-top"><span class="unit-tag">الوحدة 4: المثلثية</span><span class="badge med">متوسط</span></div>
-      <p class="q-text">8. إذا كانت θ زاوية حادة وكان جا θ = 0.6، فما قيمة جتا θ؟</p>
-      <div class="opt" onclick="check(this, 1)"><span>0.8</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>0.4</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>0.64</span></div>
-      <div class="ans">الشرح: من المتطابقة جا²θ + جتا²θ = 1 ⇐ جتا²θ = 1 - 0.36 = 0.64 ⇐ جتا θ = 0.8.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u5" data-diff="easy" data-text="المصفوفات محدد مصفوفة">
-      <div class="card-top"><span class="unit-tag">الوحدة 5: المصفوفات</span><span class="badge easy">سهل</span></div>
-      <p class="q-text">9. ما محدد المصفوفة [ 4  2 / 3  5 ]؟</p>
-      <div class="opt" onclick="check(this, 1)"><span>14</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>26</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>-14</span></div>
-      <div class="ans">الشرح: المحدد = (4 × 5) - (2 × 3) = 20 - 6 = 14.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u5" data-diff="hard" data-text="المصفوفات منفردة نظير ضربي">
-      <div class="card-top"><span class="unit-tag">الوحدة 5: المصفوفات</span><span class="badge hard">متقدم</span></div>
-      <p class="q-text">10. ما قيمة (س) التي تجعل المصفوفة [ س  6 / 2  3 ] منفردة؟</p>
-      <div class="opt" onclick="check(this, 0)"><span>2</span></div>
-      <div class="opt" onclick="check(this, 1)"><span>4</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>-4</span></div>
-      <div class="ans">الشرح: المصفوفة منفردة يعني محددها = 0 ⇐ 3س - 12 = 0 ⇐ س = 4.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u6" data-diff="easy" data-text="الاحصاء وسيط ترتيب">
-      <div class="card-top"><span class="unit-tag">الوحدة 6: الإحصاء</span><span class="badge easy">سهل</span></div>
-      <p class="q-text">11. ما الوسيط للقيم: 12 ، 5 ، 9 ، 3 ، 15؟</p>
-      <div class="opt" onclick="check(this, 1)"><span>9</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>5</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>12</span></div>
-      <div class="ans">الشرح: نرتب القيم تصاعدياً (3 ، 5 ، 9 ، 12 ، 15)، فتكون القيمة الوسطى هي 9.</div>
-    </div>
-
-    <div class="qcard card" data-unit="u6" data-diff="med" data-text="الاحصاء تباين انحراف معياري">
-      <div class="card-top"><span class="unit-tag">الوحدة 6: الإحصاء</span><span class="badge med">متوسط</span></div>
-      <p class="q-text">12. إذا كان التباين لمجموعة بيانات يساوي 25، فما الانحراف المعياري؟</p>
-      <div class="opt" onclick="check(this, 0)"><span>625</span></div>
-      <div class="opt" onclick="check(this, 1)"><span>5</span></div>
-      <div class="opt" onclick="check(this, 0)"><span>12.5</span></div>
-      <div class="ans">الشرح: الانحراف المعياري هو الجذر التربيعي الموجب للتباين = √25 = 5.</div>
-    </div>
-  </div>
-
   <div class="actions-grid">
-    <a class="btn" href="quiz.html">ابدأ الاختبار الشامل (30 سؤال)</a>
+    <a class="btn" href="quiz.html">ابدأ الاختبار الشامل (42 سؤال)</a>
     <a class="btn btn-gold" href="index.html">رجوع للوحة التحكم</a>
   </div>
 </div>
 
 <script>
+// 1. حقن شريط القلوب (الأرواح) ومضاعف النقاط والآلة الحاسبة
+let hearts = 3, combo = 0, sessionXP = 0;
+
+const gameHud = document.createElement('div');
+gameHud.style.cssText = 'position:sticky;top:0;z-index:60;background:#0f172a;color:#fff;padding:8px 16px;border-bottom:2px solid #38bdf8;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;';
+gameHud.innerHTML = `
+  <span id="heartsBox">❤️❤️❤️</span>
+  <span id="comboBox" style="color:#fbbf24;">🔥 سلسلة: 0</span>
+  <span id="xpGainBox" style="color:#10b981;">+0 XP</span>
+`;
+document.body.prepend(gameHud);
+
+const cBtn = document.createElement('button');
+cBtn.innerHTML = '🧮';
+cBtn.style.cssText = 'position:fixed;bottom:20px;left:20px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border:none;font-size:22px;box-shadow:0 6px 20px rgba(37,99,235,0.45);cursor:pointer;z-index:999;';
+const cBox = document.createElement('div');
+cBox.style.cssText = 'display:none;position:fixed;bottom:84px;left:20px;width:255px;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:18px;padding:14px;z-index:999;direction:ltr;';
+cBox.innerHTML = '<input type="text" id="bDisp" readonly style="width:100%;height:42px;background:#0f172a;color:#38bdf8;border:none;border-radius:10px;text-align:right;padding:0 10px;font-size:19px;font-weight:bold;margin-bottom:10px;"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">' +
+  ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','√','='].map(k =>
+    `<button type="button" onclick="bCalc('${k}')" style="padding:10px;border:none;border-radius:9px;background:${k==='='?'#10b981':k==='C'?'#ef4444':'#0f172a'};color:#fff;font-weight:800;cursor:pointer;">${k}</button>`
+  ).join('') + '</div>';
+cBtn.onclick = () => cBox.style.display = (cBox.style.display === 'block') ? 'none' : 'block';
+document.body.appendChild(cBtn);
+document.body.appendChild(cBox);
+
+function bCalc(v) {
+  let d = document.getElementById('bDisp');
+  if (v === 'C') d.value = '';
+  else if (v === '√') d.value = Math.sqrt(eval(d.value || 0)).toFixed(4);
+  else if (v === '=') { try { d.value = eval(d.value); } catch(e) { d.value = 'خطأ'; } }
+  else d.value += v;
+}
+
+// 2. استرجاع الأسئلة الخاطئة المحفوظة مسبقاً
+let savedWrongs = JSON.parse(localStorage.getItem('mm_bank_wrongs') || '[]');
+document.querySelectorAll('.qcard').forEach((card, idx) => {
+  card.dataset.qid = 'q_' + idx;
+  if (savedWrongs.includes('q_' + idx)) card.dataset.wrong = '1';
+});
+
 let curUnit = 'all', onlyWrong = false;
 function setUnit(u, btn) {
   curUnit = u;
@@ -235,11 +52,13 @@ function setUnit(u, btn) {
   btn.classList.add('active');
   doFilter();
 }
+
 function showWrong(btn) {
   onlyWrong = !onlyWrong;
   btn.classList.toggle('active-wrong', onlyWrong);
   doFilter();
 }
+
 function doFilter() {
   let q = document.getElementById('search').value.trim().toLowerCase();
   let d = document.getElementById('diff').value;
@@ -254,20 +73,68 @@ function doFilter() {
   });
   document.getElementById('count').innerText = 'عدد الأسئلة الظاهرة: ' + cnt;
 }
+
 function check(el, isOk) {
   let card = el.closest('.qcard');
   if (card.dataset.answered) return;
   card.dataset.answered = '1';
-  if (isOk) { el.classList.add('correct'); el.innerHTML += '<span>✓ إجابة صحيحة</span>'; }
-  else { el.classList.add('wrong'); el.innerHTML += '<span>✗ إجابة خاطئة</span>'; card.dataset.wrong = '1'; }
+  let qid = card.dataset.qid;
+
+  if (isOk) {
+    combo++;
+    let pts = combo >= 3 ? 10 : 5;
+    sessionXP += pts;
+    el.classList.add('correct');
+    el.innerHTML += '<span>✓ صحيح (+' + pts + ' XP)</span>';
+
+    // إزالة السؤال من قائمة الأخطاء إذا صححه الطالب
+    savedWrongs = savedWrongs.filter(id => id !== qid);
+    localStorage.setItem('mm_bank_wrongs', JSON.stringify(savedWrongs));
+    delete card.dataset.wrong;
+
+    // إضافة النقاط لرصيد الطالب
+    let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"بنك الأسئلة","link":"questions.html"}');
+    d.xp += pts;
+    localStorage.setItem('mmp', JSON.stringify(d));
+  } else {
+    combo = 0;
+    hearts--;
+    el.classList.add('wrong');
+    el.innerHTML += '<span>✗ خطأ</span>';
+    card.dataset.wrong = '1';
+
+    if (!savedWrongs.includes(qid)) {
+      savedWrongs.push(qid);
+      localStorage.setItem('mm_bank_wrongs', JSON.stringify(savedWrongs));
+    }
+
+    if (hearts <= 0) {
+      alert('انتهت قلوب المحاولة ❤️‍🩹! سنعيد شحن قلوبك الآن لتكمل التدريب.');
+      hearts = 3;
+    }
+  }
+
+  document.getElementById('heartsBox').innerText = '❤️'.repeat(hearts) + '🖤'.repeat(3 - hearts);
+  document.getElementById('comboBox').innerText = combo >= 3 ? '🔥 سلسلة: ' + combo + ' (مضاعف ×2!)' : '🔥 سلسلة: ' + combo;
+  document.getElementById('xpGainBox').innerText = '+' + sessionXP + ' XP';
   card.querySelector('.ans').style.display = 'block';
 }
+
 function randomQ() {
   let cards = Array.from(document.querySelectorAll('.qcard'));
   cards.forEach(c => c.style.display = 'none');
-  cards[Math.floor(Math.random() * cards.length)].style.display = 'block';
-  document.getElementById('count').innerText = 'عرض سؤال عشوائي للتدريب';
+  let picked = cards[Math.floor(Math.random() * cards.length)];
+  delete picked.dataset.answered;
+  picked.querySelectorAll('.opt').forEach(o => {
+    o.classList.remove('correct', 'wrong');
+    let sp = o.querySelectorAll('span');
+    if (sp.length > 1) sp[1].remove();
+  });
+  picked.querySelector('.ans').style.display = 'none';
+  picked.style.display = 'block';
+  document.getElementById('count').innerText = 'تحدي السؤال العشوائي 🎲';
 }
+
 function updateModeUI() {
   const isLight = document.body.classList.contains('light');
   document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
