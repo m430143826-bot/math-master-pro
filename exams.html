@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نماذج اختبارات السنوات الماضية - رزمة عاشر - Math Master PRO</title>
+<style>
+:root {
+  --bg: #0b1120; --surface: rgba(30, 41, 59, 0.85); --surface-solid: #1e293b; --surface-alt: #0f172a;
+  --text: #f8fafc; --text-muted: #94a3b8; --border: rgba(255, 255, 255, 0.1); --primary: #3b82f6;
+  --accent: #38bdf8; --gold: #f59e0b; --green: #10b981; --red: #ef4444; --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+body.light {
+  --bg: #f1f5f9; --surface: rgba(255, 255, 255, 0.95); --surface-solid: #ffffff; --surface-alt: #f8fafc;
+  --text: #0f172a; --text-muted: #475569; --border: rgba(15, 23, 42, 0.1); --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
+svg.ico { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-inner { max-width: 920px; margin: auto; }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
+.mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.header-title h1 { font-size: 24px; font-weight: 900; }
+.header-desc { color: var(--text-muted); font-size: 14px; }
+.container { max-width: 920px; margin: auto; padding: 24px 16px; }
+.search-wrap { position: relative; margin-bottom: 16px; }
+.search-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search { width: 100%; padding: 14px 46px 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; outline: none; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.filters button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; font-weight: 700; font-size: 13px; background: var(--surface); color: var(--text); }
+.filters button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.exam-section { margin-bottom: 35px; }
+.exam-banner { background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(56, 189, 248, 0.06)); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px; padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.exam-banner h2 { font-size: 19px; color: var(--accent); font-weight: 900; }
+.exam-meta { font-size: 13px; color: var(--text-muted); font-weight: 700; display: block; margin-top: 2px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.unit-tag { color: var(--accent); font-weight: 800; font-size: 14px; }
+.badge { padding: 3px 12px; border-radius: 50px; font-size: 12px; font-weight: 800; background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+.q-text { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+.opt { display: flex; align-items: center; justify-content: space-between; background: var(--surface-alt); padding: 12px 16px; border-radius: 12px; margin: 8px 0; cursor: pointer; border: 1px solid var(--border); font-weight: 600; }
+.opt.correct { background: rgba(16, 185, 129, 0.18); border-color: var(--green); color: #10b981; font-weight: 800; }
+.opt.wrong { background: rgba(239, 68, 68, 0.18); border-color: var(--red); color: #ef4444; }
+.ans { display: none; background: rgba(16, 185, 129, 0.12); border-right: 4px solid var(--green); padding: 12px 14px; border-radius: 10px; margin-top: 12px; font-size: 14px; }
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary); color: #fff; padding: 13px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; }
+.btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+@media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="index.html" class="back-link"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> رجوع للرئيسية</a>
+      <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
+    </div>
+    <div class="header-title"><h1>أرشيف نماذج اختبارات السنوات الماضية</h1></div>
+    <p class="header-desc">جميع النماذج الوزارية والتجريبية لرزمة رياضيات الصف العاشر (2021 - 2024)</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="search-wrap">
+    <svg class="ico search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search" id="search" oninput="filterAll()" placeholder="ابحث بالسنة أو الوحدة... مثلاً: 2024، 2022، الدائرة، المصفوفات">
+  </div>
+
+  <div class="filters" id="catFilters">
+    <button class="active" onclick="setCat('all', this)">جميع النماذج (6 نماذج)</button>
+    <button onclick="setCat('y2024', this)">نماذج 2024</button>
+    <button onclick="setCat('y2023', this)">نماذج 2023</button>
+    <button onclick="setCat('y2022', this)">نماذج 2022 و 2021</button>
+  </div>
+  <div class="exam-section" data-cat="y2024">
+    <div class="exam-banner"><div><h2>1. نموذج نهاية الفصل الأول - مديريات الضفة وغزة (2024)</h2><span class="exam-meta">الوحدات: المنطق الرياضي، الاقترانات، والدائرة</span></div><span class="badge">2024 • ف1</span></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س1 • المنطق</span><span class="badge">علامتان</span></div><p class="q-text">إذا كانت (ف) صائبة و(ن) خاطئة، فما قيمة الصواب للعبارة: (~ف ∨ ن)؟</p><div class="opt" onclick="check(this, 0)"><span>صائبة (T)</span></div><div class="opt" onclick="check(this, 1)"><span>خاطئة (F)</span></div><div class="opt" onclick="check(this, 0)"><span>غير محددة</span></div><div class="ans">الشرح: ~ف خاطئة (F) و ن خاطئة (F)، وفي أداة الفصل (أو ∨) تكون النتيجة خاطئة فقط إذا كان الطرفان خاطئين.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س2 • الاقترانات</span><span class="badge">علامتان</span></div><p class="q-text">إذا كان ق(س) = 2س - 5 ، فما قاعدة الاقتران العكسي ق⁻¹(س)؟</p><div class="opt" onclick="check(this, 1)"><span>(س + 5) / 2</span></div><div class="opt" onclick="check(this, 0)"><span>(س - 5) / 2</span></div><div class="opt" onclick="check(this, 0)"><span>2س + 5</span></div><div class="ans">الشرح: نبدل س مكان ص: س = 2ص - 5 ⇐ 2ص = س + 5 ⇐ ص = (س + 5) / 2.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س3 • الدائرة</span><span class="badge">3 علامات</span></div><p class="q-text">ما طول نصف قطر الدائرة: س² + ص² - 6س + 4ص - 3 = 0؟</p><div class="opt" onclick="check(this, 0)"><span>3 وحدات</span></div><div class="opt" onclick="check(this, 1)"><span>4 وحدات</span></div><div class="opt" onclick="check(this, 0)"><span>16 وحدة</span></div><div class="ans">الشرح: المركز (3 ، -2)، ونصف القطر نق = √(3² + (-2)² - (-3)) = √16 = 4.</div></div>
+  </div>
+
+  <div class="exam-section" data-cat="y2024">
+    <div class="exam-banner"><div><h2>2. نموذج نهاية الفصل الثاني - الموحد (2024)</h2><span class="exam-meta">الوحدات: الاقترانات المثلثية، المصفوفات، والإحصاء</span></div><span class="badge">2024 • ف2</span></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س1 • المثلثية</span><span class="badge">علامتان</span></div><p class="q-text">في أي ربع تقع الزاوية θ إذا كان جا θ &lt; 0 و ظا θ &gt; 0؟</p><div class="opt" onclick="check(this, 0)"><span>الربع الثاني</span></div><div class="opt" onclick="check(this, 1)"><span>الربع الثالث</span></div><div class="opt" onclick="check(this, 0)"><span>الربع الرابع</span></div><div class="ans">الشرح: الظل موجب في الربع الأول والثالث، والجيب سالب في الثالث والرابع، إذن التقاطع هو الربع الثالث.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س2 • المصفوفات</span><span class="badge">3 علامات</span></div><p class="q-text">إذا كانت أ مصفوفة من الرتبة 2×2 وكان محدد |أ| = 5، فما قيمة محدد |2أ|؟</p><div class="opt" onclick="check(this, 0)"><span>10</span></div><div class="opt" onclick="check(this, 1)"><span>20</span></div><div class="opt" onclick="check(this, 0)"><span>25</span></div><div class="ans">الشرح: حسب خصائص المحددات |ك × أ| = كⁿ × |أ| ⇐ 2² × 5 = 4 × 5 = 20.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س3 • الإحصاء</span><span class="badge">علامتان</span></div><p class="q-text">عدّلت علامات صف وفق العلاقة ص = 2س + 3، وكان الوسط قبل التعديل 10، فما الوسط الجديد؟</p><div class="opt" onclick="check(this, 1)"><span>23</span></div><div class="opt" onclick="check(this, 0)"><span>20</span></div><div class="opt" onclick="check(this, 0)"><span>13</span></div><div class="ans">الشرح: الوسط الحسابي يتأثر بالضرب والجمع: 2(10) + 3 = 23.</div></div>
+  </div>
+
+  <div class="exam-section" data-cat="y2023">
+    <div class="exam-banner"><div><h2>3. نموذج اختبار الرزمة التعليمية - الفصل الأول (2023)</h2><span class="exam-meta">الوحدات: المنطق الرياضي والاقترانات</span></div><span class="badge">2023 • ف1</span></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س1 • المنطق</span><span class="badge">علامتان</span></div><p class="q-text">ما المعاكس الإيجابي للعبارة: "إذا نجح الطالب فإنه درس بجد"؟</p><div class="opt" onclick="check(this, 0)"><span>إذا درس الطالب بجد فإنه ينجح</span></div><div class="opt" onclick="check(this, 1)"><span>إذا لم يدرس الطالب بجد فإنه لم ينجح</span></div><div class="opt" onclick="check(this, 0)"><span>إذا لم ينجح الطالب فإنه لم يدرس بجد</span></div><div class="ans">الشرح: المعاكس الإيجابي للعبارة (ف ⇐ ن) هو (~ن ⇐ ~ف).</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س2 • الاقترانات</span><span class="badge">علامتان</span></div><p class="q-text">ما نوع الاقتران ق(س) = س³ + 2س من حيث التماثل؟</p><div class="opt" onclick="check(this, 0)"><span>اقتران زوجي</span></div><div class="opt" onclick="check(this, 1)"><span>اقتران فردي</span></div><div class="opt" onclick="check(this, 0)"><span>لا زوجي ولا فردي</span></div><div class="ans">الشرح: جميع أسس المتغير س فردية، وق(-س) = -ق(س)، فهو اقتران فردي.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س3 • الدائرة</span><span class="badge">3 علامات</span></div><p class="q-text">أ ب جـ د شكل رباعي دائري، إذا كان قياس الزاوية أ = 75°، فما قياس الزاوية المقابلة لها (جـ)؟</p><div class="opt" onclick="check(this, 0)"><span>75°</span></div><div class="opt" onclick="check(this, 1)"><span>105°</span></div><div class="opt" onclick="check(this, 0)"><span>15°</span></div><div class="ans">الشرح: في الشكل الرباعي الدائري، كل زاويتين متقابلتين مجموعهما 180°، إذن 180° - 75° = 105°.</div></div>
+  </div>
+  <div class="exam-section" data-cat="y2023">
+    <div class="exam-banner"><div><h2>4. نموذج اختبار الرزمة التعليمية - الفصل الثاني (2023)</h2><span class="exam-meta">الوحدات: المثلثية، المصفوفات، والإحصاء</span></div><span class="badge">2023 • ف2</span></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س1 • المثلثية</span><span class="badge">علامتان</span></div><p class="q-text">ما قياس الزاوية 2π / 3 بالتقدير الستيني؟</p><div class="opt" onclick="check(this, 1)"><span>120°</span></div><div class="opt" onclick="check(this, 0)"><span>60°</span></div><div class="opt" onclick="check(this, 0)"><span>150°</span></div><div class="ans">الشرح: نعوض π = 180°، فيكون (2 × 180°) / 3 = 120°.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س2 • الإحصاء</span><span class="badge">علامتان</span></div><p class="q-text">إذا كان الانحراف المعياري لمجموعة قيم يساوي 4، وضُربت كل قيمة في العدد 3، فما الانحراف المعياري الجديد؟</p><div class="opt" onclick="check(this, 1)"><span>12</span></div><div class="opt" onclick="check(this, 0)"><span>7</span></div><div class="opt" onclick="check(this, 0)"><span>36</span></div><div class="ans">الشرح: الانحراف المعياري يتأثر بالضرب فقط (القيمة المطلقة لمعامل الضرب): |3| × 4 = 12.</div></div>
+  </div>
+
+  <div class="exam-section" data-cat="y2022">
+    <div class="exam-banner"><div><h2>5. النموذج الوزاري التجريبي الشامل (2022)</h2><span class="exam-meta">أسئلة مختارة من جميع وحدات المنهاج</span></div><span class="badge">2022 • شامل</span></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س1 • الاقترانات</span><span class="badge">علامتان</span></div><p class="q-text">ما نقطة تقاطع منحنى الاقتران ق(س) = لو₂(س - 1) مع محور السينات؟</p><div class="opt" onclick="check(this, 1)"><span>(2 ، 0)</span></div><div class="opt" onclick="check(this, 0)"><span>(1 ، 0)</span></div><div class="opt" onclick="check(this, 0)"><span>(0 ، 2)</span></div><div class="ans">الشرح: للتقاطع مع محور السينات نضع ق(س) = 0 ⇐ لو₂(س - 1) = 0 ⇐ س - 1 = 2⁰ = 1 ⇐ س = 2.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س2 • المصفوفات</span><span class="badge">3 علامات</span></div><p class="q-text">إذا كانت أ مصفوفة من الرتبة 2×3 ، وب مصفوفة من الرتبة 3×4 ، فما رتبة المصفوفة الناتجة (أ × ب)؟</p><div class="opt" onclick="check(this, 1)"><span>2 × 4</span></div><div class="opt" onclick="check(this, 0)"><span>3 × 3</span></div><div class="opt" onclick="check(this, 0)"><span>لا يمكن الضرب</span></div><div class="ans">الشرح: عدد أعمدة الأولى (3) يساوي عدد صفوف الثانية (3)، والرتبة الناتجة هي صفوف الأولى × أعمدة الثانية = 2×4.</div></div>
+  </div>
+
+  <div class="exam-section" data-cat="y2022">
+    <div class="exam-banner"><div><h2>6. نموذج اختبارات الإكمال والدور الثاني (2021)</h2><span class="exam-meta">أسئلة تركيز ومهارات أساسية</span></div><span class="badge">2021 • دور ثاني</span></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س1 • الدائرة</span><span class="badge">علامتان</span></div><p class="q-text">ما طول المماس المرسوم من النقطة (5 ، 2) للدائرة التي معادلتها س² + ص² = 4؟</p><div class="opt" onclick="check(this, 1)"><span>5 وحدات</span></div><div class="opt" onclick="check(this, 0)"><span>25 وحدة</span></div><div class="opt" onclick="check(this, 0)"><span>√29 وحدة</span></div><div class="ans">الشرح: طول المماس = √(س₁² + ص₁² - نق²) = √(5² + 2² - 4) = √(25 + 4 - 4) = √25 = 5.</div></div>
+    <div class="qcard card"><div class="card-top"><span class="unit-tag">س2 • المثلثية</span><span class="badge">علامتان</span></div><p class="q-text">ما سعة الاقتران ق(س) = -4 جا(2س)؟</p><div class="opt" onclick="check(this, 1)"><span>4</span></div><div class="opt" onclick="check(this, 0)"><span>-4</span></div><div class="opt" onclick="check(this, 0)"><span>2</span></div><div class="ans">الشرح: السعة هي القيمة المطلقة لمعامل الجيب: |-4| = 4.</div></div>
+  </div>
+
+  <div class="actions-grid">
+    <a class="btn" href="questions.html">الانتقال لبنك الأسئلة</a>
+    <a class="btn btn-gold" href="index.html">رجوع للوحة التحكم</a>
+  </div>
+</div>
+
+<script>
+let hearts = 3, combo = 0, sessionXP = 0;
+const gameHud = document.createElement('div');
+gameHud.style.cssText = 'position:sticky;top:0;z-index:60;background:#0f172a;color:#fff;padding:10px 16px;border-bottom:2px solid #38bdf8;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;';
+gameHud.innerHTML = '<span id="heartsBox" style="font-size:16px;">❤️❤️❤️</span><span id="comboBox" style="color:#fbbf24;">🔥 سلسلة: 0</span><span id="xpGainBox" style="color:#10b981;">+0 XP</span>';
+document.body.prepend(gameHud);
+
+const cBtn = document.createElement('button');
+cBtn.innerHTML = '🧮';
+cBtn.style.cssText = 'position:fixed;bottom:20px;left:20px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border:none;font-size:22px;box-shadow:0 6px 20px rgba(37,99,235,0.45);cursor:pointer;z-index:999;';
+const cBox = document.createElement('div');
+cBox.style.cssText = 'display:none;position:fixed;bottom:84px;left:20px;width:255px;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:18px;padding:14px;z-index:999;direction:ltr;';
+cBox.innerHTML = '<input type="text" id="bDisp" readonly style="width:100%;height:42px;background:#0f172a;color:#38bdf8;border:none;border-radius:10px;text-align:right;padding:0 10px;font-size:19px;font-weight:bold;margin-bottom:10px;"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">' + ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','√','='].map(k => '<button type="button" onclick="bCalc(\'' + k + '\')" style="padding:10px;border:none;border-radius:9px;background:' + (k==='='?'#10b981':k==='C'?'#ef4444':'#0f172a') + ';color:#fff;font-weight:800;cursor:pointer;">' + k + '</button>').join('') + '</div>';
+cBtn.onclick = () => cBox.style.display = (cBox.style.display === 'block') ? 'none' : 'block';
+document.body.appendChild(cBtn); document.body.appendChild(cBox);
+
+function bCalc(v) {
+  let d = document.getElementById('bDisp');
+  if (v === 'C') d.value = '';
+  else if (v === '√') d.value = Math.sqrt(eval(d.value || 0)).toFixed(4);
+  else if (v === '=') { try { d.value = eval(d.value); } catch(e) { d.value = 'خطأ'; } }
+  else d.value += v;
+}
+
+let curCat = 'all';
+function setCat(c, btn) {
+  curCat = c;
+  document.querySelectorAll('#catFilters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterAll();
+}
+
+function filterAll() {
+  let q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.exam-section').forEach(sec => {
+    let matchCat = (curCat === 'all' || sec.dataset.cat === curCat);
+    let matchText = (!q || sec.innerText.toLowerCase().includes(q));
+    sec.style.display = (matchCat && matchText) ? 'block' : 'none';
+  });
+}
+
+function check(el, isOk) {
+  let card = el.closest('.qcard'); if (card.dataset.answered) return; card.dataset.answered = '1';
+  if (isOk) {
+    combo++; let pts = combo >= 3 ? 15 : 10; sessionXP += pts; el.classList.add('correct'); el.innerHTML += '<span>✓ صحيح (+' + pts + ' XP)</span>';
+    let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"نماذج الاختبارات","link":"exams.html"}');
+    d.xp += pts; d.last = "نماذج الاختبارات"; d.link = "exams.html";
+    localStorage.setItem('mmp', JSON.stringify(d));
+  } else {
+    combo = 0; hearts--; el.classList.add('wrong'); el.innerHTML += '<span>✗ خطأ</span>';
+    if (hearts <= 0) { alert('انتهت قلوب المحاولة ❤️‍🩹! سنعيد شحن قلوبك الآن لتكمل التدريب.'); hearts = 3; }
+  }
+  document.getElementById('heartsBox').innerText = '❤️'.repeat(hearts) + '🖤'.repeat(3 - hearts);
+  document.getElementById('comboBox').innerText = combo >= 3 ? '🔥 سلسلة: ' + combo + ' (مضاعف ×2!)' : '🔥 سلسلة: ' + combo;
+  document.getElementById('xpGainBox').innerText = '+' + sessionXP + ' XP'; card.querySelector('.ans').style.display = 'block';
+}
+
+function toggleMode() { document.body.classList.toggle('light'); localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark'); document.getElementById('modeText').innerText = document.body.classList.contains('light') ? 'الوضع الليلي' : 'الوضع النهاري'; }
+if (localStorage.getItem('mode') === 'light') { document.body.classList.add('light'); document.getElementById('modeText').innerText = 'الوضع الليلي'; }
+</script>
+</body>
+</html>
