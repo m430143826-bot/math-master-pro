@@ -231,10 +231,6 @@ function gradeQuiz() {
   let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"الاختبار الشامل","link":"quiz.html"}');
   d.xp += xpGain; d.last = `الاختبار الشامل (${pct}%)`;
   localStorage.setItem('mmp', JSON.stringify(d));
-
-  const stName = localStorage.getItem('math_student_name');
-  if (stName) {
-    const s = document.createElement('script');
   const stName = localStorage.getItem('math_student_name');
   if (stName) {
     const s = document.createElement('script');
