@@ -6,40 +6,23 @@
 <title>الاختبار الشامل - رزمة عاشر - Math Master PRO</title>
 <style>
 :root {
-  --bg: #0b1120;
-  --surface: rgba(30, 41, 59, 0.85);
-  --surface-solid: #1e293b;
-  --surface-alt: #0f172a;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: rgba(255, 255, 255, 0.1);
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --accent: #38bdf8;
-  --gold: #f59e0b;
-  --green: #10b981;
-  --red: #ef4444;
-  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --bg: #0b1120; --surface: rgba(30, 41, 59, 0.85); --surface-solid: #1e293b; --surface-alt: #0f172a;
+  --text: #f8fafc; --text-muted: #94a3b8; --border: rgba(255, 255, 255, 0.1); --primary: #3b82f6;
+  --accent: #38bdf8; --gold: #f59e0b; --green: #10b981; --red: #ef4444; --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 body.light {
-  --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.95);
-  --surface-solid: #ffffff;
-  --surface-alt: #f8fafc;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: rgba(15, 23, 42, 0.1);
-  --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  --bg: #f1f5f9; --surface: rgba(255, 255, 255, 0.95); --surface-solid: #ffffff; --surface-alt: #f8fafc;
+  --text: #0f172a; --text-muted: #475569; --border: rgba(15, 23, 42, 0.1); --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
 body { background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh; }
 svg.ico { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.hud-bar { position: sticky; top: 0; z-index: 60; background: #0f172a; color: #fff; padding: 8px 16px; border-bottom: 2px solid #38bdf8; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
+header { padding: 18px 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
 .header-inner { max-width: 900px; margin: auto; }
 .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); }
 .mode-btn { display: flex; align-items: center; gap: 6px; background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; cursor: pointer; }
-.header-title { display: flex; align-items: center; gap: 10px; }
 .header-title h1 { font-size: 24px; font-weight: 900; }
 .header-desc { color: var(--text-muted); font-size: 14px; }
 .container { max-width: 900px; margin: auto; padding: 24px 16px; }
@@ -59,10 +42,19 @@ label.opt-label.wrong-ans { background: rgba(239, 68, 68, 0.18) !important; bord
 .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 #result { display: none; background: var(--surface); border: 2px solid var(--green); border-radius: 22px; padding: 28px 22px; margin: 22px 0; text-align: center; }
 #result h2 { color: var(--green); font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+.calc-fab { position: fixed; bottom: 20px; left: 20px; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff; border: none; font-size: 22px; box-shadow: 0 6px 20px rgba(37,99,235,0.45); cursor: pointer; z-index: 999; }
+.calc-popup { display: none; position: fixed; bottom: 84px; left: 20px; width: 255px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); z-index: 999; direction: ltr; }
+.calc-screen { width: 100%; height: 42px; background: var(--surface-alt); color: var(--accent); border: 1px solid var(--border); border-radius: 10px; text-align: right; padding: 0 10px; font-size: 19px; font-weight: bold; margin-bottom: 10px; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.calc-keys button { padding: 10px; border: none; border-radius: 9px; background: var(--surface-alt); color: var(--text); font-weight: 800; cursor: pointer; }
 @media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<div class="hud-bar">
+  <span id="qProg" style="color:#38bdf8;">📝 تم حل: 0 / 42</span>
+  <span id="qTimer" style="background:rgba(245,158,11,0.2);color:#fbbf24;padding:2px 10px;border-radius:50px;">⏱️ 00:00</span>
+</div>
 <header>
   <div class="header-inner">
     <div class="header-top">
@@ -70,202 +62,86 @@ label.opt-label.wrong-ans { background: rgba(239, 68, 68, 0.18) !important; bord
       <button class="mode-btn" onclick="toggleMode()"><span id="modeText">الوضع النهاري</span></button>
     </div>
     <div class="header-title"><h1>الاختبار الشامل - رزمة عاشر</h1></div>
-    <p class="header-desc">30 سؤالاً شاملاً (5 أسئلة لكل وحدة) لتقييم مستواك الفعلي قبل الامتحان</p>
+    <p class="header-desc">42 سؤالاً شاملاً (7 أسئلة لكل وحدة) لتقييم مستواك الفعلي قبل الامتحان</p>
   </div>
 </header>
-
 <div class="container">
   <div class="card">
     <div class="unit-header"><h2>إعدادات الاختبار</h2></div>
-    <p>أجب عن الأسئلة ثم اضغط على زر <b>اعتماد وإظهار النتيجة</b> لتظهر درجتك فوراً مع تلوين الإجابات للمراجعة.</p>
+    <p>أجب عن الأسئلة ثم اضغط على <b>اعتماد وإظهار النتيجة</b> لتظهر درجتك فوراً مع مكافأة السرعة.</p>
     <select id="filter" onchange="filterQ()">
-      <option value="all">الاختبار الشامل الكامل (30 سؤالاً)</option>
-      <option value="u1">الوحدة 1: المنطق الرياضي فقط (5 أسئلة)</option>
-      <option value="u2">الوحدة 2: الاقترانات فقط (5 أسئلة)</option>
-      <option value="u3">الوحدة 3: الدائرة فقط (5 أسئلة)</option>
-      <option value="u4">الوحدة 4: النسب المثلثية فقط (5 أسئلة)</option>
-      <option value="u5">الوحدة 5: المصفوفات فقط (5 أسئلة)</option>
-      <option value="u6">الوحدة 6: الإحصاء فقط (5 أسئلة)</option>
+      <option value="all">الاختبار الشامل الكامل (42 سؤالاً)</option>
+      <option value="u1">الوحدة 1: المنطق الرياضي فقط (7 أسئلة)</option>
+      <option value="u2">الوحدة 2: الاقترانات فقط (7 أسئلة)</option>
+      <option value="u3">الوحدة 3: الدائرة فقط (7 أسئلة)</option>
+      <option value="u4">الوحدة 4: النسب المثلثية فقط (7 أسئلة)</option>
+      <option value="u5">الوحدة 5: المصفوفات فقط (7 أسئلة)</option>
+      <option value="u6">الوحدة 6: الإحصاء فقط (7 أسئلة)</option>
     </select>
   </div>
-
   <form id="quizForm">
-    <!-- الوحدة 1 -->
     <div class="card unit-card" data-unit="u1">
       <div class="unit-header"><h2>الوحدة 1: المنطق الرياضي</h2></div>
-      <div class="q"><p>1. ما نفي العبارة: "اليوم مشمس"؟</p>
-        <label class="opt-label"><input type="radio" name="q1" value="1"> اليوم ليس مشمساً</label>
-        <label class="opt-label"><input type="radio" name="q1" value="0"> اليوم مشمس جداً</label>
-        <label class="opt-label"><input type="radio" name="q1" value="0"> اليوم بارد</label>
-      </div>
-      <div class="q"><p>2. إذا كانت القضية (p) صحيحة و (q) خاطئة، ما قيمة الصواب للعبارة (p و q)؟</p>
-        <label class="opt-label"><input type="radio" name="q2" value="0"> صحيحة</label>
-        <label class="opt-label"><input type="radio" name="q2" value="1"> خاطئة</label>
-        <label class="opt-label"><input type="radio" name="q2" value="0"> غير محددة</label>
-      </div>
-      <div class="q"><p>3. ما معكوس العبارة الشرطية: "إذا نجحت، سأحتفل"؟</p>
-        <label class="opt-label"><input type="radio" name="q3" value="0"> إذا احتفلت، سأنجح</label>
-        <label class="opt-label"><input type="radio" name="q3" value="1"> إذا لم أنجح، لن أحتفل</label>
-        <label class="opt-label"><input type="radio" name="q3" value="0"> إذا لم أحتفل، لم أنجح</label>
-      </div>
-      <div class="q"><p>4. ما العدد التالي في النمط: 2 ، 4 ، 8 ، 16 ، ...؟</p>
-        <label class="opt-label"><input type="radio" name="q4" value="0"> 20</label>
-        <label class="opt-label"><input type="radio" name="q4" value="1"> 32</label>
-        <label class="opt-label"><input type="radio" name="q4" value="0"> 24</label>
-      </div>
-      <div class="q"><p>5. متى تكون العبارة الشرطية (إذا p فإن q) خاطئة؟</p>
-        <label class="opt-label"><input type="radio" name="q5" value="1"> إذا كانت p صحيحة و q خاطئة</label>
-        <label class="opt-label"><input type="radio" name="q5" value="0"> إذا كانت p خاطئة و q صحيحة</label>
-        <label class="opt-label"><input type="radio" name="q5" value="0"> إذا كانت العبارتان خاطئتين</label>
-      </div>
+      <div class="q"><p>1. ما نفي العبارة: "اليوم مشمس"؟</p><label class="opt-label"><input type="radio" name="q1" value="1"> اليوم ليس مشمساً</label><label class="opt-label"><input type="radio" name="q1" value="0"> اليوم مشمس جداً</label><label class="opt-label"><input type="radio" name="q1" value="0"> اليوم بارد</label></div>
+      <div class="q"><p>2. إذا كانت القضية (p) صحيحة و (q) خاطئة، ما قيمة الصواب للعبارة (p و q)؟</p><label class="opt-label"><input type="radio" name="q2" value="0"> صحيحة</label><label class="opt-label"><input type="radio" name="q2" value="1"> خاطئة</label><label class="opt-label"><input type="radio" name="q2" value="0"> غير محددة</label></div>
+      <div class="q"><p>3. ما معكوس العبارة الشرطية: "إذا نجحت، سأحتفل"؟</p><label class="opt-label"><input type="radio" name="q3" value="0"> إذا احتفلت، سأنجح</label><label class="opt-label"><input type="radio" name="q3" value="1"> إذا لم أنجح، لن أحتفل</label><label class="opt-label"><input type="radio" name="q3" value="0"> إذا لم أحتفل، لم أنجح</label></div>
+      <div class="q"><p>4. ما العدد التالي في النمط: 2 ، 4 ، 8 ، 16 ، ...؟</p><label class="opt-label"><input type="radio" name="q4" value="0"> 20</label><label class="opt-label"><input type="radio" name="q4" value="1"> 32</label><label class="opt-label"><input type="radio" name="q4" value="0"> 24</label></div>
+      <div class="q"><p>5. متى تكون العبارة الشرطية (إذا p فإن q) خاطئة؟</p><label class="opt-label"><input type="radio" name="q5" value="1"> إذا كانت p صحيحة و q خاطئة</label><label class="opt-label"><input type="radio" name="q5" value="0"> إذا كانت p خاطئة و q صحيحة</label><label class="opt-label"><input type="radio" name="q5" value="0"> إذا كانت العبارتان خاطئتين</label></div>
+      <div class="q"><p>6. ما قيمة الصواب للعبارة: (5 عدد أولي أو 4 عدد فردي)؟</p><label class="opt-label"><input type="radio" name="q6" value="1"> صحيحة</label><label class="opt-label"><input type="radio" name="q6" value="0"> خاطئة</label><label class="opt-label"><input type="radio" name="q6" value="0"> غير معروفة</label></div>
+      <div class="q"><p>7. المعاكس الإيجابي للعبارة (إذا كان س=2 فإن س²=4) هو:</p><label class="opt-label"><input type="radio" name="q7" value="0"> إذا كان س²=4 فإن س=2</label><label class="opt-label"><input type="radio" name="q7" value="1"> إذا كان س²≠4 فإن س≠2</label><label class="opt-label"><input type="radio" name="q7" value="0"> إذا كان س≠2 فإن س²≠4</label></div>
     </div>
-
-    <!-- الوحدة 2 -->
     <div class="card unit-card" data-unit="u2">
       <div class="unit-header"><h2>الوحدة 2: الاقترانات</h2></div>
-      <div class="q"><p>6. ما مجال الاقتران ق(س) = 1 / (س - 5)؟</p>
-        <label class="opt-label"><input type="radio" name="q6" value="1"> ح - {5}</label>
-        <label class="opt-label"><input type="radio" name="q6" value="0"> ح - {-5}</label>
-        <label class="opt-label"><input type="radio" name="q6" value="0"> ح</label>
-      </div>
-      <div class="q"><p>7. إذا كان ق(س) = 2س + 1، فما قيمة ق(3)؟</p>
-        <label class="opt-label"><input type="radio" name="q7" value="0"> 5</label>
-        <label class="opt-label"><input type="radio" name="q7" value="1"> 7</label>
-        <label class="opt-label"><input type="radio" name="q7" value="0"> 6</label>
-      </div>
-      <div class="q"><p>8. ما الإحداثي السيني لرأس القطع المكافئ ق(س) = س² - 6س + 5؟</p>
-        <label class="opt-label"><input type="radio" name="q8" value="1"> 3</label>
-        <label class="opt-label"><input type="radio" name="q8" value="0"> -3</label>
-        <label class="opt-label"><input type="radio" name="q8" value="0"> 6</label>
-      </div>
-      <div class="q"><p>9. إذا كان ق(س) = س + 3 ، هـ(س) = 2س، فما قيمة (ق ∘ هـ)(2)؟</p>
-        <label class="opt-label"><input type="radio" name="q9" value="0"> 10</label>
-        <label class="opt-label"><input type="radio" name="q9" value="1"> 7</label>
-        <label class="opt-label"><input type="radio" name="q9" value="0"> 8</label>
-      </div>
-      <div class="q"><p>10. ما مجال الاقتران الجذري ق(س) = √(س - 4)؟</p>
-        <label class="opt-label"><input type="radio" name="q10" value="1"> [4 ، ∞)</label>
-        <label class="opt-label"><input type="radio" name="q10" value="0"> (-∞ ، 4]</label>
-        <label class="opt-label"><input type="radio" name="q10" value="0"> ح</label>
-      </div>
+      <div class="q"><p>8. ما مجال الاقتران ق(س) = 1 / (س - 5)؟</p><label class="opt-label"><input type="radio" name="q8" value="1"> ح - {5}</label><label class="opt-label"><input type="radio" name="q8" value="0"> ح - {-5}</label><label class="opt-label"><input type="radio" name="q8" value="0"> ح</label></div>
+      <div class="q"><p>9. إذا كان ق(س) = 2س + 1، فما قيمة ق(3)؟</p><label class="opt-label"><input type="radio" name="q9" value="0"> 5</label><label class="opt-label"><input type="radio" name="q9" value="1"> 7</label><label class="opt-label"><input type="radio" name="q9" value="0"> 6</label></div>
+      <div class="q"><p>10. ما الإحداثي السيني لرأس القطع المكافئ ق(س) = س² - 6س + 5؟</p><label class="opt-label"><input type="radio" name="q10" value="1"> 3</label><label class="opt-label"><input type="radio" name="q10" value="0"> -3</label><label class="opt-label"><input type="radio" name="q10" value="0"> 6</label></div>
+      <div class="q"><p>11. إذا كان ق(س) = س + 3 ، هـ(س) = 2س، فما قيمة (ق ∘ هـ)(2)؟</p><label class="opt-label"><input type="radio" name="q11" value="0"> 10</label><label class="opt-label"><input type="radio" name="q11" value="1"> 7</label><label class="opt-label"><input type="radio" name="q11" value="0"> 8</label></div>
+      <div class="q"><p>12. ما مجال الاقتران الجذري ق(س) = √(س - 4)؟</p><label class="opt-label"><input type="radio" name="q12" value="1"> [4 ، ∞)</label><label class="opt-label"><input type="radio" name="q12" value="0"> (-∞ ، 4]</label><label class="opt-label"><input type="radio" name="q12" value="0"> ح</label></div>
+      <div class="q"><p>13. إذا كان ق(س) = س² - 1 ، فما قيمة ق(-3)؟</p><label class="opt-label"><input type="radio" name="q13" value="0"> -10</label><label class="opt-label"><input type="radio" name="q13" value="1"> 8</label><label class="opt-label"><input type="radio" name="q13" value="0"> -7</label></div>
+      <div class="q"><p>14. ما مدى الاقتران الثابت ق(س) = 7؟</p><label class="opt-label"><input type="radio" name="q14" value="0"> ح</label><label class="opt-label"><input type="radio" name="q14" value="1"> {7}</label><label class="opt-label"><input type="radio" name="q14" value="0"> [7 ، ∞)</label></div>
     </div>
-    <!-- الوحدة 3 -->
+
     <div class="card unit-card" data-unit="u3">
       <div class="unit-header"><h2>الوحدة 3: الدائرة</h2></div>
-      <div class="q"><p>11. ما مركز ونصف قطر الدائرة (س - 2)² + (ص + 5)² = 49؟</p>
-        <label class="opt-label"><input type="radio" name="q11" value="1"> المركز (2 ، -5) ، نق = 7</label>
-        <label class="opt-label"><input type="radio" name="q11" value="0"> المركز (-2 ، 5) ، نق = 7</label>
-        <label class="opt-label"><input type="radio" name="q11" value="0"> المركز (2 ، -5) ، نق = 49</label>
-      </div>
-      <div class="q"><p>12. ما قياس الزاوية المحيطية المرسومة على قطر الدائرة؟</p>
-        <label class="opt-label"><input type="radio" name="q12" value="0"> 45°</label>
-        <label class="opt-label"><input type="radio" name="q12" value="1"> 90°</label>
-        <label class="opt-label"><input type="radio" name="q12" value="0"> 180°</label>
-      </div>
-      <div class="q"><p>13. في الشكل الرباعي الدائري، إذا كانت إحدى الزوايا 75°، فما قياس الزاوية المقابلة لها؟</p>
-        <label class="opt-label"><input type="radio" name="q13" value="1"> 105°</label>
-        <label class="opt-label"><input type="radio" name="q13" value="0"> 75°</label>
-        <label class="opt-label"><input type="radio" name="q13" value="0"> 15°</label>
-      </div>
-      <div class="q"><p>14. ما قياس الزاوية بين المماس ونصف القطر المرسوم من نقطة التماس؟</p>
-        <label class="opt-label"><input type="radio" name="q14" value="1"> 90°</label>
-        <label class="opt-label"><input type="radio" name="q14" value="0"> 60°</label>
-        <label class="opt-label"><input type="radio" name="q14" value="0"> 180°</label>
-      </div>
-      <div class="q"><p>15. دائرة نصف قطرها 10 سم، فيها وتر طوله 16 سم، كم يبعد الوتر عن المركز؟</p>
-        <label class="opt-label"><input type="radio" name="q15" value="0"> 8 سم</label>
-        <label class="opt-label"><input type="radio" name="q15" value="1"> 6 سم</label>
-        <label class="opt-label"><input type="radio" name="q15" value="0"> 4 سم</label>
-      </div>
+      <div class="q"><p>15. ما مركز ونصف قطر الدائرة (س - 2)² + (ص + 5)² = 49؟</p><label class="opt-label"><input type="radio" name="q15" value="1"> المركز (2 ، -5) ، نق = 7</label><label class="opt-label"><input type="radio" name="q15" value="0"> المركز (-2 ، 5) ، نق = 7</label><label class="opt-label"><input type="radio" name="q15" value="0"> المركز (2 ، -5) ، نق = 49</label></div>
+      <div class="q"><p>16. ما قياس الزاوية المحيطية المرسومة على قطر الدائرة؟</p><label class="opt-label"><input type="radio" name="q16" value="0"> 45°</label><label class="opt-label"><input type="radio" name="q16" value="1"> 90°</label><label class="opt-label"><input type="radio" name="q16" value="0"> 180°</label></div>
+      <div class="q"><p>17. في الشكل الرباعي الدائري، إذا كانت إحدى الزوايا 75°، فما قياس الزاوية المقابلة لها؟</p><label class="opt-label"><input type="radio" name="q17" value="1"> 105°</label><label class="opt-label"><input type="radio" name="q17" value="0"> 75°</label><label class="opt-label"><input type="radio" name="q17" value="0"> 15°</label></div>
+      <div class="q"><p>18. ما قياس الزاوية بين المماس ونصف القطر المرسوم من نقطة التماس؟</p><label class="opt-label"><input type="radio" name="q18" value="1"> 90°</label><label class="opt-label"><input type="radio" name="q18" value="0"> 60°</label><label class="opt-label"><input type="radio" name="q18" value="0"> 180°</label></div>
+      <div class="q"><p>19. دائرة نصف قطرها 10 سم، فيها وتر طوله 16 سم، كم يبعد الوتر عن المركز؟</p><label class="opt-label"><input type="radio" name="q19" value="0"> 8 سم</label><label class="opt-label"><input type="radio" name="q19" value="1"> 6 سم</label><label class="opt-label"><input type="radio" name="q19" value="0"> 4 سم</label></div>
+      <div class="q"><p>20. ما طول قوس دائرة نصف قطرها 7 سم ويقابل زاوية مركزية 90°؟ (π ≈ 22/7)</p><label class="opt-label"><input type="radio" name="q20" value="1"> 11 سم</label><label class="opt-label"><input type="radio" name="q20" value="0"> 22 سم</label><label class="opt-label"><input type="radio" name="q20" value="0"> 44 سم</label></div>
+      <div class="q"><p>21. الزاويتان المحيطيتان المشتركتان في نفس القوس في الدائرة تكونان:</p><label class="opt-label"><input type="radio" name="q21" value="0"> متكاملتين</label><label class="opt-label"><input type="radio" name="q21" value="1"> متساويتين في القياس</label><label class="opt-label"><input type="radio" name="q21" value="0"> متتامتين</label></div>
     </div>
 
-    <!-- الوحدة 4 -->
     <div class="card unit-card" data-unit="u4">
       <div class="unit-header"><h2>الوحدة 4: النسب المثلثية</h2></div>
-      <div class="q"><p>16. في المثلث القائم، ما النسبة التي تساوي (المقابل ÷ الوتر)؟</p>
-        <label class="opt-label"><input type="radio" name="q16" value="1"> الجيب (جا)</label>
-        <label class="opt-label"><input type="radio" name="q16" value="0"> جيب التمام (جتا)</label>
-        <label class="opt-label"><input type="radio" name="q16" value="0"> الظل (ظا)</label>
-      </div>
-      <div class="q"><p>17. ما قيمة المقدار: جا² 40° + جتا² 40°؟</p>
-        <label class="opt-label"><input type="radio" name="q17" value="0"> 0</label>
-        <label class="opt-label"><input type="radio" name="q17" value="1"> 1</label>
-        <label class="opt-label"><input type="radio" name="q17" value="0"> 40</label>
-      </div>
-      <div class="q"><p>18. ما قيمة ظا 45°؟</p>
-        <label class="opt-label"><input type="radio" name="q18" value="1"> 1</label>
-        <label class="opt-label"><input type="radio" name="q18" value="0"> 0.5</label>
-        <label class="opt-label"><input type="radio" name="q18" value="0"> 0</label>
-      </div>
-      <div class="q"><p>19. في أي ربع يكون الجيب (جا) موجباً وجيب التمام (جتا) سالباً؟</p>
-        <label class="opt-label"><input type="radio" name="q19" value="0"> الربع الأول</label>
-        <label class="opt-label"><input type="radio" name="q19" value="1"> الربع الثاني</label>
-        <label class="opt-label"><input type="radio" name="q19" value="0"> الربع الرابع</label>
-      </div>
-      <div class="q"><p>20. مثلث ضلعاه 6 سم و 10 سم والزاوية المحصورة بينهما 30°، ما مساحته؟</p>
-        <label class="opt-label"><input type="radio" name="q20" value="1"> 15 سم²</label>
-        <label class="opt-label"><input type="radio" name="q20" value="0"> 30 سم²</label>
-        <label class="opt-label"><input type="radio" name="q20" value="0"> 60 سم²</label>
-      </div>
+      <div class="q"><p>22. في المثلث القائم، ما النسبة التي تساوي (المقابل ÷ الوتر)؟</p><label class="opt-label"><input type="radio" name="q22" value="1"> الجيب (جا)</label><label class="opt-label"><input type="radio" name="q22" value="0"> جيب التمام (جتا)</label><label class="opt-label"><input type="radio" name="q22" value="0"> الظل (ظا)</label></div>
+      <div class="q"><p>23. ما قيمة المقدار: جا² 40° + جتا² 40°؟</p><label class="opt-label"><input type="radio" name="q23" value="0"> 0</label><label class="opt-label"><input type="radio" name="q23" value="1"> 1</label><label class="opt-label"><input type="radio" name="q23" value="0"> 40</label></div>
+      <div class="q"><p>24. ما قيمة ظا 45°؟</p><label class="opt-label"><input type="radio" name="q24" value="1"> 1</label><label class="opt-label"><input type="radio" name="q24" value="0"> 0.5</label><label class="opt-label"><input type="radio" name="q24" value="0"> 0</label></div>
+      <div class="q"><p>25. في أي ربع يكون الجيب (جا) موجباً وجيب التمام (جتا) سالباً؟</p><label class="opt-label"><input type="radio" name="q25" value="0"> الربع الأول</label><label class="opt-label"><input type="radio" name="q25" value="1"> الربع الثاني</label><label class="opt-label"><input type="radio" name="q25" value="0"> الربع الرابع</label></div>
+      <div class="q"><p>26. مثلث ضلعاه 6 سم و 10 سم والزاوية المحصورة بينهما 30°، ما مساحته؟</p><label class="opt-label"><input type="radio" name="q26" value="1"> 15 سم²</label><label class="opt-label"><input type="radio" name="q26" value="0"> 30 سم²</label><label class="opt-label"><input type="radio" name="q26" value="0"> 60 سم²</label></div>
+      <div class="q"><p>27. إذا كان جا(هـ) = 0.6 والزاوية (هـ) حادة، فما قيمة جتا(هـ)؟</p><label class="opt-label"><input type="radio" name="q27" value="0"> 0.4</label><label class="opt-label"><input type="radio" name="q27" value="1"> 0.8</label><label class="opt-label"><input type="radio" name="q27" value="0"> 0.6</label></div>
+      <div class="q"><p>28. ما قياس الزاوية الحادة التي جيبها يساوي جيب تمامها؟</p><label class="opt-label"><input type="radio" name="q28" value="0"> 30°</label><label class="opt-label"><input type="radio" name="q28" value="1"> 45°</label><label class="opt-label"><input type="radio" name="q28" value="0"> 60°</label></div>
     </div>
-
-    <!-- الوحدة 5 -->
     <div class="card unit-card" data-unit="u5">
       <div class="unit-header"><h2>الوحدة 5: المصفوفات</h2></div>
-      <div class="q"><p>21. مصفوفة تحتوي على 3 صفوف و 4 أعمدة، ما رتبتها؟</p>
-        <label class="opt-label"><input type="radio" name="q21" value="1"> 3 × 4</label>
-        <label class="opt-label"><input type="radio" name="q21" value="0"> 4 × 3</label>
-        <label class="opt-label"><input type="radio" name="q21" value="0"> 12</label>
-      </div>
-      <div class="q"><p>22. ما رتبة المصفوفة الناتجة من ضرب مصفوفة (2 × 3) في مصفوفة (3 × 5)؟</p>
-        <label class="opt-label"><input type="radio" name="q22" value="1"> 2 × 5</label>
-        <label class="opt-label"><input type="radio" name="q22" value="0"> 3 × 3</label>
-        <label class="opt-label"><input type="radio" name="q22" value="0"> الضرب غير معرّف</label>
-      </div>
-      <div class="q"><p>23. ما محدد المصفوفة [ 5  2 / 3  4 ]؟</p>
-        <label class="opt-label"><input type="radio" name="q23" value="1"> 14</label>
-        <label class="opt-label"><input type="radio" name="q23" value="0"> 26</label>
-        <label class="opt-label"><input type="radio" name="q23" value="0"> -14</label>
-      </div>
-      <div class="q"><p>24. متى لا يكون للمصفوفة المربعة (أ) نظير ضربي؟</p>
-        <label class="opt-label"><input type="radio" name="q24" value="1"> إذا كان محددها |أ| = 0</label>
-        <label class="opt-label"><input type="radio" name="q24" value="0"> إذا كان محددها |أ| = 1</label>
-        <label class="opt-label"><input type="radio" name="q24" value="0"> إذا كانت من الرتبة 2×2</label>
-      </div>
-      <div class="q"><p>25. ما محدد مصفوفة الوحدة من الرتبة 2×2؟</p>
-        <label class="opt-label"><input type="radio" name="q25" value="0"> 0</label>
-        <label class="opt-label"><input type="radio" name="q25" value="1"> 1</label>
-        <label class="opt-label"><input type="radio" name="q25" value="0"> 2</label>
-      </div>
+      <div class="q"><p>29. مصفوفة تحتوي على 3 صفوف و 4 أعمدة، ما رتبتها؟</p><label class="opt-label"><input type="radio" name="q29" value="1"> 3 × 4</label><label class="opt-label"><input type="radio" name="q29" value="0"> 4 × 3</label><label class="opt-label"><input type="radio" name="q29" value="0"> 12</label></div>
+      <div class="q"><p>30. ما رتبة المصفوفة الناتجة من ضرب مصفوفة (2 × 3) في مصفوفة (3 × 5)؟</p><label class="opt-label"><input type="radio" name="q30" value="1"> 2 × 5</label><label class="opt-label"><input type="radio" name="q30" value="0"> 3 × 3</label><label class="opt-label"><input type="radio" name="q30" value="0"> الضرب غير معرّف</label></div>
+      <div class="q"><p>31. ما محدد المصفوفة [ 5  2 / 3  4 ]؟</p><label class="opt-label"><input type="radio" name="q31" value="1"> 14</label><label class="opt-label"><input type="radio" name="q31" value="0"> 26</label><label class="opt-label"><input type="radio" name="q31" value="0"> -14</label></div>
+      <div class="q"><p>32. متى لا يكون للمصفوفة المربعة (أ) نظير ضربي؟</p><label class="opt-label"><input type="radio" name="q32" value="1"> إذا كان محددها |أ| = 0</label><label class="opt-label"><input type="radio" name="q32" value="0"> إذا كان محددها |أ| = 1</label><label class="opt-label"><input type="radio" name="q32" value="0"> إذا كانت من الرتبة 2×2</label></div>
+      <div class="q"><p>33. ما محدد مصفوفة الوحدة من الرتبة 2×2؟</p><label class="opt-label"><input type="radio" name="q33" value="0"> 0</label><label class="opt-label"><input type="radio" name="q33" value="1"> 1</label><label class="opt-label"><input type="radio" name="q33" value="0"> 2</label></div>
+      <div class="q"><p>34. إذا كانت أ مصفوفة من الرتبة 2×3 ، فما رتبة المصفوفة 5أ؟</p><label class="opt-label"><input type="radio" name="q34" value="1"> 2 × 3</label><label class="opt-label"><input type="radio" name="q34" value="0"> 10 × 15</label><label class="opt-label"><input type="radio" name="q34" value="0"> 3 × 2</label></div>
+      <div class="q"><p>35. العنصر المحايد لعملية جمع المصفوفات هو:</p><label class="opt-label"><input type="radio" name="q35" value="0"> مصفوفة الوحدة</label><label class="opt-label"><input type="radio" name="q35" value="1"> المصفوفة الصفرية</label><label class="opt-label"><input type="radio" name="q35" value="0"> المصفوفة القطرية</label></div>
     </div>
-    <!-- الوحدة 6 -->
+
     <div class="card unit-card" data-unit="u6">
       <div class="unit-header"><h2>الوحدة 6: الإحصاء والاحتمالات</h2></div>
-      <div class="q"><p>26. ما المتوسط الحسابي للقيم: 4 ، 8 ، 6 ، 10 ، 12؟</p>
-        <label class="opt-label"><input type="radio" name="q26" value="1"> 8</label>
-        <label class="opt-label"><input type="radio" name="q26" value="0"> 6</label>
-        <label class="opt-label"><input type="radio" name="q26" value="0"> 10</label>
-      </div>
-      <div class="q"><p>27. ما المنوال للبيانات: 5 ، 7 ، 5 ، 9 ، 5 ، 7؟</p>
-        <label class="opt-label"><input type="radio" name="q27" value="1"> 5</label>
-        <label class="opt-label"><input type="radio" name="q27" value="0"> 7</label>
-        <label class="opt-label"><input type="radio" name="q27" value="0"> 9</label>
-      </div>
-      <div class="q"><p>28. ما المدى للبيانات: 22 ، 9 ، 15 ، 30 ، 14؟</p>
-        <label class="opt-label"><input type="radio" name="q28" value="1"> 21</label>
-        <label class="opt-label"><input type="radio" name="q28" value="0"> 8</label>
-        <label class="opt-label"><input type="radio" name="q28" value="0"> 39</label>
-      </div>
-      <div class="q"><p>29. إذا كان الانحراف المعياري لقيم يساوي 4، فما التباين؟</p>
-        <label class="opt-label"><input type="radio" name="q29" value="0"> 2</label>
-        <label class="opt-label"><input type="radio" name="q29" value="1"> 16</label>
-        <label class="opt-label"><input type="radio" name="q29" value="0"> 8</label>
-      </div>
-      <div class="q"><p>30. إذا كان احتمال نجاح طالب 0.85، فما احتمال عدم نجاحه؟</p>
-        <label class="opt-label"><input type="radio" name="q30" value="1"> 0.15</label>
-        <label class="opt-label"><input type="radio" name="q30" value="0"> 0.85</label>
-        <label class="opt-label"><input type="radio" name="q30" value="0"> 1</label>
-      </div>
+      <div class="q"><p>36. ما المتوسط الحسابي للقيم: 4 ، 8 ، 6 ، 10 ، 12؟</p><label class="opt-label"><input type="radio" name="q36" value="1"> 8</label><label class="opt-label"><input type="radio" name="q36" value="0"> 6</label><label class="opt-label"><input type="radio" name="q36" value="0"> 10</label></div>
+      <div class="q"><p>37. ما المنوال للبيانات: 5 ، 7 ، 5 ، 9 ، 5 ، 7؟</p><label class="opt-label"><input type="radio" name="q37" value="1"> 5</label><label class="opt-label"><input type="radio" name="q37" value="0"> 7</label><label class="opt-label"><input type="radio" name="q37" value="0"> 9</label></div>
+      <div class="q"><p>38. ما المدى للبيانات: 22 ، 9 ، 15 ، 30 ، 14؟</p><label class="opt-label"><input type="radio" name="q38" value="1"> 21</label><label class="opt-label"><input type="radio" name="q38" value="0"> 8</label><label class="opt-label"><input type="radio" name="q38" value="0"> 39</label></div>
+      <div class="q"><p>39. إذا كان الانحراف المعياري لقيم يساوي 4، فما التباين؟</p><label class="opt-label"><input type="radio" name="q39" value="0"> 2</label><label class="opt-label"><input type="radio" name="q39" value="1"> 16</label><label class="opt-label"><input type="radio" name="q39" value="0"> 8</label></div>
+      <div class="q"><p>40. إذا كان احتمال نجاح طالب 0.85، فما احتمال عدم نجاحه؟</p><label class="opt-label"><input type="radio" name="q40" value="1"> 0.15</label><label class="opt-label"><input type="radio" name="q40" value="0"> 0.85</label><label class="opt-label"><input type="radio" name="q40" value="0"> 1</label></div>
+      <div class="q"><p>41. إذا كان التباين لمجموعة من القيم يساوي 25، فما الانحراف المعياري؟</p><label class="opt-label"><input type="radio" name="q41" value="1"> 5</label><label class="opt-label"><input type="radio" name="q41" value="0"> 625</label><label class="opt-label"><input type="radio" name="q41" value="0"> 12.5</label></div>
+      <div class="q"><p>42. عند إلقاء حجر نرد منتظم مرة واحدة، ما احتمال ظهور عدد زوجي؟</p><label class="opt-label"><input type="radio" name="q42" value="0"> 1/6</label><label class="opt-label"><input type="radio" name="q42" value="1"> 1/2</label><label class="opt-label"><input type="radio" name="q42" value="0"> 1/3</label></div>
     </div>
 
     <div class="actions-grid">
@@ -275,7 +151,7 @@ label.opt-label.wrong-ans { background: rgba(239, 68, 68, 0.18) !important; bord
   </form>
 
   <div id="result">
-    <h2 id="scoreText">نتيجتك: 0 / 30</h2>
+    <h2 id="scoreText">نتيجتك: 0 / 42</h2>
     <p id="adviceText" style="font-weight:700;margin:8px 0;"></p>
     <p id="detailText" style="color:var(--text-muted);font-size:14px;"></p>
     <div class="actions-grid" style="margin-top:16px;">
@@ -285,49 +161,90 @@ label.opt-label.wrong-ans { background: rgba(239, 68, 68, 0.18) !important; bord
   </div>
 </div>
 
+<button class="calc-fab" onclick="toggleCalc()" title="آلة حاسبة">🧮</button>
+<div class="calc-popup" id="calcPopup">
+  <input type="text" class="calc-screen" id="calcDisp" readonly>
+  <div class="calc-keys">
+    <button type="button" onclick="cPress('C')" style="background:#ef4444;color:#fff;">C</button>
+    <button type="button" onclick="cPress('(')">(</button><button type="button" onclick="cPress(')')">)</button><button type="button" onclick="cPress('/')">÷</button>
+    <button type="button" onclick="cPress('7')">7</button><button type="button" onclick="cPress('8')">8</button><button type="button" onclick="cPress('9')">9</button><button type="button" onclick="cPress('*')">×</button>
+    <button type="button" onclick="cPress('4')">4</button><button type="button" onclick="cPress('5')">5</button><button type="button" onclick="cPress('6')">6</button><button type="button" onclick="cPress('-')">−</button>
+    <button type="button" onclick="cPress('1')">1</button><button type="button" onclick="cPress('2')">2</button><button type="button" onclick="cPress('3')">3</button><button type="button" onclick="cPress('+')">+</button>
+    <button type="button" onclick="cPress('0')">0</button><button type="button" onclick="cPress('.')">.</button><button type="button" onclick="cPress('√')">√</button>
+    <button type="button" onclick="cPress('=')" style="background:#10b981;color:#fff;">=</button>
+  </div>
+</div>
+
 <script>
+let sec = 0, tInt = setInterval(() => {
+  sec++;
+  document.getElementById("qTimer").innerText = `⏱️ ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+}, 1000);
+
+document.getElementById("quizForm").addEventListener("change", () => {
+  const u = document.getElementById("filter").value;
+  const cards = Array.from(document.querySelectorAll(".unit-card")).filter(c => u === "all" || c.dataset.unit === u);
+  let tot = 0, ans = 0;
+  cards.forEach(c => c.querySelectorAll(".q").forEach(q => { tot++; if (q.querySelector("input:checked")) ans++; }));
+  document.getElementById("qProg").innerText = `📝 تم حل: ${ans} / ${tot}`;
+});
+
+function toggleCalc() { const p = document.getElementById('calcPopup'); p.style.display = p.style.display === 'block' ? 'none' : 'block'; }
+function cPress(v) {
+  const d = document.getElementById('calcDisp');
+  if (v === 'C') d.value = '';
+  else if (v === '√') d.value = Math.sqrt(eval(d.value || 0)).toFixed(4);
+  else if (v === '=') { try { d.value = eval(d.value); } catch { d.value = 'خطأ'; } }
+  else d.value += v;
+}
+
 function filterQ() {
   let u = document.getElementById('filter').value;
-  document.querySelectorAll('.unit-card').forEach(c => {
-    c.style.display = (u === 'all' || c.dataset.unit === u) ? 'block' : 'none';
-  });
+  document.querySelectorAll('.unit-card').forEach(c => c.style.display = (u === 'all' || c.dataset.unit === u) ? 'block' : 'none');
+  document.getElementById("quizForm").dispatchEvent(new Event("change"));
 }
 
 function gradeQuiz() {
+  clearInterval(tInt);
   let u = document.getElementById('filter').value;
   let cards = Array.from(document.querySelectorAll('.unit-card')).filter(c => u === 'all' || c.dataset.unit === u);
   let total = 0, score = 0;
-
-  cards.forEach(card => {
-    card.querySelectorAll('.q').forEach(qBox => {
-      total++;
-      let labels = qBox.querySelectorAll('label.opt-label');
-      labels.forEach(lb => {
-        lb.classList.remove('correct-ans', 'wrong-ans');
-        let inp = lb.querySelector('input');
-        if (inp.value === '1') lb.classList.add('correct-ans');
-        if (inp.checked) {
-          if (inp.value === '1') score++;
-          else lb.classList.add('wrong-ans');
-        }
-      });
+  cards.forEach(card => card.querySelectorAll('.q').forEach(qBox => {
+    total++;
+    qBox.querySelectorAll('label.opt-label').forEach(lb => {
+      lb.classList.remove('correct-ans', 'wrong-ans');
+      let inp = lb.querySelector('input');
+      if (inp.value === '1') lb.classList.add('correct-ans');
+      if (inp.checked) { if (inp.value === '1') score++; else lb.classList.add('wrong-ans'); }
     });
-  });
+  }));
 
   let pct = Math.round((score / total) * 100);
+  let bonus = (pct >= 80 && sec <= total * 30) ? 15 : 0;
+  let xpGain = (score * 5) + bonus;
+
   document.getElementById('result').style.display = 'block';
   document.getElementById('scoreText').innerText = `نتيجتك: ${score} / ${total} (${pct}%)`;
-  document.getElementById('adviceText').innerText = pct >= 85 ? 'ممتاز! مستواك رائع وجاهز للامتحان.' : pct >= 60 ? 'جيد جداً، راجع الأسئلة الملوّنة بالأحمر.' : 'تحتاج إلى مراجعة الدروس والقوانين ثم إعادة الاختبار.';
-  document.getElementById('detailText').innerText = `تمت إضافة +${score * 5} XP إلى رصيدك في المنصة.`;
+  document.getElementById('adviceText').innerText = pct >= 85 ? 'ممتاز يا بطل! مستواك رائع وجاهز للامتحان 🏆' : pct >= 60 ? 'جيد جداً! راجع الأسئلة الحمراء 💪' : 'راجع القوانين والدروس ثم أعد المحاولة 📚';
+  document.getElementById('detailText').innerText = `تمت إضافة +${xpGain} XP ${bonus ? '(تشمل +15 XP مكافأة سرعة ⚡)' : ''} إلى رصيدك.`;
 
   let d = JSON.parse(localStorage.getItem('mmp') || '{"done":[],"xp":0,"last":"الاختبار الشامل","link":"quiz.html"}');
-  d.xp += score * 5;
+  d.xp += xpGain; d.last = `الاختبار الشامل (${pct}%)`;
   localStorage.setItem('mmp', JSON.stringify(d));
 
-  let hist = JSON.parse(localStorage.getItem('mm_quiz_history') || '[]');
-  hist.unshift({ date: new Date().toLocaleDateString('ar-EG'), scope: u === 'all' ? 'اختبار شامل' : u, score: score, total: total, pct: pct });
-  localStorage.setItem('mm_quiz_history', JSON.stringify(hist.slice(0, 10)));
-
+  const stName = localStorage.getItem('math_student_name');
+  if (stName) {
+    const s = document.createElement('script');
+  const stName = localStorage.getItem('math_student_name');
+  if (stName) {
+    const s = document.createElement('script');
+    s.src = ['https:/', 'unpkg.com', '@supabase', 'supabase-js@2'].join('/');
+    s.onload = async () => {
+      const db = window.supabase.createClient('https://' + 'wmodiakjqpndcrpyaoxe.supabase.co', 'sb_publishable_axLhjeaS3DIn0XFOEvgN2g_X7JdpZg2');
+      await db.from('students_progress').upsert({ student_name: stName, xp: d.xp, completed_lessons: d.done.length, last_lesson: d.last }, { onConflict: 'student_name' });
+    };
+    document.head.appendChild(s);
+  }
   document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -335,20 +252,14 @@ function resetQuiz() {
   document.getElementById('quizForm').reset();
   document.querySelectorAll('label.opt-label').forEach(lb => lb.classList.remove('correct-ans', 'wrong-ans'));
   document.getElementById('result').style.display = 'none';
+  document.getElementById("quizForm").dispatchEvent(new Event("change"));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function updateModeUI() {
-  const isLight = document.body.classList.contains('light');
-  document.getElementById('modeText').innerText = isLight ? 'الوضع الليلي' : 'الوضع النهاري';
-}
 function toggleMode() {
   document.body.classList.toggle('light');
-  localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
-  updateModeUI();
+  document.getElementById('modeText').innerText = document.body.classList.contains('light') ? 'الوضع الليلي' : 'الوضع النهاري';
 }
-if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
-updateModeUI();
 </script>
 </body>
 </html>
